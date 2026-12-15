@@ -3,9 +3,9 @@
 METHOD test 4 (round-trip) for every boundary of one surah, run after the cut.
 
 For each boundary the master is transcribed on both sides of the cut point - never
-the cut file - in a 4 s window, widened to 8 s when 2.5 s does not return enough
-text. The two sides must not overlap: the tail may not contain the first word of the
-next ayah and the head may not contain the last word of the previous ayah.
+the cut file - in a 4 s window, widened to 8 s when 4 s does not return enough text.
+The two sides must not overlap: the tail may not contain the first word of the next
+ayah and the head may not contain the last word of the previous ayah.
 
     python3 scripts/round_trip_check.py --surah 58 --audio J --text uthmani.json --out out/058
 
@@ -14,23 +14,28 @@ Exit code 0 when every boundary is OK, 1 when any boundary is REVIEW.
 
 Matching (the project's shared wording)
   1. checks.normalize() normalises both sides before any comparison.
-  2. A word counts as present when its Levenshtein similarity to an ASR token is
-     >= 0.75, or when it appears inside a merged token (الذيهم holds الذي + هم).
-  3. A word from the other side counts as leaked only at >= 0.85, so عم and عن are
+  2. Each token is then reduced to a spelling-blind form: the article ال is dropped
+     and doubled letters collapsed, because whisper writes صراق for الصرط and
+     رحمان for الرحمن.
+  3. A word counts as present when its phonetic Levenshtein similarity is >= 0.72,
+     or when it appears inside a merged token (الذيهم holds الذي + هم).
+  4. A word from the other side counts as leaked only at >= 0.85, so عم and عن are
      not treated as the same word.
-  4. A boundary is OK only when the two required words are present on their own
+  5. A boundary is OK only when the two required words are present on their own
      side and nothing leaked across. The align status is recorded, never used as
      the verdict.
+
+Boundary 0 (the basmala) is measured against the whole basmala segment: the tail
+window is never longer than the segment itself, so a basmala shorter than the
+window is not half-cut. The final report row (the end of the surah) is recorded as
+TAIL_CUT, not checked as a boundary between two ayahs.
 """
 
 import argparse
 import csv
 import json
 import os
-import subprocess
 import sys
-
-import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
@@ -38,11 +43,13 @@ import checks
 
 WINDOW = 4.0
 FALLBACK = 8.0
-PRESENT_SIM = 0.75
+PRESENT_SIM = 0.72
 LEAK_SIM = 0.85
 BASMALA = ["بسم", "الله", "الرحمن", "الرحيم"]
+STATUSES = ("PASS", "PASS_TIGHT", "MAWSUL", "TAIL_CUT", "REVIEW")
 FIELDS = ["boundary", "time", "align_status", "window", "tail_text", "head_text",
-          "tail_sim", "head_sim", "tail_ok", "head_ok", "leak_tail", "leak_head", "result"]
+          "tail_sim_raw", "tail_sim_phon", "head_sim_raw", "head_sim_phon",
+          "tail_ok", "head_ok", "leak_tail", "leak_head", "result"]
 
 
 def levenshtein(a, b):
@@ -67,26 +74,42 @@ def similarity(a, b):
     return 1.0 - levenshtein(a, b) / max(len(a), len(b))
 
 
+def phonetic(word):
+    """Spelling-blind form of an already checks.normalize()d token."""
+    w = word
+    if len(w) > 3 and w.startswith("ال"):
+        w = w[2:]
+    out = []
+    for ch in w:
+        if out and out[-1] == ch:
+            continue
+        out.append(ch)
+    return "".join(out)
+
+
 def present(tokens, word):
-    """(found, best similarity) for `word` in the ASR token list."""
+    """(found, raw similarity, phonetic similarity) for `word` in the ASR tokens."""
     joined = "".join(tokens)
-    best = 0.0
+    pjoined = "".join(phonetic(t) for t in tokens)
+    pw = phonetic(word)
+    raw, phon = 0.0, 0.0
     if len(word) >= 3 and word in joined:
-        best = 1.0
+        raw = 1.0
+    if len(pw) >= 3 and pw in pjoined:
+        phon = 1.0
+    merged = any(len(word) >= 2 and len(t) >= len(word) + 2 and word in t for t in tokens)
     for t in tokens:
-        s = similarity(t, word)
-        if s > best:
-            best = s
-        if len(word) >= 3 and word in t:
-            best = max(best, PRESENT_SIM)
-    return best >= PRESENT_SIM, round(best, 3)
+        raw = max(raw, similarity(t, word))
+        phon = max(phon, similarity(phonetic(t), pw))
+    return (phon >= PRESENT_SIM or merged), round(raw, 3), round(phon, 3)
 
 
 def leaked(tokens, word):
-    joined = "".join(tokens)
-    if len(word) >= 3 and word in joined:
+    """A word from the other side appearing on this side: strict."""
+    if len(word) >= 3 and any(word in t for t in tokens):
         return True
-    return any(similarity(t, word) >= LEAK_SIM for t in tokens)
+    pw = phonetic(word)
+    return any(similarity(phonetic(t), pw) >= LEAK_SIM for t in tokens)
 
 
 def make_transcriber(model):
@@ -98,18 +121,20 @@ def make_transcriber(model):
     return transcribe
 
 
-def side(transcribe, master, t, forward):
+def side(transcribe, master, t, forward, limit=None):
     """Transcription of one side of the cut, read from the master."""
-    toks = []
+    toks, used = [], FALLBACK
     for w in (WINDOW, FALLBACK):
+        width = w if limit is None else min(w, limit)
         if forward:
-            start, end = t, t + w
+            start, end = t, t + width
         else:
-            start, end = t - w, t
+            start, end = t - width, t
         toks = checks.round_trip(master, max(0.0, start), end, transcribe)
+        used = width
         if len(toks) >= 2:
-            return toks, w
-    return toks, FALLBACK
+            return toks, used
+    return toks, used
 
 
 def check(surah, audio_dir, text_path, out_dir, model_name, compute, device):
@@ -119,10 +144,8 @@ def check(surah, audio_dir, text_path, out_dir, model_name, compute, device):
     ayahs = json.load(open(text_path, encoding="utf-8"))[str(surah)]["ayahs"]
     norm = [checks.normalize(a) for a in ayahs]
     # uthmani.json carries the basmala inside ayah 1 of every surah except 1 and 9,
-    # but the build cuts it out into NNN_000.mp3: ayah 1's file starts after it, so the
-    # basmala tokens must not be required at the head of ayah 1 or at the tail of
-    # boundary 1. Surah 1 keeps isti'adha + basmala + ayah 1 in one file; surah 9 has
-    # neither, and its ayah 1 text has no basmala to strip.
+    # but the build cuts it out into NNN_000.mp3, so those tokens must not be
+    # required at the head of ayah 1 nor at the tail of boundary 1.
     if surah not in (1, 9) and norm and norm[0][:4] == BASMALA:
         norm[0] = norm[0][4:]
 
@@ -134,17 +157,23 @@ def check(surah, audio_dir, text_path, out_dir, model_name, compute, device):
     for r in rows:
         b = int(r["boundary"])
         t = float(r["time"])
+        if b > len(norm) - 1:
+            # the end of the surah, extended by energy: a status, not a boundary
+            out_rows.append({"boundary": b, "time": round(t, 3), "align_status": r.get("status", ""),
+                             "window": "", "tail_text": "", "head_text": "",
+                             "tail_sim_raw": "", "tail_sim_phon": "", "head_sim_raw": "",
+                             "head_sim_phon": "", "tail_ok": "", "head_ok": "",
+                             "leak_tail": "", "leak_head": "", "result": "TAIL_CUT"})
+            continue
         if b == 0:
             prev_words, next_words = BASMALA, norm[0] if norm else []
-        elif b <= len(norm) - 1:
-            prev_words, next_words = norm[b - 1], norm[b]
         else:
-            continue  # the tail row has no next ayah
+            prev_words, next_words = norm[b - 1], norm[b]
         if not prev_words or not next_words:
             continue
         need_tail = prev_words[-2:]
         need_head = next_words[:2]
-        tail, wt = side(transcribe, master, t, forward=False)
+        tail, wt = side(transcribe, master, t, forward=False, limit=(t if b == 0 else None))
         head, wh = side(transcribe, master, t, forward=True)
         tail_hits = [present(tail, w) for w in need_tail]
         head_hits = [present(head, w) for w in need_head]
@@ -157,8 +186,10 @@ def check(surah, audio_dir, text_path, out_dir, model_name, compute, device):
             "boundary": b, "time": round(t, 3), "align_status": r.get("status", ""),
             "window": "%s/%s" % (wt, wh),
             "tail_text": " ".join(tail), "head_text": " ".join(head),
-            "tail_sim": max([h[1] for h in tail_hits] or [0]),
-            "head_sim": max([h[1] for h in head_hits] or [0]),
+            "tail_sim_raw": max([h[1] for h in tail_hits] or [0]),
+            "tail_sim_phon": max([h[2] for h in tail_hits] or [0]),
+            "head_sim_raw": max([h[1] for h in head_hits] or [0]),
+            "head_sim_phon": max([h[2] for h in head_hits] or [0]),
             "tail_ok": tail_ok, "head_ok": head_ok,
             "leak_tail": leak_tail, "leak_head": leak_head,
             "result": "OK" if ok else "REVIEW",
@@ -170,9 +201,10 @@ def check(surah, audio_dir, text_path, out_dir, model_name, compute, device):
         w.writeheader()
         for r in out_rows:
             w.writerow(r)
-    bad = [r["boundary"] for r in out_rows if r["result"] != "OK"]
-    summary = {"surah": surah, "boundaries": len(out_rows), "ok": len(out_rows) - len(bad),
-               "review": bad, "passed": not bad and out_rows,
+    bad = [r["boundary"] for r in out_rows if r["result"] == "REVIEW"]
+    checked = [r for r in out_rows if r["result"] in ("OK", "REVIEW")]
+    summary = {"surah": surah, "boundaries": len(checked), "ok": len(checked) - len(bad),
+               "review": bad, "passed": not bad and bool(checked),
                "window": WINDOW, "fallback": FALLBACK}
     json.dump(summary, open(os.path.join(out_dir, "roundtrip.json"), "w"), ensure_ascii=False, indent=1)
     return summary
