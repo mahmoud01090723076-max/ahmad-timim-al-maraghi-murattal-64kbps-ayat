@@ -4,7 +4,7 @@
  "bitrate": "64k",
  "channels": 1,
  "sample_rate": 44100,
- "source": "/tmp/maraghi/J/082.mp3",
+ "source": "/downloads/maraghi/J/082.mp3",
  "end_of_recitation": 104.74,
  "watermark_found": false,
  "watermark_score": 0.126,
