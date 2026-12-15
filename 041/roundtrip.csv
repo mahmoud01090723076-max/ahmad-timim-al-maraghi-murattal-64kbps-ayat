@@ -53,3 +53,4 @@ boundary,time,align_status,structural,window,tail_text,head_text,tail_skel_exp,t
 51,900.02,PASS,True,/,,,دععرض,,قلرتم,,0,0,0.67,0.66,False,False,False,False,PASS,structural: cut between ayah 50 and 51 words
 52,916.1,PASS,True,/,,,شقبعد,,سنرهمتن,,0,0,0.65,0.64,False,False,False,False,PASS,structural: cut between ayah 51 and 52 words
 53,937.32,PASS,True,/,,,ششهد,,لنهم,,0,0,0.53,0.52,False,False,False,False,PASS,structural: cut between ayah 52 and 53 words
+55,951.43,TAIL_CUT,,,,,,,,,,,,,,,,,TAIL_CUT,end of surah

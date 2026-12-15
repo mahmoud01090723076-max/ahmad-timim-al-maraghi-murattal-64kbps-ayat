@@ -329,15 +329,15 @@
    "ayah": 45,
    "file": "041_045.mp3",
    "start": 755.975,
-   "end": 774.575,
-   "duration": 18.6
+   "end": 774.66,
+   "duration": 18.685
   },
   {
    "ayah": 46,
    "file": "041_046.mp3",
-   "start": 774.575,
+   "start": 774.66,
    "end": 787.82,
-   "duration": 13.245
+   "duration": 13.16
   },
   {
    "ayah": 47,
@@ -423,5 +423,17 @@
   "seconds": 0.31,
   "kind": "extend",
   "text": ""
+ },
+ "boundary_audit": {
+  "zero_length_tokens": 8,
+  "cleaned_words": 842,
+  "shifted": [
+   {
+    "ayah_boundary": "45/46",
+    "from": 774.575,
+    "to": 774.66,
+    "delta": 0.085
+   }
+  ]
  }
 }
