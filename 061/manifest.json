@@ -12,9 +12,9 @@
   {
    "ayah": 0,
    "file": "061_000.mp3",
-   "start": 0.0,
+   "start": 0.67,
    "end": 4.44,
-   "duration": 4.44,
+   "duration": 3.77,
    "content": "basmala"
   },
   {
@@ -116,9 +116,9 @@
    "duration": 43.67
   }
  ],
- "total_duration": 260.05,
- "source_duration": 260.05,
- "s0": 0.0,
+ "total_duration": 259.38,
+ "source_duration": 259.38,
+ "s0": 0.67,
  "basmala_file": "061_000.mp3",
  "tail_cut": {
   "from": 259.98,
@@ -126,5 +126,17 @@
   "seconds": 0.07,
   "kind": "extend",
   "text": ""
- }
+ },
+ "silence_trim": [
+  {
+   "files": 1,
+   "detail": [
+    {
+     "file": "061_000.mp3",
+     "delta_ms": -670.0,
+     "why": "lead 0.73s"
+    }
+   ]
+  }
+ ]
 }

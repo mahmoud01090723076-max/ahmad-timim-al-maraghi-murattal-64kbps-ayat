@@ -334,5 +334,15 @@
   "seconds": 0.18,
   "kind": "extend",
   "text": ""
+ },
+ "boundary_0_verification": {
+  "checked": "2026-12-15",
+  "why": "round_trip_check reports boundary 0 as REVIEW (head_sim 0.5, silence 0.0/0.0) because whisper without a prompt hears ayah 1 as 'عن ما يتساق'",
+  "evidence": {
+   "basmala_file": "078_000.mp3 transcribed = بسم الله الرحمن الرحيم, 0.0-3.4 s of 3.7 s, complete",
+   "ayah1_head": "078_001.mp3 first 3 s transcribed with initial_prompt = عَمَّ يَتَسَاءَلُونَ, complete, no basmala leak",
+   "cut_silence": "master 078 frames 9.36-10.36 s: speech ends 9.63 s (-20 dB), then -26.6/-27.9/-30.6/-33.8/-42.5 dB; cut at 9.86 s sits in that silence",
+   "verdict": "boundary 0 is correct, no re-cut"
+  }
  }
 }
