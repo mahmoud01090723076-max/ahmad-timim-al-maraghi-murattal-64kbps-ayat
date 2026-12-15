@@ -146,6 +146,23 @@
  ],
  "total_duration": 445.03,
  "source_duration": 445.03,
+ "gap_audit": {
+  "filled": [
+   {
+    "from": 308.04,
+    "to": 320.4,
+    "speech": 8.26,
+    "words": 8
+   }
+  ],
+  "remaining": [
+   {
+    "from": 388.92,
+    "to": 391.5,
+    "speech": 1.62
+   }
+  ]
+ },
  "s0": 0.0,
  "basmala_file": "049_000.mp3",
  "tail_cut": {
