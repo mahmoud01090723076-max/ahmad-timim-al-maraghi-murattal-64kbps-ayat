@@ -1,0 +1,410 @@
+{
+ "surah": 34,
+ "ayah_count": 54,
+ "bitrate": "64k",
+ "channels": 1,
+ "sample_rate": 44100,
+ "source": "/downloads/audio_j/034.mp3",
+ "end_of_recitation": 968.46,
+ "watermark_found": false,
+ "watermark_score": 0.168,
+ "ayahs": [
+  {
+   "ayah": 0,
+   "file": "034_000.mp3",
+   "start": 0.1,
+   "end": 3.88,
+   "duration": 3.78,
+   "content": "basmala"
+  },
+  {
+   "ayah": 1,
+   "file": "034_001.mp3",
+   "start": 3.88,
+   "end": 16.465,
+   "duration": 12.585
+  },
+  {
+   "ayah": 2,
+   "file": "034_002.mp3",
+   "start": 16.465,
+   "end": 31.995,
+   "duration": 15.53
+  },
+  {
+   "ayah": 3,
+   "file": "034_003.mp3",
+   "start": 31.995,
+   "end": 59.65,
+   "duration": 27.655
+  },
+  {
+   "ayah": 4,
+   "file": "034_004.mp3",
+   "start": 59.65,
+   "end": 74.355,
+   "duration": 14.705
+  },
+  {
+   "ayah": 5,
+   "file": "034_005.mp3",
+   "start": 74.355,
+   "end": 86.095,
+   "duration": 11.74
+  },
+  {
+   "ayah": 6,
+   "file": "034_006.mp3",
+   "start": 86.095,
+   "end": 99.595,
+   "duration": 13.5
+  },
+  {
+   "ayah": 7,
+   "file": "034_007.mp3",
+   "start": 99.595,
+   "end": 114.95,
+   "duration": 15.355
+  },
+  {
+   "ayah": 8,
+   "file": "034_008.mp3",
+   "start": 114.95,
+   "end": 129.095,
+   "duration": 14.145
+  },
+  {
+   "ayah": 9,
+   "file": "034_009.mp3",
+   "start": 129.095,
+   "end": 157.185,
+   "duration": 28.09
+  },
+  {
+   "ayah": 10,
+   "file": "034_010.mp3",
+   "start": 157.185,
+   "end": 171.08,
+   "duration": 13.895
+  },
+  {
+   "ayah": 11,
+   "file": "034_011.mp3",
+   "start": 171.08,
+   "end": 182.755,
+   "duration": 11.675
+  },
+  {
+   "ayah": 12,
+   "file": "034_012.mp3",
+   "start": 182.755,
+   "end": 207.445,
+   "duration": 24.69
+  },
+  {
+   "ayah": 13,
+   "file": "034_013.mp3",
+   "start": 207.445,
+   "end": 231.785,
+   "duration": 24.34
+  },
+  {
+   "ayah": 14,
+   "file": "034_014.mp3",
+   "start": 231.785,
+   "end": 258.635,
+   "duration": 26.85
+  },
+  {
+   "ayah": 15,
+   "file": "034_015.mp3",
+   "start": 258.635,
+   "end": 278.395,
+   "duration": 19.76
+  },
+  {
+   "ayah": 16,
+   "file": "034_016.mp3",
+   "start": 278.395,
+   "end": 298.275,
+   "duration": 19.88
+  },
+  {
+   "ayah": 17,
+   "file": "034_017.mp3",
+   "start": 298.275,
+   "end": 306.74,
+   "duration": 8.465
+  },
+  {
+   "ayah": 18,
+   "file": "034_018.mp3",
+   "start": 306.74,
+   "end": 325.33,
+   "duration": 18.59
+  },
+  {
+   "ayah": 19,
+   "file": "034_019.mp3",
+   "start": 325.33,
+   "end": 346.69,
+   "duration": 21.36
+  },
+  {
+   "ayah": 20,
+   "file": "034_020.mp3",
+   "start": 346.69,
+   "end": 357.75,
+   "duration": 11.06
+  },
+  {
+   "ayah": 21,
+   "file": "034_021.mp3",
+   "start": 357.75,
+   "end": 377.635,
+   "duration": 19.885
+  },
+  {
+   "ayah": 22,
+   "file": "034_022.mp3",
+   "start": 377.635,
+   "end": 401.735,
+   "duration": 24.1
+  },
+  {
+   "ayah": 23,
+   "file": "034_023.mp3",
+   "start": 401.735,
+   "end": 424.06,
+   "duration": 22.325
+  },
+  {
+   "ayah": 24,
+   "file": "034_024.mp3",
+   "start": 424.06,
+   "end": 441.655,
+   "duration": 17.595
+  },
+  {
+   "ayah": 25,
+   "file": "034_025.mp3",
+   "start": 441.655,
+   "end": 451.435,
+   "duration": 9.78
+  },
+  {
+   "ayah": 26,
+   "file": "034_026.mp3",
+   "start": 451.435,
+   "end": 464.14,
+   "duration": 12.705
+  },
+  {
+   "ayah": 27,
+   "file": "034_027.mp3",
+   "start": 464.14,
+   "end": 477.8,
+   "duration": 13.66
+  },
+  {
+   "ayah": 28,
+   "file": "034_028.mp3",
+   "start": 477.8,
+   "end": 497.2,
+   "duration": 19.4
+  },
+  {
+   "ayah": 29,
+   "file": "034_029.mp3",
+   "start": 497.2,
+   "end": 504.875,
+   "duration": 7.675
+  },
+  {
+   "ayah": 30,
+   "file": "034_030.mp3",
+   "start": 504.875,
+   "end": 515.4,
+   "duration": 10.525
+  },
+  {
+   "ayah": 31,
+   "file": "034_031.mp3",
+   "start": 515.4,
+   "end": 548.235,
+   "duration": 32.835
+  },
+  {
+   "ayah": 32,
+   "file": "034_032.mp3",
+   "start": 548.235,
+   "end": 565.65,
+   "duration": 17.415
+  },
+  {
+   "ayah": 33,
+   "file": "034_033.mp3",
+   "start": 565.65,
+   "end": 602.685,
+   "duration": 37.035
+  },
+  {
+   "ayah": 34,
+   "file": "034_034.mp3",
+   "start": 602.685,
+   "end": 618.945,
+   "duration": 16.26
+  },
+  {
+   "ayah": 35,
+   "file": "034_035.mp3",
+   "start": 618.945,
+   "end": 628.39,
+   "duration": 9.445
+  },
+  {
+   "ayah": 36,
+   "file": "034_036.mp3",
+   "start": 628.39,
+   "end": 642.905,
+   "duration": 14.515
+  },
+  {
+   "ayah": 37,
+   "file": "034_037.mp3",
+   "start": 642.905,
+   "end": 679.79,
+   "duration": 36.886
+  },
+  {
+   "ayah": 38,
+   "file": "034_038.mp3",
+   "start": 679.79,
+   "end": 691.75,
+   "duration": 11.96
+  },
+  {
+   "ayah": 39,
+   "file": "034_039.mp3",
+   "start": 691.75,
+   "end": 713.64,
+   "duration": 21.89
+  },
+  {
+   "ayah": 40,
+   "file": "034_040.mp3",
+   "start": 713.64,
+   "end": 731.04,
+   "duration": 17.4
+  },
+  {
+   "ayah": 41,
+   "file": "034_041.mp3",
+   "start": 731.04,
+   "end": 748.25,
+   "duration": 17.21
+  },
+  {
+   "ayah": 42,
+   "file": "034_042.mp3",
+   "start": 748.25,
+   "end": 768.28,
+   "duration": 20.03
+  },
+  {
+   "ayah": 43,
+   "file": "034_043.mp3",
+   "start": 768.28,
+   "end": 806.575,
+   "duration": 38.295
+  },
+  {
+   "ayah": 44,
+   "file": "034_044.mp3",
+   "start": 806.575,
+   "end": 820.855,
+   "duration": 14.28
+  },
+  {
+   "ayah": 45,
+   "file": "034_045.mp3",
+   "start": 820.855,
+   "end": 835.42,
+   "duration": 14.565
+  },
+  {
+   "ayah": 46,
+   "file": "034_046.mp3",
+   "start": 835.42,
+   "end": 865.185,
+   "duration": 29.765
+  },
+  {
+   "ayah": 47,
+   "file": "034_047.mp3",
+   "start": 865.185,
+   "end": 881.505,
+   "duration": 16.32
+  },
+  {
+   "ayah": 48,
+   "file": "034_048.mp3",
+   "start": 881.505,
+   "end": 886.535,
+   "duration": 5.03
+  },
+  {
+   "ayah": 49,
+   "file": "034_049.mp3",
+   "start": 886.535,
+   "end": 898.755,
+   "duration": 12.22
+  },
+  {
+   "ayah": 50,
+   "file": "034_050.mp3",
+   "start": 898.755,
+   "end": 916.91,
+   "duration": 18.155
+  },
+  {
+   "ayah": 51,
+   "file": "034_051.mp3",
+   "start": 916.91,
+   "end": 926.445,
+   "duration": 9.536
+  },
+  {
+   "ayah": 52,
+   "file": "034_052.mp3",
+   "start": 926.445,
+   "end": 938.355,
+   "duration": 11.91
+  },
+  {
+   "ayah": 53,
+   "file": "034_053.mp3",
+   "start": 938.355,
+   "end": 950.925,
+   "duration": 12.57
+  },
+  {
+   "ayah": 54,
+   "file": "034_054.mp3",
+   "start": 950.925,
+   "end": 968.46,
+   "duration": 17.535
+  }
+ ],
+ "total_duration": 968.362,
+ "source_duration": 968.36,
+ "s0": 0.1,
+ "basmala_file": "034_000.mp3",
+ "tail_cut": {
+  "from": 968.35,
+  "to": 968.46,
+  "seconds": 0.11,
+  "kind": "extend",
+  "text": ""
+ }
+}
