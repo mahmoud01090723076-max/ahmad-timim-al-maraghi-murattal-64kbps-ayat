@@ -22,6 +22,7 @@ It rewrites words.json, so run it between align_surah.py and boundary_fix.py:
 """
 
 import argparse
+import bisect
 import json
 import os
 import subprocess
@@ -36,6 +37,8 @@ import checks
 
 SPEECH_DB = 12.0      # a frame counts as speech above median - this
 MIN_SPEECH_S = 0.40   # this much speech inside a gap means words were dropped
+WINDOW_CONTEXT = 15.0 # seconds of audio re-transcribed either side of a gap: whisper
+                      # returns nothing on a window of a couple of seconds
 
 
 def pcm(path, t0, dur):
@@ -89,23 +92,66 @@ def transcribe_window(path, start, dur):
     return words
 
 
-def dedupe_by_time(words, min_gap=0.15):
-    """Keep one copy of each word: the overlap regions are transcribed twice.
+def clean_words(words, tol=0.03):
+    """Drop the duplicate tokens the piece merge leaves at its boundaries.
 
-    Two words are the same word when their midpoints are closer than min_gap; an
-    overlap test also drops a genuinely new word that merely starts a little before
-    the previous one ended, which is how recovered words disappeared.
+    The same filter scripts/transcribe_long.py applies to its merged word list, here
+    so a words.json written before that fix is cleaned on the way in: a word is
+    dropped when it is 0.01 s or shorter, or when another word's span already
+    contains it. No real word of the recitation goes missing, and the zero-length
+    copies stop poisoning every count and gap check.
     """
-    words = sorted(words, key=lambda w: (float(w[0]), float(w[1])))
-    out = []
-    for w in words:
+    order = sorted(range(len(words)), key=lambda i: (float(words[i][0]), -float(words[i][1])))
+    kept = []
+    for i in order:
+        s, e = float(words[i][0]), float(words[i][1])
+        if e - s <= 0.01:
+            continue
+        inside = False
+        for k in kept:
+            if float(k[0]) - tol <= s and e <= float(k[1]) + tol:
+                inside = True
+                break
+        if not inside:
+            kept.append(words[i])
+    kept.sort(key=lambda w: (float(w[0]), float(w[1])))
+    dropped = len(words) - len(kept)
+    if dropped:
+        print("surah: clean_words dropped %d duplicate/zero-length token(s), %d -> %d words"
+              % (dropped, len(words), len(kept)), flush=True)
+    return kept
+
+
+def merge_keep_old(old_words, new_words, tol=0.03):
+    """Add the recovered words to the old list without ever dropping an old word.
+
+    The window that fills a gap overlaps the words either side of it, so it
+    transcribes some of them a second time. An old word is the alignment's own
+    record of what was heard and is always kept, however short it is; only a new
+    word is ever discarded, and only when its midpoint already falls inside an old
+    word's span (plus tol) or inside a new word already kept. Time-only dedupe
+    compared midpoints and threw away short tokens (و، من، في) whose neighbours
+    overlapped them by a few hundredths of a second.
+    """
+    old = sorted(old_words, key=lambda w: (float(w[0]), float(w[1])))
+    starts = [float(w[0]) for w in old]
+    kept = []
+    for w in sorted(new_words, key=lambda x: (float(x[0]), float(x[1]))):
         mid = (float(w[0]) + float(w[1])) / 2.0
-        if out:
-            pmid = (float(out[-1][0]) + float(out[-1][1])) / 2.0
-            if abs(mid - pmid) < min_gap:
-                continue
-        out.append(w)
-    return out
+        i = bisect.bisect_right(starts, mid) - 1
+        dup = False
+        for j in (i - 1, i, i + 1):
+            if 0 <= j < len(old) and float(old[j][0]) - tol <= mid <= float(old[j][1]) + tol:
+                dup = True
+                break
+        if not dup:
+            for k in kept:
+                if float(k[0]) - tol <= mid <= float(k[1]) + tol:
+                    dup = True
+                    break
+        if not dup:
+            kept.append(w)
+    return old + kept
 
 
 def main():
@@ -124,10 +170,12 @@ def main():
     if not os.path.exists(words_path):
         sys.exit("missing %s (run align_surah.py first)" % words_path)
     data = json.load(open(words_path, encoding="utf-8"))
-    words = data["words"]
+    raw_words = data["words"]
+    first_before = min((float(w[0]) for w in raw_words), default=0.0)
+    last_before = max((float(w[1]) for w in raw_words), default=0.0)
+    words = clean_words(raw_words)
     words.sort(key=lambda w: w[0])
     n_before = len(words)
-    old_last_end = float(words[-1][1]) if words else 0.0
 
     done_path = os.path.join(args.out, "gap_audit.jsonl")
     done = set()
@@ -156,23 +204,31 @@ def main():
         if rnd == args.rounds:
             remaining = [(a, b, sp) for i, a, b, sp in gaps]
             break
+        # every gap in this round gets its window transcribed: filling one used to
+        # `break` out of the loop, so --rounds 3 meant at most 3 gaps per surah and
+        # the rest were reported as REVIEW without ever being tried.
+        added_this_round = 0
         for i, a, b, sp in gaps:
-            w0 = max(0.0, a - 2.0)
-            new = transcribe_window(src, w0, (b + 2.0) - w0)
-            fresh = [w for w in new if a - 0.05 < (w[0] + w[1]) / 2.0 < b + 0.05]
-            print("  gap %.2f-%.2f (%.1fs speech): %d word(s) recovered: %s"
+            w0 = max(0.0, a - WINDOW_CONTEXT)
+            new = transcribe_window(src, w0, (b + WINDOW_CONTEXT) - w0)
+            fresh = list(new)
+            print("  gap %.2f-%.2f (%.1fs speech): %d word(s) in the window: %s"
                   % (a, b, sp, len(fresh), " ".join(x[2].strip() for x in fresh)[:70]), flush=True)
             if fresh:
-                # keep everything before the hole and everything after it: the tail
-                # after the gap used to be filtered out by an inverted test, which
-                # dropped hundreds of words from words.json
-                before = words[:i + 1]
-                after = [w for w in words[i + 1:] if float(w[0]) >= b - 0.05]
-                words = dedupe_by_time(before + fresh + after)
+                # every old word stays; only the new ones are filtered for repeats
+                n_old = len(words)
+                words = sorted(merge_keep_old(words, fresh),
+                               key=lambda w: (float(w[0]), float(w[1])))
+                added = len(words) - n_old
+                print("     kept %d of them, %d -> %d words" % (added, n_old, len(words)), flush=True)
+                added_this_round += added
                 filled.append({"from": round(a, 3), "to": round(b, 3),
-                               "speech": round(sp, 3), "words": len(fresh)})
-                break        # indices moved, rescan
-        else:
+                               "speech": round(sp, 3), "words": added,
+                               "transcribed": len(fresh)})
+                with open(done_path, "a", encoding="utf-8") as fh:
+                    fh.write(json.dumps({"from": round(a, 3), "to": round(b, 3),
+                                         "speech": round(sp, 3), "words": added}) + "\n")
+        if not added_this_round:
             break
 
     man_path0 = os.path.join(args.out, "manifest.json")
@@ -183,19 +239,25 @@ def main():
         if end_rec - last_end > args.max_gap and (round(last_end, 2), round(end_rec, 2)) not in done:
             sp = speech_seconds(src, last_end, end_rec)
             if sp >= MIN_SPEECH_S:
-                w0 = max(0.0, last_end - 2.0)
-                new = transcribe_window(src, w0, end_rec + 2.0 - w0)
-                fresh = [w for w in new if float(w[0]) > last_end - 0.05]
-                print("  tail gap %.2f-%.2f (%.1fs speech): %d word(s) recovered: %s"
+                w0 = max(0.0, last_end - WINDOW_CONTEXT)
+                new = transcribe_window(src, w0, end_rec + WINDOW_CONTEXT - w0)
+                fresh = list(new)
+                print("  tail gap %.2f-%.2f (%.1fs speech): %d word(s) in the window: %s"
                       % (last_end, end_rec, sp, len(fresh),
                          " ".join(x[2].strip() for x in fresh)[:70]), flush=True)
                 with open(done_path, "a", encoding="utf-8") as fh:
                     fh.write(json.dumps({"from": round(last_end, 3), "to": round(end_rec, 3),
                                          "speech": round(sp, 3), "words": len(fresh)}) + "\n")
                 if fresh:
-                    words = dedupe_by_time(words + [w for w in fresh if float(w[0]) >= last_end - 0.05])
+                    n_old = len(words)
+                    words = sorted(merge_keep_old(words, fresh),
+                                   key=lambda w: (float(w[0]), float(w[1])))
+                    added = len(words) - n_old
+                    print("     kept %d of them, %d -> %d words" % (added, n_old, len(words)),
+                          flush=True)
                     filled.append({"from": round(last_end, 3), "to": round(end_rec, 3),
-                                   "speech": round(sp, 3), "words": len(fresh)})
+                                   "speech": round(sp, 3), "words": added,
+                                   "transcribed": len(fresh)})
 
     left_after = []
     for i in range(len(words) - 1):
@@ -226,14 +288,27 @@ def main():
         return 0 if not remaining else 1
 
     words.sort(key=lambda w: w[0])
+    # two hard guards before the file is touched: the merged list must still cover
+    # the whole recitation. A total that grew says nothing about the head (on surah
+    # 24 the first word moved to 30.24 s and the basmala plus ayah 1 were gone), so
+    # check the first and the last word themselves, and on failure leave the file
+    # exactly as it was.
+    first_after = float(words[0][0]) if words else 0.0
+    last_after = max((float(w[1]) for w in words), default=0.0)
+    bad = []
+    if first_after > 2.0 and first_after > first_before + 0.5:
+        bad.append("first word at %.2fs (was %.2fs)" % (first_after, first_before))
+    if last_after < last_before - 0.5:
+        bad.append("last word ends at %.2fs (was %.2fs)" % (last_after, last_before))
+    if bad:
+        print("surah %d: REFUSING to write, %s; words.json left untouched"
+              % (args.surah, "; ".join(bad)))
+        return 1
     if len(words) < n_before:
-        print("surah %d: REFUSING to write, %d words would become %d"
+        print("surah %d: WARNING, %d clean words became %d (old words were kept)"
               % (args.surah, n_before, len(words)))
-        return 1
-    if old_last_end - float(words[-1][1]) > 2.0:
-        print("surah %d: REFUSING to write, last word would move from %.3f back to %.3f"
-              % (args.surah, old_last_end, float(words[-1][1])))
-        return 1
+    print("surah %d: %d -> %d words written (first %.2fs, last %.2fs)"
+          % (args.surah, n_before, len(words), first_after, last_after))
     data["words"] = words
     data["spans"] = [[round(float(w[0]), 3), round(float(w[1]), 3), w[2].strip()] for w in words]
     data["gap_audit"] = {"filled": filled, "remaining": [

@@ -54,6 +54,36 @@ import watermark
 CACHE_VERSION = 2
 
 
+def clean_words(words, tol=0.03):
+    """Drop the duplicate tokens the piece merge leaves at its boundaries.
+
+    Two pieces overlap, so the words around a cut are transcribed twice and the
+    merge keeps both copies; the second copy can come out with zero length (surah
+    10 held four copies of [1460.23, 1460.23]). A token with no time breaks every
+    count and every boundary check downstream, so a word is dropped when it is
+    0.01 s or shorter, or when another word's span already contains it.
+    """
+    order = sorted(range(len(words)), key=lambda i: (float(words[i][0]), -float(words[i][1])))
+    kept = []
+    for i in order:
+        s, e = float(words[i][0]), float(words[i][1])
+        if e - s <= 0.01:
+            continue
+        inside = False
+        for k in kept:
+            if float(k[0]) - tol <= s and e <= float(k[1]) + tol:
+                inside = True
+                break
+        if not inside:
+            kept.append(words[i])
+    kept.sort(key=lambda w: (float(w[0]), float(w[1])))
+    dropped = len(words) - len(kept)
+    if dropped:
+        print("  clean_words: dropped %d duplicate/zero-length token(s), %d -> %d words"
+              % (dropped, len(words), len(kept)), flush=True)
+    return kept
+
+
 def recitation_wav(src, surah, end_of_recitation):
     """The same extraction align_surah.main() does, so piece cuts are sample accurate.
 
@@ -233,7 +263,7 @@ def main():
             sys.exit(75)
 
     words_by_piece = [load_cache(cache_dir, s, e, meta) for s, e, c in pcs]
-    merged = mufassal.map_words(merge(words_by_piece, pcs))
+    merged = clean_words(mufassal.map_words(merge(words_by_piece, pcs)))
 
     def chunked_transcribe(path, model_name, compute_type, device):
         return merged, None
