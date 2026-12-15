@@ -258,6 +258,16 @@ def check(surah, audio_dir, text_path, out_dir, model_name, compute, device, res
     db = checks.frame_db(checks.decode_pcm(master))
     thr = checks.silence_threshold(db)
 
+    man_files = {}
+    man_path = os.path.join(out_dir, "manifest.json")
+    if os.path.exists(man_path):
+        _m = json.load(open(man_path, encoding="utf-8"))
+        for _a in _m.get("ayahs", []):
+            try:
+                man_files[int(_a.get("ayah", -1))] = _a.get("file", "")
+            except (TypeError, ValueError):
+                continue
+
     times = {int(r["boundary"]): float(r["time"]) for r in rows}
     ckpt = os.path.join(out_dir, "roundtrip.jsonl")
     done = load_checkpoint(ckpt, times) if resume else {}
@@ -398,12 +408,34 @@ def check(surah, audio_dir, text_path, out_dir, model_name, compute, device, res
             leak_head = leaked(head, prev_words[-1])
             tail_sim = max([h[1] for h in tail_hits] or [0])
             head_sim = max([h[1] for h in head_hits] or [0])
+            cut_lvl = float(db[min(len(db) - 1, max(0, int(t / (checks.FRAME_MS / 1000.0))))])
             if text_ok:
                 result = "OK"
                 note = "text matches"
             elif min(sil_tail, sil_head) >= SILENCE_OK:
                 result = "PASS_ACOUSTIC"
                 note = "boundary in verified silence, text not matching"
+            elif cut_lvl > -30.0:
+                # The rule is that a cut may not split a word; silence is preferred, not
+                # required, because the recording has mawsu_l joins by nature. Above
+                # -30 dB the verdict comes from the two files themselves: the last word of
+                # file N must be the last word of ayah N and the first word of file N+1
+                # must be the first word of ayah N+1.
+                pw = edge_word(transcribe, os.path.join(out_dir, man_files.get(b - 1, "")), tail=True)
+                nw = edge_word(transcribe, os.path.join(out_dir, man_files.get(b, "")), tail=False)
+                ok_prev = bool(pw) and present([pw], need_tail[-1])[0]
+                ok_next = bool(nw) and present([nw], need_head[0])[0]
+                if ok_prev and ok_next:
+                    result = "PASS_MAWSUL_VERIFIED"
+                    note = ("cut at %.1f dB (above -30): file %s ends with %r = last word of the "
+                            "previous ayah and file %s starts with %r = first word of the next ayah"
+                            % (cut_lvl, man_files.get(b - 1, ""), pw, man_files.get(b, ""), nw))
+                else:
+                    result = "REVIEW"
+                    note = ("cut at %.1f dB and the files do not prove both edges: %s ends with %r "
+                            "(want %r), %s starts with %r (want %r)"
+                            % (cut_lvl, man_files.get(b - 1, ""), pw, need_tail[-1],
+                               man_files.get(b, ""), nw, need_head[0]))
             elif ((leak_tail or leak_head) and tail_sim >= 0.9 and head_sim >= 0.9
                   and tail_ok and head_ok):
                 # a mawsu_l join: both edges' words are present, only the leak test objects
@@ -574,6 +606,16 @@ def _cut_silence(db, t, below=-35.0, span=0.35, onset_ms=50):
     seg = [float(x) for x in db[k:k2 + 1]]
     onset = bool(seg) and max(seg) > -30.0
     return sil, onset, float(db[k])
+
+
+def edge_word(transcribe, path, tail):
+    """Last (or first) word actually present in a produced file, or None."""
+    if not path or not os.path.exists(path):
+        return None
+    toks = join_disjoint_letters(checks.normalize(transcribe(path)))
+    if not toks:
+        return None
+    return toks[-1] if tail else toks[0]
 
 
 def main():
