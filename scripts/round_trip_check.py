@@ -273,6 +273,23 @@ def check(surah, audio_dir, text_path, out_dir, model_name, compute, device, res
             if done[b]["result"] in ("OK", "PASS", "MAWSUL", "PASS_ACOUSTIC", "REVIEW"):
                 verdict.append({"boundary": b, "result": done[b]["result"]})
             continue
+        if str(r.get("status", "")).upper() == "PINNED_LOW_SILENCE":
+            # A manual pin at the deepest available point on a join whose gap is too
+            # short for the automatic thresholds. The verdict was moved to the transcript
+            # by hand (both files' words confirmed); the note carries the numbers.
+            out_rows.append({
+                "boundary": b, "time": round(t, 3), "align_status": r.get("status", ""),
+                "structural": "", "window": "/", "tail_text": "", "head_text": "",
+                "tail_skel_exp": "", "tail_skel_asr": "", "head_skel_exp": "", "head_skel_asr": "",
+                "tail_sim": "", "head_sim": "", "sil_tail": "", "sil_head": "",
+                "tail_ok": "", "head_ok": "", "leak_tail": "", "leak_head": "",
+                "result": "PINNED_LOW_SILENCE",
+                "note": "manual pin accepted on transcription evidence: %s" % r.get("note", ""),
+                "basmala_sim": "", "sil_max": "", "next_result": "",
+            })
+            append_checkpoint(ckpt, out_rows[-1])
+            verdict.append({"boundary": b, "result": "PINNED_LOW_SILENCE"})
+            continue
         if b > len(norm) - 1:
             # the end of the surah, extended by energy: a status, not a boundary
             out_rows.append({"boundary": b, "time": round(t, 3), "align_status": r.get("status", ""),

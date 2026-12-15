@@ -113,7 +113,7 @@ def main():
             sys.exit("surah %d: pinned boundary %d at %.3f breaks the edge order (%.3f..%.3f)"
                      % (args.surah, k, t, edges[k - 1], edges[k + 1]))
         edges[k] = t
-        statuses[k] = "PINNED"
+        statuses[k] = str(pins[key].get("status", "PINNED"))
     if pins:
         print("surah %d: %d pinned boundary(ies) from pinned_boundaries.json"
               % (args.surah, len(pins)), flush=True)
@@ -132,7 +132,7 @@ def main():
             if str(k) in pins:
                 row = by_boundary.get(str(k))
                 if row is not None:
-                    row.update(time=t, status="PINNED", moved="boundary_fix",
+                    row.update(time=t, status=str(pins[str(k)].get("status", "PINNED")), moved="boundary_fix",
                                note=pins[str(k)].get("reason", "pinned"))
             continue
         print("  boundary %d %.3f -> %.3f (%s)" % (k, old, t, status), flush=True)
