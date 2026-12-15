@@ -2,8 +2,8 @@
  "surah": 1,
  "ayah_count": 7,
  "s0": 0.0,
- "total_duration": 50.84,
- "source_duration": 50.84,
+ "total_duration": 53.62,
+ "source_duration": 53.62,
  "watermark_found": false,
  "ayahs": [
   {
@@ -52,8 +52,8 @@
    "ayah": 7,
    "file": "001_007.mp3",
    "start": 38.69,
-   "end": 50.84,
-   "duration": 12.15
+   "end": 53.62,
+   "duration": 14.93
   }
  ],
  "note": "built on the Kufic count (6236 ayahs): the basmala is ayah 1 of al-Fatiha, so 001_001 carries the isti'adhah and ayah 1; ayahs 2-7 one file each; ayah 7 is the whole last ayah",
