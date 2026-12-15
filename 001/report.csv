@@ -1,7 +1,7 @@
 boundary,time,status,note
-0,18.87,PASS_ACOUSTIC,boundary in verified silence (round-trip text did not match: whisper spelling)
-1,23.0,PASS_ACOUSTIC,boundary in verified silence (round-trip text did not match: whisper spelling)
-2,26.81,PASS_ACOUSTIC,boundary in verified silence (round-trip text did not match: whisper spelling)
-3,33.21,PASS_ACOUSTIC,boundary in verified silence (round-trip text did not match: whisper spelling)
-4,38.69,PASS_ACOUSTIC,boundary in verified silence (round-trip text did not match: whisper spelling)
-5,43.93,REVIEW,text not matching and no verified silence
+0,12.83,PASS,cut in silence between ayah 1 and 2
+1,18.96,PASS,cut in silence between ayah 2 and 3
+2,23.0,PASS,cut in silence between ayah 3 and 4
+3,26.84,PASS,cut in silence between ayah 4 and 5
+4,33.21,PASS,cut in silence between ayah 5 and 6
+5,38.69,PASS,cut in silence between ayah 6 and 7

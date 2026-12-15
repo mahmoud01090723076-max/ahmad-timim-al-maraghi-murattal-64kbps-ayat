@@ -1,7 +1,7 @@
 boundary,time,align_status,structural,window,tail_text,head_text,tail_skel_exp,tail_skel_asr,head_skel_exp,head_skel_asr,tail_sim,head_sim,sil_tail,sil_head,tail_ok,head_ok,leak_tail,leak_head,result,note,basmala_sim,sil_max,next_result
-0,18.87,PASS,False,4.0/4.0,الله رب العالمين,الرحمن الرحيم,رحمنرحم,لهربعلمن,بسمله,رحمنرحم,0.5,0.333,0.98,0.27,False,False,False,True,PASS_ACOUSTIC,"boundary in verified silence, text not matching",,,
-1,23.0,PASS,False,4.0/4.0,الرحمن الرحيم,مالك يوم الدين,رحمنرحم,رحمنرحم,حمدله,ملكمدن,1.0,0.333,0.75,0.38,True,False,False,False,PASS_ACOUSTIC,"boundary in verified silence, text not matching",,,
-2,26.81,PASS,False,4.0/4.0,مالك يوم الدين,اياك نعبد واياك,ربعلمن,ملكمدن,رحمنرحم,كنعبدك,0.25,0.0,0.39,0.9,False,False,False,False,PASS_ACOUSTIC,"boundary in verified silence, text not matching",,,
-3,33.21,PASS,False,4.0/4.0,عبد واياك نستعين,اهدنا الصراق المستقل,رحمنرحم,عبدكنستعن,ملكم,هدنصرقمستقل,0.2,0.2,0.44,0.9,False,False,False,False,PASS_ACOUSTIC,"boundary in verified silence, text not matching",,,
-4,38.69,PASS,False,4.0/4.0,من الصراق المستقيم,صراق الذين ان عمتا,مدن,منصرقمستقم,كنعبد,صرقذننعمت,0.5,0.25,0.25,0.73,False,False,False,False,PASS_ACOUSTIC,"boundary in verified silence, text not matching",,,
-5,43.93,PASS,False,4.0/4.0,وقل الذين ان عمت عليهم,وغير المغطوب عليهم ولو,كنستعن,قلذننعمتعلهم,هدنصرط,غرمغطبعلهمل,0.2,0.333,0.0,0.0,False,False,False,False,REVIEW,text not matching and no verified silence,,,
+0,12.83,PASS,False,4.0/4.0,الرحمن الرحيم,الحمد لله رب العام,رحمنرحم,رحمنرحم,بسمله,حمدلهربعم,1.0,1.0,0.93,0.34,True,False,False,False,PASS_ACOUSTIC,"boundary in verified silence, text not matching",,,
+1,18.96,PASS,False,4.0/4.0,الله رب العالمين,الرحمن الرحيم,رحمنرحم,لهربعلمن,حمدله,رحمنرحم,0.5,0.5,1.07,0.18,False,False,False,True,PASS_ACOUSTIC,"boundary in verified silence, text not matching",,,
+2,23.0,PASS,False,4.0/4.0,الرحمن الرحيم,مالك يوم الدين,ربعلمن,رحمنرحم,رحمنرحم,ملكمدن,0.5,0.333,0.75,0.38,False,False,True,False,PASS_ACOUSTIC,"boundary in verified silence, text not matching",,,
+3,26.84,PASS,False,4.0/4.0,مالك يوم الدين,اياك نعبد واياك,رحمنرحم,ملكمدن,ملكم,كنعبدك,0.333,0.333,0.42,0.87,False,False,True,False,PASS_ACOUSTIC,"boundary in verified silence, text not matching",,,
+4,33.21,PASS,False,4.0/4.0,عبد واياك نستعين,اهدنا الصراق المستقل,مدن,عبدكنستعن,كنعبد,هدنصرقمستقل,0.2,0.0,0.44,0.9,False,False,True,False,PASS_ACOUSTIC,"boundary in verified silence, text not matching",,,
+5,38.69,PASS,False,4.0/4.0,من الصراق المستقيم,صراق الذين ان عمتا,كنستعن,منصرقمستقم,هدنصرط,صرقذننعمت,0.4,0.667,0.25,0.73,False,False,False,False,PASS_ACOUSTIC,"boundary in verified silence, text not matching",,,
