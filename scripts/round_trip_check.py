@@ -379,12 +379,27 @@ def check(surah, audio_dir, text_path, out_dir, model_name, compute, device, res
                        and not leaked(tail, next_words[0]) and not leaked(head, prev_words[-1]))
             leak_tail = leaked(tail, next_words[0])
             leak_head = leaked(head, prev_words[-1])
+            tail_sim = max([h[1] for h in tail_hits] or [0])
+            head_sim = max([h[1] for h in head_hits] or [0])
             if text_ok:
                 result = "OK"
                 note = "text matches"
             elif min(sil_tail, sil_head) >= SILENCE_OK:
                 result = "PASS_ACOUSTIC"
                 note = "boundary in verified silence, text not matching"
+            elif ((leak_tail or leak_head) and tail_sim >= 0.9 and head_sim >= 0.9
+                  and tail_ok and head_ok):
+                # a mawsu_l join: both edges' words are present, only the leak test objects
+                cut_sil, onset_soon, cut_lvl = _cut_silence(db, t)
+                if cut_sil >= 0.05 and not onset_soon:
+                    result = "PASS_MAWSUL_LEAK"
+                    note = ("mawsu_l leak allowed: %.3f s below -35 dB at the cut (cut at %.1f dB), "
+                            "no onset in the first 50 ms, tail_sim %.2f head_sim %.2f, "
+                            "both edges confirmed" % (cut_sil, cut_lvl, tail_sim, head_sim))
+                else:
+                    result = "REVIEW"
+                    note = ("leak and cut not verified: %.3f s below -35 dB, onset in 50 ms=%s, "
+                            "cut at %.1f dB" % (cut_sil, onset_soon, cut_lvl))
             else:
                 result = "REVIEW"
                 note = "text not matching and no verified silence"
@@ -518,6 +533,30 @@ def check(surah, audio_dir, text_path, out_dir, model_name, compute, device, res
                "window": WINDOW, "fallback": FALLBACK}
     json.dump(summary, open(os.path.join(out_dir, "roundtrip.json"), "w"), ensure_ascii=False, indent=1)
     return summary
+
+
+def _cut_silence(db, t, below=-35.0, span=0.35, onset_ms=50):
+    """(seconds of sub-`below` dB audio at the cut, onset within onset_ms, level at the cut).
+
+    Used only by the PASS_MAWSUL_LEAK rule: the leak test refuses a boundary whose tail
+    window still holds the next ayah's first word, and that happens on a mawsu_l join
+    where the reciter leaves only a short gap. The gap has to be real and measured on the
+    master, and nothing may start in the 50 ms after the cut.
+    """
+    fr = checks.FRAME_MS / 1000.0
+    n = len(db)
+    k = min(n - 1, max(0, int(t / fr)))
+    a = k
+    while a > 0 and db[a] < below and (k - a) * fr < span:
+        a -= 1
+    b = k
+    while b < n - 1 and db[b] < below and (b - k) * fr < span:
+        b += 1
+    sil = (b - a) * fr
+    k2 = min(n - 1, int((t + onset_ms / 1000.0) / fr))
+    seg = [float(x) for x in db[k:k2 + 1]]
+    onset = bool(seg) and max(seg) > -30.0
+    return sil, onset, float(db[k])
 
 
 def main():
