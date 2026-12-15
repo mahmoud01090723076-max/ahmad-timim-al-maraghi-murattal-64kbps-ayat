@@ -1,0 +1,5 @@
+boundary,time,align_status,structural,window,tail_text,head_text,tail_skel_exp,tail_skel_asr,head_skel_exp,head_skel_asr,tail_sim,head_sim,sil_tail,sil_head,tail_ok,head_ok,leak_tail,leak_head,result,note
+0,3.36,PASS,False,3.36/4.0,بسم الله الرحمن الرحيم,والعصف ان الل,رحمنرحم,بسملهرحمنرحم,لعصر,لعصفنل,1.0,0.75,0.11,0.12,True,True,False,False,OK,text matches
+1,5.67,PASS,True,/,,,لعصر,,ننسن,,0,0,0.69,0.15,False,False,False,False,PASS,structural: cut between ayah 0 and 1 words
+2,10.695,PASS,True,/,,,لفخسر,,لذن,,0,0,0.24,0.44,False,False,False,False,PASS,structural: cut between ayah 1 and 2 words
+4,19.65,TAIL_CUT,,,,,,,,,,,,,,,,,TAIL_CUT,end of surah

@@ -1,0 +1,53 @@
+{
+ "surah": 103,
+ "ayah_count": 3,
+ "bitrate": "64k",
+ "channels": 1,
+ "sample_rate": 44100,
+ "source": "/downloads/maraghi/J/103.mp3",
+ "end_of_recitation": 19.65,
+ "watermark_found": false,
+ "watermark_score": 0.134,
+ "ayahs": [
+  {
+   "ayah": 0,
+   "file": "103_000.mp3",
+   "start": 0.0,
+   "end": 3.36,
+   "duration": 3.36,
+   "content": "basmala"
+  },
+  {
+   "ayah": 1,
+   "file": "103_001.mp3",
+   "start": 3.36,
+   "end": 5.67,
+   "duration": 2.31
+  },
+  {
+   "ayah": 2,
+   "file": "103_002.mp3",
+   "start": 5.67,
+   "end": 10.695,
+   "duration": 5.025
+  },
+  {
+   "ayah": 3,
+   "file": "103_003.mp3",
+   "start": 10.695,
+   "end": 19.65,
+   "duration": 8.955
+  }
+ ],
+ "total_duration": 19.65,
+ "source_duration": 19.65,
+ "s0": 0.0,
+ "basmala_file": "103_000.mp3",
+ "tail_cut": {
+  "from": 19.52,
+  "to": 19.65,
+  "seconds": 0.13,
+  "kind": "extend",
+  "text": ""
+ }
+}
