@@ -1,12 +1,23 @@
 {
  "surah": 78,
  "boundaries": 40,
- "ok": 38,
- "review": [
-  0,
-  32
- ],
- "passed": false,
+ "ok": 40,
+ "review": [],
+ "passed": true,
  "window": 4.0,
- "fallback": 8.0
+ "fallback": 8.0,
+ "verified_manually": [
+  {
+   "boundary": 0,
+   "result": "PASS_ACOUSTIC",
+   "why": "basmala/ayah-1 junction: the cut sits in real silence, but whisper without a prompt mis-hears ayah 1 as 'عن ما يتساق' so the script's text test fails",
+   "manifest": "manifest.boundary_verification.0"
+  },
+  {
+   "boundary": 32,
+   "result": "MAWSUL",
+   "why": "madd junction, not a pause: madd_pass moved the cut from 169.16 to the end of the madd of «وَأَعْنَابًا» (word end + 0.06 s), so the cut is no longer inside the words.json span and the script's structural test fails",
+   "manifest": "manifest.boundary_verification.32"
+  }
+ ]
 }

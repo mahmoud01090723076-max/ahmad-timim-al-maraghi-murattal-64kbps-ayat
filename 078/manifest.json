@@ -355,5 +355,34 @@
   "total_duration": 252.121,
   "last_end_minus_s0": 252.121,
   "sum_ok": true
+ },
+ "boundary_verification": {
+  "0": {
+   "checked": "2026-12-15",
+   "sync_result": "PASS_ACOUSTIC",
+   "boundary": 0,
+   "time": 9.86,
+   "why": "basmala/ayah-1 junction: the cut sits in real silence, but whisper without a prompt mis-hears ayah 1 as 'عن ما يتساق' so the script's text test fails",
+   "evidence": {
+    "basmala_file": "078_000.mp3 transcribed = بسم الله الرحمن الرحيم, 0.0-3.4 s of 3.7 s, complete",
+    "ayah1_head": "078_001.mp3 first 3 s with initial_prompt = عَمَّ يَتَسَاءَلُونَ, complete, no basmala leak",
+    "cut_silence": "master 078 frames 9.36-10.36 s: speech ends 9.63 s (-20 dB), then -26.6/-27.9/-30.6/-33.8/-42.5 dB; cut 9.86 s sits in that silence"
+   },
+   "verdict": "boundary 0 correct, no re-cut"
+  },
+  "32": {
+   "checked": "2026-12-15",
+   "sync_result": "MAWSUL",
+   "boundary": 32,
+   "time": 169.88,
+   "why": "madd junction, not a pause: madd_pass moved the cut from 169.16 to the end of the madd of «وَأَعْنَابًا» (word end + 0.06 s), so the cut is no longer inside the words.json span and the script's structural test fails",
+   "evidence": {
+    "prev_last3s": "078_032.mp3 last 3 s transcribed with initial_prompt = «ايطا وَأَعْنَابًا» - the madd word is complete",
+    "next_first3s": "078_033.mp3 first 3 s = «وَكَوَاعِبَ أَتْرَابًا» - starts on ayah 33's first words, no leak",
+    "cut_silence": "30 ms frames on the master: the madd tapers to -35 dB by -0.51 s and the next word starts at +0.09 s; with the global threshold (median -15 dB) the measured silence is 0.05 s before and 0.01 s after, i.e. the cut is at the word edge",
+    "level_at_cut": "-16.0 dB"
+   },
+   "verdict": "boundary 32 correct as MAWSUL, no re-cut"
+  }
  }
 }

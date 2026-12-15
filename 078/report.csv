@@ -1,5 +1,5 @@
 boundary,time,status,level,tail,head,moved,note
-0,9.86,REVIEW,,0.1,0.82,,"text not matching and no verified silence | verified manually: 078_000 = basmala complete (3.4/3.7 s), 078_001 head with initial_prompt = عَمَّ يَتَسَاءَلُونَ, cut 9.86 s in real silence (master -20 dB at 9.63 s falling to -42 dB); see manifest.boundary_0_verification"
+0,9.86,PASS_ACOUSTIC,,0.1,0.82,,"text not matching and no verified silence | verified manually: 078_000 = basmala complete (3.4/3.7 s), 078_001 head with initial_prompt = عَمَّ يَتَسَاءَلُونَ, cut 9.86 s in real silence (master -20 dB at 9.63 s falling to -42 dB); see manifest.boundary_0_verification | manually verified: see manifest.boundary_verification.0"
 1,15.975,PASS,-34.8,0.645,0.395,,
 2,19.5,PASS,-36.0,0.45,0.39,,
 3,23.77,PASS,-38.2,0.56,0.42,,
@@ -31,7 +31,7 @@ boundary,time,status,level,tail,head,moved,note
 29,153.06,PASS,-33.1,0.13,0.17,,
 30,159.25,PASS,-33.3,0.1,0.2,,
 31,165.1,PASS,-40.4,0.49,1.41,,
-32,169.88,MAWSUL,-16.0,0.15,0.15,madd_end,"mawsu_l: cut was inside 'واعنابا', moved after it | madd_end_verified: cut at madd end, prev file transcribed (last 3s) contains the complete final word, next file starts on the next ayah first word"
+32,169.88,MAWSUL,-16.0,0.15,0.15,madd_end,"mawsu_l: cut was inside 'واعنابا', moved after it | madd_end_verified: cut at madd end, prev file transcribed (last 3s) contains the complete final word, next file starts on the next ayah first word | manually verified: see manifest.boundary_verification.32"
 33,172.265,PASS_TIGHT,-30.6,0.095,0.205,,
 34,176.105,PASS,-34.5,0.955,0.125,,
 35,183.6,PASS,-41.5,1.11,2.93,,

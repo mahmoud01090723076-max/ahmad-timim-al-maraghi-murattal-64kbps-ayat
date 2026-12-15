@@ -1,5 +1,5 @@
 boundary,time,align_status,structural,window,tail_text,head_text,tail_skel_exp,tail_skel_asr,head_skel_exp,head_skel_asr,tail_sim,head_sim,sil_tail,sil_head,tail_ok,head_ok,leak_tail,leak_head,result,note
-0,9.86,PASS,False,4.0/4.0,بسم الله الرحمن الرحيم,عن ما يتساق,رحمنرحم,بسملهرحمنرحم,عمتسلن,عنمتسق,1.0,0.5,0.0,0.0,True,False,False,False,REVIEW,text not matching and no verified silence
+0,9.86,PASS,False,4.0/4.0,بسم الله الرحمن الرحيم,عن ما يتساق,رحمنرحم,بسملهرحمنرحم,عمتسلن,عنمتسق,1.0,0.5,0.0,0.0,True,False,False,False,PASS_ACOUSTIC,"manually verified (basmala/ayah-1 junction: the cut sits in real silence, but whisper without a prompt mis-hears ayah 1 as 'عن ما يتساق' so the script's text test fails); see manifest.boundary_verification.0"
 1,15.975,PASS,True,/,,,عمتسلن,,عننب,,0,0,0.31,0.31,False,False,False,False,PASS,structural: cut between ayah 0 and 1 words
 2,19.5,PASS,True,/,,,نبعظم,,ذهم,,0,0,0.29,0.28,False,False,False,False,PASS,structural: cut between ayah 1 and 2 words
 3,23.77,PASS,True,/,,,فهمختلفن,,كلسعلمن,,0,0,0.42,0.45,False,False,False,False,PASS,structural: cut between ayah 2 and 3 words
@@ -31,7 +31,7 @@ boundary,time,align_status,structural,window,tail_text,head_text,tail_skel_exp,t
 29,153.06,PASS,True,/,,,حصنهكتب,,فذقفلن,,0,0,0.18,0.13,False,False,False,False,MAWSUL,structural: cut between ayah 28 and 29 words
 30,159.25,PASS,True,/,,,لعذب,,نلمتقن,,0,0,0.09,0.08,False,False,False,False,MAWSUL,structural: cut between ayah 29 and 30 words
 31,165.1,PASS,True,/,,,لمتقنمفز,,حدقعنب,,0,0,0.24,0.23,False,False,False,False,PASS,structural: cut between ayah 30 and 31 words
-32,169.88,MAWSUL,False,4.0/4.0,اعطو اعناب,وكواعب التناب وكاس,حدقعنب,عطعنب,كعبترب,كعبتنبكس,1.0,1.0,0.39,0.04,False,True,False,False,REVIEW,text not matching and no verified silence
+32,169.88,MAWSUL,False,4.0/4.0,اعطو اعناب,وكواعب التناب وكاس,حدقعنب,عطعنب,كعبترب,كعبتنبكس,1.0,1.0,0.39,0.04,False,True,False,False,MAWSUL,"manually verified (madd junction, not a pause: madd_pass moved the cut from 169.16 to the end of the madd of «وَأَعْنَابًا» (word end + 0.06 s), so the cut is no longer inside the words.json span and the script's structural test fails); see manifest.boundary_verification.32"
 33,172.265,PASS_TIGHT,True,/,,,كعبترب,,كسدهق,,0,0,0.03,0.03,False,False,False,False,MAWSUL,structural: cut between ayah 32 and 33 words
 34,176.105,PASS,True,/,,,كسدهق,,لسمعن,,0,0,0.13,0.38,False,False,False,False,MAWSUL,structural: cut between ayah 33 and 34 words
 35,183.6,PASS,True,/,,,لكذب,,جزمن,,0,0,0.35,0.34,False,False,False,False,PASS,structural: cut between ayah 34 and 35 words
