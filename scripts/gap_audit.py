@@ -126,6 +126,8 @@ def main():
     data = json.load(open(words_path, encoding="utf-8"))
     words = data["words"]
     words.sort(key=lambda w: w[0])
+    n_before = len(words)
+    old_last_end = float(words[-1][1]) if words else 0.0
 
     done_path = os.path.join(args.out, "gap_audit.jsonl")
     done = set()
@@ -161,9 +163,12 @@ def main():
             print("  gap %.2f-%.2f (%.1fs speech): %d word(s) recovered: %s"
                   % (a, b, sp, len(fresh), " ".join(x[2].strip() for x in fresh)[:70]), flush=True)
             if fresh:
-                kept = [w for w in words[:i + 1]]
-                kept += [w for w in words[i + 1:] if float(w[1]) <= a + 0.05]
-                words = dedupe_by_time(kept + fresh)
+                # keep everything before the hole and everything after it: the tail
+                # after the gap used to be filtered out by an inverted test, which
+                # dropped hundreds of words from words.json
+                before = words[:i + 1]
+                after = [w for w in words[i + 1:] if float(w[0]) >= b - 0.05]
+                words = dedupe_by_time(before + fresh + after)
                 filled.append({"from": round(a, 3), "to": round(b, 3),
                                "speech": round(sp, 3), "words": len(fresh)})
                 break        # indices moved, rescan
@@ -188,7 +193,7 @@ def main():
                     fh.write(json.dumps({"from": round(last_end, 3), "to": round(end_rec, 3),
                                          "speech": round(sp, 3), "words": len(fresh)}) + "\n")
                 if fresh:
-                    words = dedupe_by_time(words + fresh)
+                    words = dedupe_by_time(words + [w for w in fresh if float(w[0]) >= last_end - 0.05])
                     filled.append({"from": round(last_end, 3), "to": round(end_rec, 3),
                                    "speech": round(sp, 3), "words": len(fresh)})
 
@@ -221,6 +226,14 @@ def main():
         return 0 if not remaining else 1
 
     words.sort(key=lambda w: w[0])
+    if len(words) < n_before:
+        print("surah %d: REFUSING to write, %d words would become %d"
+              % (args.surah, n_before, len(words)))
+        return 1
+    if old_last_end - float(words[-1][1]) > 2.0:
+        print("surah %d: REFUSING to write, last word would move from %.3f back to %.3f"
+              % (args.surah, old_last_end, float(words[-1][1])))
+        return 1
     data["words"] = words
     data["spans"] = [[round(float(w[0]), 3), round(float(w[1]), 3), w[2].strip()] for w in words]
     data["gap_audit"] = {"filled": filled, "remaining": [
