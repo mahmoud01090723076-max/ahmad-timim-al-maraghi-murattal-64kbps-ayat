@@ -273,15 +273,15 @@
    "ayah": 37,
    "file": "079_037.mp3",
    "start": 171.81,
-   "end": 175.365,
-   "duration": 3.555
+   "end": 178.45,
+   "duration": 6.64
   },
   {
    "ayah": 38,
    "file": "079_038.mp3",
-   "start": 175.365,
+   "start": 178.45,
    "end": 188.4,
-   "duration": 13.035
+   "duration": 9.95
   },
   {
    "ayah": 39,
@@ -350,5 +350,11 @@
   "seconds": 0.31,
   "kind": "extend",
   "text": ""
+ },
+ "madd_end_verified": {
+  "boundary": 38,
+  "from": 175.365,
+  "to": 178.45,
+  "evidence": "transcribed 171.81-178.45 -> «فأما من طفر» (فأما من طغى) complete; 178.45-183 -> «وآثر الحياة الدنيا»; no real silence between 173 and 181.5, so the cut is the mawsu_l edge after the madd"
  }
 }
