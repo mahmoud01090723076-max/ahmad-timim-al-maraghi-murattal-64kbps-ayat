@@ -36,7 +36,12 @@
    "file": "091_003.mp3",
    "start": 10.285,
    "end": 14.05,
-   "duration": 3.765
+   "duration": 3.765,
+   "joined_boundary": true,
+   "joined_silence_s": [
+    0.07,
+    0.21
+   ]
   },
   {
    "ayah": 4,
@@ -78,7 +83,12 @@
    "file": "091_009.mp3",
    "start": 33.92,
    "end": 38.55,
-   "duration": 4.63
+   "duration": 4.63,
+   "joined_boundary": true,
+   "joined_silence_s": [
+    0.0,
+    0.0
+   ]
   },
   {
    "ayah": 10,
@@ -106,7 +116,12 @@
    "file": "091_013.mp3",
    "start": 49.72,
    "end": 56.57,
-   "duration": 6.85
+   "duration": 6.85,
+   "joined_boundary": true,
+   "joined_silence_s": [
+    0.0,
+    0.0
+   ]
   },
   {
    "ayah": 14,

@@ -64,7 +64,12 @@
    "file": "099_007.mp3",
    "start": 30.38,
    "end": 37.07,
-   "duration": 6.69
+   "duration": 6.69,
+   "joined_boundary": true,
+   "joined_silence_s": [
+    0.0,
+    0.0
+   ]
   },
   {
    "ayah": 8,
