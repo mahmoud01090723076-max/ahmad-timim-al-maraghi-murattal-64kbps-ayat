@@ -209,7 +209,7 @@ def fix_madd(args, src, out_dir, rows, manifest):
         lthr = silence_threshold(ldb)
         k = int(r["boundary"])
         kc = min(len(ldb) - 1, max(0, int(1.5 * 1000 / checks.FRAME_MS)))
-        tail, head = checks.acoustic_gap(ldb, kc, lthr)
+        tail, head = checks.acoustic_gap(ldb, 1.5, lthr)   # seconds, not a frame index
         if 1 <= k < len(ay) - 1:
             d1 = cut_file(src, os.path.join(out_dir, ay[k]["file"]), ay[k]["start"], new_t, args.bitrate)
             d2 = cut_file(src, os.path.join(out_dir, ay[k + 1]["file"]), new_t, ay[k + 1]["end"], args.bitrate)

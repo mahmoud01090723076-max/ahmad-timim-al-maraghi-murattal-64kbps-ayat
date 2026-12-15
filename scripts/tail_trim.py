@@ -156,12 +156,13 @@ def main():
     else:
         new_end = round(speech_end + EDGE_PAD, 3)
 
-    if new_end >= last["end"] - 0.02:
+    if abs(new_end - last["end"]) < 0.02:
         print("surah %d: last file already ends at the last word (speech ends %.3f, file %.3f), "
-              "nothing to cut" % (args.surah, speech_end, last["end"]))
+              "nothing to change" % (args.surah, speech_end, last["end"]))
         return
-    print("surah %d: speech ends %.3f (energy, thr %.1f dB), file ended %.3f, cut %.3fs%s"
-          % (args.surah, speech_end, thr, last["end"], last["end"] - new_end,
+    print("surah %d: speech ends %.3f (energy, thr %.1f dB), file ends %.3f, %s %.3fs%s"
+          % (args.surah, speech_end, thr, last["end"],
+             "extend" if new_end > last["end"] else "cut", abs(new_end - last["end"]),
              (" before %r" % removed) if removed else ""), flush=True)
     if args.dry_run:
         return
@@ -173,20 +174,22 @@ def main():
     manifest["source_duration"] = round(ay[-1]["end"] - manifest.get("s0", ay[0]["start"]), 3)
     manifest["end_of_recitation"] = round(new_end, 3)
     manifest["tail_cut"] = {"from": round(old_end, 3), "to": round(new_end, 3),
-                            "seconds": round(old_end - new_end, 3), "text": removed}
+                            "seconds": round(new_end - old_end, 3),
+                            "kind": "extend" if new_end > old_end else "cut", "text": removed}
     json.dump(manifest, open(man_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
     if os.path.exists(rep_path):
         rows = list(csv.DictReader(open(rep_path, newline="", encoding="utf-8")))
         fields = list(rows[0].keys()) if rows else list(FIELDS)
-        rows = [r for r in rows if str(r.get("boundary")) != "tail"]
+        rows = [r for r in rows if str(r.get("boundary")) not in ("tail", str(len(ay)))]
         if "note" not in fields:
             fields.append("note")
-        row = {"boundary": "tail", "time": round(new_end, 3), "status": "TAIL_CUT",
+        row = {"boundary": str(len(ay)), "time": round(new_end, 3), "status": "TAIL_CUT",
                "level": round(float(db[k]), 1), "tail": round(new_end - speech_end, 3), "head": "",
                "moved": "%.3f -> %.3f" % (old_end, new_end),
-               "note": "cut %.3fs of tail%s" % (old_end - new_end,
-                                                (": " + removed) if removed else "")}
+               "note": "%s %.3fs of tail%s" % ("extended" if new_end > old_end else "cut",
+                                               abs(new_end - old_end),
+                                               (": " + removed) if removed else "")}
         with open(rep_path, "w", newline="", encoding="utf-8") as fh:
             w = csv.DictWriter(fh, fieldnames=fields)
             w.writeheader()
