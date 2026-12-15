@@ -1,5 +1,6 @@
 boundary,time,status,level,tail,head,moved,note
 0,5.38,PASS,,0.1,0.42,,"silence -12dB | mawsu_l: no silence before basmala, cut at word edge"
+0,5.38,PASS,,0.1,0.42,,"silence -12dB | mawsu_l: no silence before basmala, cut at word edge"
 1,17.38,PASS,-45.8,0.55,0.51,,
 2,53.2,PASS,-47.6,0.65,0.53,,
 3,89.06,PASS,-36.5,0.15,0.15,,
@@ -23,7 +24,7 @@ boundary,time,status,level,tail,head,moved,note
 21,537.02,PASS,-45.4,1.0,0.46,,
 22,604.655,PASS,-47.6,0.955,1.785,,
 23,639.28,PASS,-47.9,0.6,0.7,,
-24,717.835,PASS,-49.0,0.815,5.385,,
+24,717.225,PASS,-49.0,0.815,5.385,boundary_fix,edges rebuilt from words.json
 25,732.365,PASS,-48.0,0.485,0.455,,
 26,754.47,PASS,-41.3,1.95,0.33,,
 27,791.915,PASS,-40.4,0.555,0.525,,
@@ -90,7 +91,7 @@ boundary,time,status,level,tail,head,moved,note
 88,1994.93,PASS,-43.6,0.37,0.43,,
 89,2012.51,PASS,-47.7,0.63,0.85,,
 90,2048.45,PASS,-50.6,0.81,4.03,,
-91,2060.34,PASS,-50.3,0.68,0.76,,
+91,2059.805,PASS,-50.3,0.68,0.76,boundary_fix,edges rebuilt from words.json
 92,2078.45,PASS,-43.2,2.19,0.51,,
 93,2109.445,PASS,-50.7,0.925,18.235,,
 94,2138.61,PASS,-47.9,0.15,0.15,,
@@ -108,4 +109,4 @@ boundary,time,status,level,tail,head,moved,note
 106,2343.38,PASS,-38.9,0.15,0.15,,
 107,2375.485,PASS,-43.2,0.595,0.405,,
 108,2403.46,PASS,-46.0,0.15,0.15,,
-110,2415.84,TAIL_CUT,-33.0,0.06,,2415.160 -> 2415.840,extended 0.680s of tail
+110,2415.8,TAIL_CUT,-32.8,0.06,,2415.840 -> 2415.800,cut 0.040s of tail
