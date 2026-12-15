@@ -12,9 +12,9 @@
   {
    "ayah": 0,
    "file": "094_000.mp3",
-   "start": 0.0,
+   "start": 0.67,
    "end": 3.64,
-   "duration": 3.64,
+   "duration": 2.97,
    "content": "basmala"
   },
   {
@@ -74,7 +74,7 @@
    "duration": 3.13
   }
  ],
- "total_duration": 30.411,
+ "total_duration": 29.741,
  "source_duration": 30.41,
  "s0": 0.0,
  "basmala_file": "094_000.mp3",
@@ -84,5 +84,10 @@
   "seconds": 0.13,
   "kind": "extend",
   "text": ""
+ },
+ "silence_trim": {
+  "files": 1,
+  "trimmed_seconds": 0.67,
+  "total_duration": 29.741
  }
 }

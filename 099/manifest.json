@@ -12,9 +12,9 @@
   {
    "ayah": 0,
    "file": "099_000.mp3",
-   "start": 0.0,
+   "start": 0.66,
    "end": 3.5,
-   "duration": 3.5,
+   "duration": 2.84,
    "content": "basmala"
   },
   {
@@ -74,7 +74,7 @@
    "duration": 6.6
   }
  ],
- "total_duration": 43.67,
+ "total_duration": 43.01,
  "source_duration": 43.67,
  "gap_audit": {
   "filled": [
@@ -95,5 +95,10 @@
   "seconds": 6.61,
   "kind": "extend",
   "text": ""
+ },
+ "silence_trim": {
+  "files": 1,
+  "trimmed_seconds": 0.66,
+  "total_duration": 43.01
  }
 }

@@ -12,9 +12,9 @@
   {
    "ayah": 0,
    "file": "088_000.mp3",
-   "start": 0.0,
+   "start": 0.75,
    "end": 3.24,
-   "duration": 3.24,
+   "duration": 2.49,
    "content": "basmala"
   },
   {
@@ -200,9 +200,14 @@
    "duration": 4.52
   }
  ],
- "total_duration": 105.481,
+ "total_duration": 104.731,
  "source_duration": 105.48,
  "s0": 0.0,
  "basmala_file": "088_000.mp3",
- "boundary0": "PASS_ACOUSTIC: b1 measured on the master at -12 dB"
+ "boundary0": "PASS_ACOUSTIC: b1 measured on the master at -12 dB",
+ "silence_trim": {
+  "files": 1,
+  "trimmed_seconds": 0.75,
+  "total_duration": 104.731
+ }
 }
