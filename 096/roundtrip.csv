@@ -1,21 +1,21 @@
-boundary,time,align_status,structural,window,tail_text,head_text,tail_skel_exp,tail_skel_asr,head_skel_exp,head_skel_asr,tail_sim,head_sim,sil_tail,sil_head,tail_ok,head_ok,leak_tail,leak_head,result,note
-0,3.44,PASS,False,3.44/4.0,بسم الله الرحمن الرحيم,اقرا بسم ربك الذي خلق,رحمنرحم,بسملهرحمنرحم,قربسم,قربسمربكذخلق,1.0,1.0,0.12,0.05,True,True,False,False,OK,text matches
-1,5.98,MAWSUL,True,/,,,ذخلق,,خلقنسن,,0,0,0.0,0.0,False,False,False,False,MAWSUL,structural: cut between ayah 0 and 1 words
-2,11.435,PASS,True,/,,,منعلق,,قرربك,,0,0,0.14,0.55,False,False,False,False,MAWSUL,structural: cut between ayah 1 and 2 words
-3,15.06,PASS,True,/,,,ربككرم,,ذعلم,,0,0,0.18,0.15,False,False,False,False,PASS,structural: cut between ayah 2 and 3 words
-4,18.24,PASS,True,/,,,علمبلقلم,,علمنسن,,0,0,0.22,0.21,False,False,False,False,PASS,structural: cut between ayah 3 and 4 words
-5,23.33,PASS,True,/,,,لمعلم,,كلن,,0,0,0.25,0.3,False,False,False,False,PASS,structural: cut between ayah 4 and 5 words
-6,28.5,MAWSUL,True,/,,,نسنلطغ,,نره,,0,0,0.0,0.0,False,False,False,False,MAWSUL,structural: cut between ayah 5 and 6 words
-7,31.035,PASS,True,/,,,رهستغن,,نل,,0,0,0.41,0.26,False,False,False,False,PASS,structural: cut between ayah 6 and 7 words
-8,34.76,MAWSUL,True,/,,,ربكرجع,,رتذ,,0,0,0.0,0.0,False,False,False,False,MAWSUL,structural: cut between ayah 7 and 8 words
-9,41.34,MAWSUL,True,/,,,ذنه,,عبدذ,,0,0,0.0,0.0,False,False,False,False,MAWSUL,structural: cut between ayah 8 and 9 words
-10,44.035,PASS_TIGHT,True,/,,,ذصل,,رتن,,0,0,0.05,0.18,False,False,False,False,MAWSUL,structural: cut between ayah 9 and 10 words
-11,48.26,PASS,True,/,,,علهد,,مر,,0,0,0.1,0.09,False,False,False,False,MAWSUL,structural: cut between ayah 10 and 11 words
-12,50.65,PASS_TIGHT,True,/,,,مربلتق,,رتن,,0,0,0.03,0.53,False,False,False,False,MAWSUL,structural: cut between ayah 11 and 12 words
-13,55.425,PASS,True,/,,,كذبتل,,لمعلم,,0,0,0.09,0.58,False,False,False,False,MAWSUL,structural: cut between ayah 12 and 13 words
-14,61.175,PASS_TIGHT,True,/,,,لهر,,كللن,,0,0,0.06,0.32,False,False,False,False,MAWSUL,structural: cut between ayah 13 and 14 words
-15,69.405,PASS_TIGHT,True,/,,,لنسفعبلنصه,,نصهكذبه,,0,0,0.07,0.71,False,False,False,False,MAWSUL,structural: cut between ayah 14 and 15 words
-16,74.06,PASS,True,/,,,كذبهخطه,,فلدعنده,,0,0,0.3,0.4,False,False,False,False,PASS,structural: cut between ayah 15 and 16 words
-17,76.41,PASS,True,/,,,فلدعنده,,سندعزبنه,,0,0,0.11,0.41,False,False,False,False,MAWSUL,structural: cut between ayah 16 and 17 words
-18,79.28,PASS,True,/,,,سندعزبنه,,كلل,,0,0,0.28,0.83,False,False,False,False,PASS,structural: cut between ayah 17 and 18 words
-20,84.94,TAIL_CUT,,,,,,,,,,,,,,,,,TAIL_CUT,end of surah
+boundary,time,align_status,structural,window,tail_text,head_text,tail_skel_exp,tail_skel_asr,head_skel_exp,head_skel_asr,tail_sim,head_sim,sil_tail,sil_head,tail_ok,head_ok,leak_tail,leak_head,result,note,basmala_sim,sil_max,next_result
+0,3.44,PASS,False,3.44/4.0,بسم الله الرحمن الرحيم,اقرا بسم ربك الذي خلق,رحمنرحم,بسملهرحمنرحم,قربسم,قربسمربكذخلق,1.0,1.0,0.12,0.05,True,True,False,False,OK,text matches,,,
+1,7.525,PASS,False,4.0/4.0,اقرا باسم ربك الذي خلق,خلق الانسان من علق,ذخلق,قربسمربكذخلق,خلقنسن,خلقنسنمنعلق,1.0,1.0,0.28,0.29,True,True,True,True,PASS_ACOUSTIC,"boundary in verified silence, text not matching",,,
+2,11.435,PASS,False,4.0/4.0,خلق الانسان من علق,اقرا وربك الاكرم,منعلق,خلقنسنمنعلق,قرربك,قرربككرم,1.0,1.0,0.14,0.55,True,True,False,False,OK,text matches,,,
+3,15.06,PASS,False,4.0/4.0,اقرا وربك الاكرم,الذي يعلم بالقلم علم,ربككرم,قرربككرم,ذعلم,ذعلمبلقلمعلم,1.0,1.0,0.18,0.15,True,True,False,False,OK,text matches,,,
+4,18.24,PASS,False,4.0/4.0,الذي يعلم بالقلم,علم الانسان ما لم يعرف,علمبلقلم,ذعلمبلقلم,علمنسن,علمنسنملمعرف,1.0,1.0,0.22,0.21,True,True,True,False,PASS_ACOUSTIC,"boundary in verified silence, text not matching",,,
+5,23.33,PASS,False,4.0/4.0,الانسان ما لم يعلم,كلا ان الانسان,لمعلم,نسنملمعلم,كلن,كلننسن,1.0,1.0,0.25,0.3,True,True,False,False,OK,text matches,,,
+6,28.5,MAWSUL,False,4.0/8.0,ان الانسان ليقغي,اراي استغني ان الي ربك الرجعه,نسنلطغ,ننسنلقغ,نره,رستغننلربكرجعه,1.0,1.0,0.0,0.0,True,False,True,False,REVIEW,text not matching and no verified silence,,,
+7,31.035,PASS,False,4.0/4.0,لن يطغي الراي المستغني,ان الي ربك الرجع,رهستغن,لنطغرمستغن,نل,نلربكرجع,1.0,1.0,0.41,0.26,False,True,False,False,PASS_ACOUSTIC,"boundary in verified silence, text not matching",,,
+8,34.76,MAWSUL,False,4.0/4.0,ان الي ربك الرجعه,ارايت الذي ينهي,ربكرجع,نلربكرجعه,رتذ,رتذنه,1.0,1.0,0.0,0.0,True,True,False,False,OK,text matches,,,
+9,41.34,MAWSUL,False,4.0/4.0,ارايت الذي ينهي,عبدا اذا صلا اراي تاكيدا,ذنه,رتذنه,عبدذ,عبدذصلرتكد,1.0,1.0,0.0,0.0,True,True,False,False,OK,text matches,,,
+10,44.035,PASS_TIGHT,False,4.0/4.0,الذي ينهي عبدا اذا صلي,ارايت ان كان علي الهدي,ذصل,ذنهعبدذصل,رتن,رتنكنعلهد,1.0,1.0,0.05,0.18,True,True,False,False,OK,text matches,,,
+11,48.26,PASS,False,4.0/4.0,رايت ان كان علي الهدي,او امر بالتقوي ارايت ارقامك,علهد,رتنكنعلهد,مر,مربلتقرترقمك,1.0,1.0,0.1,0.09,True,False,False,False,REVIEW,text not matching and no verified silence,,,
+12,50.65,PASS_TIGHT,False,4.0/4.0,او امر بالتقوي,ارايت ان كذب وتوليق,مربلتق,مربلتق,رتن,رتنكذبتلق,1.0,1.0,0.03,0.53,True,True,False,False,OK,text matches,,,
+13,55.425,PASS,False,4.0/4.0,واي ت ان كذب وتولي,الم يعلم بان,كذبتل,تنكذبتل,لمعلم,لمعلمبن,1.0,1.0,0.09,0.58,True,True,False,False,OK,text matches,,,
+14,61.175,PASS_TIGHT,False,4.0/4.0,بان الله يري,كلا لان لم ينتهي,لهر,بنلهر,كللن,كللنلمنته,1.0,1.0,0.06,0.32,True,True,False,False,OK,text matches,,,
+15,69.405,PASS_TIGHT,False,4.0/4.0,نسف عن بالنارزيه,نهر شياتي كذبت ينخوط,لنسفعبلنصه,نسفعنبلنرزه,نصهكذبه,نهرشتكذبتنخط,0.667,0.75,0.07,0.71,True,False,False,False,REVIEW,text not matching and no verified silence,,,
+16,74.06,PASS,False,4.0/4.0,نارشيه كاذبه خاطيه,فليدعو ناديا سندعو الزبع,كذبهخطه,نرشهكذبهخطه,فلدعنده,فلدعندسندعزبع,1.0,1.0,0.3,0.4,True,True,False,False,OK,text matches,,,
+17,76.41,PASS,False,4.0/4.0,فاليدعنا ديه,سندع الزبانيه كال,فلدعنده,فلدعنده,سندعزبنه,سندعزبنهكل,1.0,1.0,0.11,0.41,True,True,False,False,OK,text matches,,,
+18,79.28,PASS,False,4.0/4.0,سندع الزبانيه,كلا لا تضعه وسط,سندعزبنه,سندعزبنه,كلل,كللتضعهسط,1.0,1.0,0.28,0.83,True,True,False,False,OK,text matches,,,
+20,84.94,TAIL_CUT,,,,,,,,,,,,,,,,,TAIL_CUT,end of surah,,,

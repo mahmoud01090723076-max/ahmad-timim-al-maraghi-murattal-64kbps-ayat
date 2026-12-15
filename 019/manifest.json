@@ -21,15 +21,15 @@
    "ayah": 1,
    "file": "019_001.mp3",
    "start": 4.43,
-   "end": 4.89,
-   "duration": 0.46
+   "end": 14.88,
+   "duration": 10.45
   },
   {
    "ayah": 2,
    "file": "019_002.mp3",
-   "start": 4.89,
+   "start": 14.88,
    "end": 22.415,
-   "duration": 17.525
+   "duration": 7.535
   },
   {
    "ayah": 3,

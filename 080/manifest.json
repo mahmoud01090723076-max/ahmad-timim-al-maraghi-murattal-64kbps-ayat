@@ -84,15 +84,15 @@
    "ayah": 10,
    "file": "080_010.mp3",
    "start": 51.42,
-   "end": 54.18,
-   "duration": 2.76
+   "end": 54.4,
+   "duration": 2.98
   },
   {
    "ayah": 11,
    "file": "080_011.mp3",
-   "start": 54.18,
+   "start": 54.4,
    "end": 59.66,
-   "duration": 5.48
+   "duration": 5.26
   },
   {
    "ayah": 12,
@@ -112,15 +112,15 @@
    "ayah": 14,
    "file": "080_014.mp3",
    "start": 67.935,
-   "end": 71.22,
-   "duration": 3.285
+   "end": 71.32,
+   "duration": 3.385
   },
   {
    "ayah": 15,
    "file": "080_015.mp3",
-   "start": 71.22,
+   "start": 71.32,
    "end": 73.775,
-   "duration": 2.555
+   "duration": 2.455
   },
   {
    "ayah": 16,
@@ -140,179 +140,179 @@
    "ayah": 18,
    "file": "080_018.mp3",
    "start": 82.325,
-   "end": 85.28,
-   "duration": 2.955
+   "end": 85.461,
+   "duration": 3.136
   },
   {
    "ayah": 19,
    "file": "080_019.mp3",
-   "start": 85.28,
-   "end": 90.49,
-   "duration": 5.21
+   "start": 85.461,
+   "end": 90.491,
+   "duration": 5.03
   },
   {
    "ayah": 20,
    "file": "080_020.mp3",
-   "start": 90.49,
-   "end": 94.28,
+   "start": 90.491,
+   "end": 94.281,
    "duration": 3.79
   },
   {
    "ayah": 21,
    "file": "080_021.mp3",
-   "start": 94.28,
-   "end": 98.18,
+   "start": 94.281,
+   "end": 98.181,
    "duration": 3.9
   },
   {
    "ayah": 22,
    "file": "080_022.mp3",
-   "start": 98.18,
-   "end": 104.7,
+   "start": 98.181,
+   "end": 104.701,
    "duration": 6.52
   },
   {
    "ayah": 23,
    "file": "080_023.mp3",
-   "start": 104.7,
-   "end": 109.48,
+   "start": 104.701,
+   "end": 109.481,
    "duration": 4.78
   },
   {
    "ayah": 24,
    "file": "080_024.mp3",
-   "start": 109.48,
-   "end": 114.81,
+   "start": 109.481,
+   "end": 114.811,
    "duration": 5.33
   },
   {
    "ayah": 25,
    "file": "080_025.mp3",
-   "start": 114.81,
-   "end": 120.06,
-   "duration": 5.25
+   "start": 114.811,
+   "end": 120.321,
+   "duration": 5.51
   },
   {
    "ayah": 26,
    "file": "080_026.mp3",
-   "start": 120.06,
-   "end": 124.94,
-   "duration": 4.88
+   "start": 120.321,
+   "end": 124.941,
+   "duration": 4.62
   },
   {
    "ayah": 27,
    "file": "080_027.mp3",
-   "start": 124.94,
-   "end": 128.13,
+   "start": 124.941,
+   "end": 128.131,
    "duration": 3.19
   },
   {
    "ayah": 28,
    "file": "080_028.mp3",
-   "start": 128.13,
-   "end": 131.96,
+   "start": 128.131,
+   "end": 131.961,
    "duration": 3.83
   },
   {
    "ayah": 29,
    "file": "080_029.mp3",
-   "start": 131.96,
-   "end": 135.375,
+   "start": 131.961,
+   "end": 135.376,
    "duration": 3.415
   },
   {
    "ayah": 30,
    "file": "080_030.mp3",
-   "start": 135.375,
-   "end": 139.405,
+   "start": 135.376,
+   "end": 139.406,
    "duration": 4.03
   },
   {
    "ayah": 31,
    "file": "080_031.mp3",
-   "start": 139.405,
-   "end": 143.04,
+   "start": 139.406,
+   "end": 143.041,
    "duration": 3.635
   },
   {
    "ayah": 32,
    "file": "080_032.mp3",
-   "start": 143.04,
-   "end": 146.98,
+   "start": 143.041,
+   "end": 146.981,
    "duration": 3.94
   },
   {
    "ayah": 33,
    "file": "080_033.mp3",
-   "start": 146.98,
-   "end": 156.655,
+   "start": 146.981,
+   "end": 156.656,
    "duration": 9.675
   },
   {
    "ayah": 34,
    "file": "080_034.mp3",
-   "start": 156.655,
-   "end": 160.73,
+   "start": 156.656,
+   "end": 160.731,
    "duration": 4.075
   },
   {
    "ayah": 35,
    "file": "080_035.mp3",
-   "start": 160.73,
-   "end": 164.235,
+   "start": 160.731,
+   "end": 164.236,
    "duration": 3.505
   },
   {
    "ayah": 36,
    "file": "080_036.mp3",
-   "start": 164.235,
-   "end": 167.27,
+   "start": 164.236,
+   "end": 167.271,
    "duration": 3.035
   },
   {
    "ayah": 37,
    "file": "080_037.mp3",
-   "start": 167.27,
-   "end": 175.225,
+   "start": 167.271,
+   "end": 175.226,
    "duration": 7.955
   },
   {
    "ayah": 38,
    "file": "080_038.mp3",
-   "start": 175.225,
-   "end": 179.82,
+   "start": 175.226,
+   "end": 179.821,
    "duration": 4.595
   },
   {
    "ayah": 39,
    "file": "080_039.mp3",
-   "start": 179.82,
-   "end": 184.11,
+   "start": 179.821,
+   "end": 184.111,
    "duration": 4.29
   },
   {
    "ayah": 40,
    "file": "080_040.mp3",
-   "start": 184.11,
-   "end": 189.74,
+   "start": 184.111,
+   "end": 189.741,
    "duration": 5.63
   },
   {
    "ayah": 41,
    "file": "080_041.mp3",
-   "start": 189.74,
-   "end": 192.5,
+   "start": 189.741,
+   "end": 192.501,
    "duration": 2.76
   },
   {
    "ayah": 42,
    "file": "080_042.mp3",
-   "start": 192.5,
-   "end": 197.83,
+   "start": 192.501,
+   "end": 197.831,
    "duration": 5.33
   }
  ],
- "total_duration": 197.83,
+ "total_duration": 197.831,
  "source_duration": 197.83,
  "loop_fix": {
   "fixed": [
@@ -351,5 +351,116 @@
   "seconds": 0.09,
   "kind": "extend",
   "text": ""
+ },
+ "boundary_0_verification": {
+  "checked": "2026-12-15",
+  "evidence": {
+   "basmala_file": "080_000.mp3 transcribed = بسم الله الرحمن الرحيم, complete (3.26 s file)",
+   "ayah1_head": "080_001.mp3 first 2.5 s with initial_prompt = عَبَسَ وَتَوَلَّىٰ, complete, no basmala leak",
+   "cut_silence": "master 080 frames 2.76-3.76 s: speech to 3.12 s (-25 dB) then -30.7/-34.9/-38/-45 dB; cut at 3.26 s sits in that silence"
+  },
+  "verdict": "boundary 0 correct, no re-cut"
+ },
+ "boundary_text_spot_checks": {
+  "method": "re-transcribe 2 s either side of the cut from the master with initial_prompt = the Uthmani text of the adjacent ayahs",
+  "checked": [
+   {
+    "boundary": 1,
+    "time": 8.22,
+    "tail": "عبس وتولى",
+    "head": "أن جاءه",
+    "verdict": "ok"
+   },
+   {
+    "boundary": 2,
+    "time": 12.48,
+    "tail": "أن جاءه الأعمى",
+    "head": "وما يدريك لعله",
+    "verdict": "ok"
+   },
+   {
+    "boundary": 3,
+    "time": 17.03,
+    "tail": "وما يزكى",
+    "head": "أو يذكر",
+    "verdict": "ok"
+   },
+   {
+    "boundary": 40,
+    "time": 189.74,
+    "tail": "عليها غبرة",
+    "head": "ترهقها قترة",
+    "verdict": "ok"
+   },
+   {
+    "boundary": 41,
+    "time": 192.5,
+    "tail": "قترة",
+    "head": "أُولَئِكَ هُمُ الْكَفَرَةُ (1.2 s window: أُولَئِكَ; 3 s window: أُولَئِكَ هُمُ الْكَفَرَةُ)",
+    "verdict": "ok",
+    "silence": "master 192.2-193.1 s: -28..-36 dB until 192.65 s, speech from 192.68 s; cut 192.5 in real silence"
+   }
+  ],
+  "remaining": "35 of the 40 structural-only boundaries not yet text-checked"
+ },
+ "manifest_reconciled": {
+  "date": "2026-12-15",
+  "why": "madd_pass re-cut files after moving a boundary but did not update start/end/duration",
+  "method": "start/end/duration read from the mp3s on disk with ffprobe, chained from s0",
+  "files_changed": 8,
+  "max_abs_diff": 0.26,
+  "changes": [
+   {
+    "file": "080_010.mp3",
+    "old_duration": 2.76,
+    "new_duration": 2.98,
+    "diff": 0.22
+   },
+   {
+    "file": "080_011.mp3",
+    "old_duration": 5.48,
+    "new_duration": 5.26,
+    "diff": -0.22
+   },
+   {
+    "file": "080_014.mp3",
+    "old_duration": 3.285,
+    "new_duration": 3.385,
+    "diff": 0.1
+   },
+   {
+    "file": "080_015.mp3",
+    "old_duration": 2.555,
+    "new_duration": 2.455,
+    "diff": -0.1
+   },
+   {
+    "file": "080_018.mp3",
+    "old_duration": 2.955,
+    "new_duration": 3.136,
+    "diff": 0.181
+   },
+   {
+    "file": "080_019.mp3",
+    "old_duration": 5.21,
+    "new_duration": 5.03,
+    "diff": -0.18
+   },
+   {
+    "file": "080_025.mp3",
+    "old_duration": 5.25,
+    "new_duration": 5.51,
+    "diff": 0.26
+   },
+   {
+    "file": "080_026.mp3",
+    "old_duration": 4.88,
+    "new_duration": 4.62,
+    "diff": -0.26
+   }
+  ],
+  "total_duration": 197.831,
+  "last_end_minus_s0": 197.831,
+  "sum_ok": true
  }
 }

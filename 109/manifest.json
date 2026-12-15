@@ -29,7 +29,12 @@
    "file": "109_002.mp3",
    "start": 7.545,
    "end": 11.17,
-   "duration": 3.625
+   "duration": 3.625,
+   "joined_boundary": true,
+   "joined_silence_s": [
+    0.07,
+    0.5
+   ]
   },
   {
    "ayah": 3,

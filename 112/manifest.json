@@ -29,7 +29,12 @@
    "file": "112_002.mp3",
    "start": 6.66,
    "end": 9.88,
-   "duration": 3.22
+   "duration": 3.22,
+   "joined_boundary": true,
+   "joined_silence_s": [
+    0.0,
+    0.0
+   ]
   },
   {
    "ayah": 3,

@@ -22,7 +22,12 @@
    "file": "111_001.mp3",
    "start": 4.62,
    "end": 9.46,
-   "duration": 4.84
+   "duration": 4.84,
+   "joined_boundary": true,
+   "joined_silence_s": [
+    0.07,
+    0.76
+   ]
   },
   {
    "ayah": 2,
