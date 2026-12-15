@@ -194,13 +194,19 @@ def main():
     ap.add_argument("--overlap", type=float, default=0.4)
     ap.add_argument("--cache", default=None)
     ap.add_argument("--budget", type=float, default=95.0)
+    ap.add_argument("--no-watermark", action="store_true",
+                    help="source carries no spoken watermark: skip the template search "
+                         "(default keeps the template behaviour)")
     args = ap.parse_args()
 
     src = os.path.join(args.audio, "%03d.mp3" % args.surah)
     if not os.path.exists(src):
         sys.exit("missing audio: %s" % src)
 
-    template = watermark.build_template(os.path.join(args.audio, "078.mp3"))
+    if args.no_watermark:
+        template = None
+    else:
+        template = watermark.build_template(os.path.join(args.audio, "078.mp3"))
 
     cache_dir = args.cache or os.path.join(args.out, "_asr_cache")
     os.makedirs(cache_dir, exist_ok=True)

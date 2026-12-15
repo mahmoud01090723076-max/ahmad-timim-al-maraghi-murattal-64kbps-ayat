@@ -31,8 +31,15 @@ DEFAULT_COMPUTE = "int8"
 
 
 def recitation_end(path, template, fallback_window=30.0):
-    """End of the recitation: before the spoken watermark, or the last speech."""
-    wm_start, score = watermark.find_watermark(path, template)
+    """End of the recitation: before the spoken watermark, or the last speech.
+
+    template=None means the source carries no spoken watermark (--no-watermark):
+    the search is skipped and the end falls back to the last speech.
+    """
+    if template is None:
+        wm_start, score = None, 0.0
+    else:
+        wm_start, score = watermark.find_watermark(path, template)
     if wm_start is not None:
         return wm_start, True, round(score, 3)
     x = checks.decode_pcm(path)
@@ -210,6 +217,9 @@ def main():
     ap.add_argument("--compute", default=DEFAULT_COMPUTE)
     ap.add_argument("--device", default="cpu")
     ap.add_argument("--bitrate", default="64k")
+    ap.add_argument("--no-watermark", action="store_true",
+                    help="source carries no spoken watermark: skip the template search "
+                         "(default keeps the template behaviour)")
     args = ap.parse_args()
 
     os.makedirs(args.out, exist_ok=True)
@@ -224,7 +234,10 @@ def main():
         verse_tokens += toks
         verse_owner += [vi] * len(toks)
 
-    template = watermark.build_template(os.path.join(args.audio, "078.mp3"))
+    if args.no_watermark:
+        template = None
+    else:
+        template = watermark.build_template(os.path.join(args.audio, "078.mp3"))
     end_of_recitation, wm_found, wm_score = recitation_end(src, template)
 
     # transcribe only the recitation, never the watermark

@@ -30,6 +30,12 @@ def _pcm(path, start=None, dur=None, sr=SR):
 def build_template(reference="/data/maraghi/A/078.mp3"):
     a, b = TEMPLATE_RANGE
     t = _pcm(reference, a, b - a)
+    if t.size < SR:
+        raise ValueError(
+            "watermark template window %.1f-%.1fs is past the end of %s (%.1fs): "
+            "this source carries no nda2islam watermark, pass --no-watermark"
+            % (a, b, reference, t.size / float(SR))
+        )
     t = t - t.mean()
     return t / (np.linalg.norm(t) + 1e-12)
 
