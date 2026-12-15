@@ -1,5 +1,5 @@
 boundary,time,align_status,structural,window,tail_text,head_text,tail_skel_exp,tail_skel_asr,head_skel_exp,head_skel_asr,tail_sim,head_sim,sil_tail,sil_head,tail_ok,head_ok,leak_tail,leak_head,result,note,basmala_sim,sil_max,next_result
-0,5.445,PASS,False,4.0/8.0,من الله الرحمن الرحيم,الف لا امري تلك ايام,رحمنرحم,منلهرحمنرحم,لرتلك,لفلمرتلكم,1.0,1.0,0.0,0.0,True,False,True,False,PASS_MAWSUL_HEAD,"boundary 0 judged on audio: basmala file round-trip 1.00, longest silence on the cut 0.00s, next boundary PASS",1.0,0.0,PASS
+0,5.445,PASS,False,4.0/8.0,من الله الرحمن الرحيم,الف لا امري تلك ايام,رحمنرحم,منلهرحمنرحم,لرتلك,لفلمرتلكم,1.0,1.0,0.0,0.0,True,False,True,False,PASS_MAWSUL_HEAD_JOINED,"boundary 0 joined: basmala 1.00, speech at the end of 000 and the start of 001, ayah 1 file 13.20s",1.0,0.0,PASS
 1,18.65,PASS,True,/,,,قرنمبن,,ربمد,,0,0,0.44,0.43,False,False,False,False,PASS,structural: cut between ayah 0 and 1 words,,,
 2,25.7,PASS_TIGHT,True,/,,,كنمسلمن,,ذرهمكل,,0,0,0.08,0.07,False,False,False,False,MAWSUL,structural: cut between ayah 1 and 2 words,,,
 3,35.7,PASS,True,/,,,فسفعلمن,,مهلكن,,0,0,0.28,0.69,False,False,False,False,PASS,structural: cut between ayah 2 and 3 words,,,

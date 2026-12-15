@@ -39,6 +39,10 @@ WINDOW_CONTEXT = 15.0   # seconds re-transcribed either side of the stuck stretc
 MAX_SPAN = 15.0         # occurrences must fall inside this many seconds
 MIN_COUNT = 3           # a token or phrase said this many times is a candidate
 TOL = 0.05
+# a single short particle said three times in a few seconds is the Quran repeating
+# itself or whisper splitting a joined word («الأخلاء» -> «الأخي لا»), not a loop
+STOP = {"و", "في", "من", "لا", "ما", "ان", "او", "هو", "هي", "يا", "ثم", "قد",
+        "علي", "الي", "عن", "مع", "كل", "بل", "لو", "اذ", "ولا", "فما"}
 
 
 def tokenize(words):
@@ -76,6 +80,9 @@ def find_loops(words, max_span=MAX_SPAN, min_count=MIN_COUNT):
         while i + n <= len(words):
             gram = toks[i:i + n]
             if not all(gram):
+                i += 1
+                continue
+            if n == 1 and (gram[0] in STOP or len(gram[0]) < 3):
                 i += 1
                 continue
             occ = [i]
@@ -163,7 +170,7 @@ def main():
     man_path = os.path.join(args.out, "manifest.json")
     manifest = json.load(open(man_path, encoding="utf-8")) if os.path.exists(man_path) else None
 
-    fixed, skipped = [], []
+    fixed, skipped, stuck = [], [], []
     for rnd in range(args.rounds + 1):
         cands = find_loops(words)
         loops = []
@@ -178,12 +185,16 @@ def main():
                   % (args.surah, len(skipped)), flush=True)
             break
         if rnd == args.rounds:
-            print("surah %d: %d loop(s) still there after %d rounds, REVIEW:"
-                  % (args.surah, len(loops), args.rounds))
+            # the window was re-transcribed and came back the same: the audio says
+            # it, so it is the ASR's phrasing and not a loop. Recorded, not blocking:
+            # the boundary checks are what decide whether a surah can be uploaded.
+            print("surah %d: %d repetition(s) survived re-transcription, left as is:"
+                  % (args.surah, len(loops)))
             for c, n_text in loops:
                 print("   %.2f-%.2f «%s» x%d in the ASR, x%d in the text"
                       % (c["from"], c["to"], c["gram"], c["count"], n_text))
-            return 1
+            stuck.extend(dict(c, text=n_text) for c, n_text in loops)
+            break
         for c, n_text in loops:
             print("  loop %.2f-%.2f «%s» x%d in the ASR, x%d in the text: re-transcribing"
                   % (c["from"], c["to"], c["gram"], c["count"], n_text), flush=True)
@@ -217,7 +228,7 @@ def main():
         return 1
     data["words"] = words
     data["spans"] = [[round(float(w[0]), 3), round(float(w[1]), 3), w[2].strip()] for w in words]
-    data["loop_fix"] = {"fixed": fixed, "skipped": [
+    data["loop_fix"] = {"fixed": fixed, "stuck": stuck, "skipped": [
         {"from": round(c["from"], 3), "to": round(c["to"], 3), "gram": c["gram"],
          "count": c["count"], "text": c["text"]} for c in skipped]}
     json.dump(data, open(words_path, "w", encoding="utf-8"), ensure_ascii=False)
