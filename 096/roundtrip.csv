@@ -1,7 +1,7 @@
 boundary,time,align_status,structural,window,tail_text,head_text,tail_skel_exp,tail_skel_asr,head_skel_exp,head_skel_asr,tail_sim,head_sim,sil_tail,sil_head,tail_ok,head_ok,leak_tail,leak_head,result,note,basmala_sim,sil_max,next_result
 0,3.44,PASS,False,3.44/4.0,بسم الله الرحمن الرحيم,اقرا بسم ربك الذي خلق,رحمنرحم,بسملهرحمنرحم,قربسم,قربسمربكذخلق,1.0,1.0,0.12,0.05,True,True,False,False,OK,text matches,,,
-1,5.98,MAWSUL,False,4.0/4.0,اقرا بسم ربك اللهم,والذي خلق الانسان,ذخلق,قربسمربكلهم,خلقنسن,لذخلقنسن,0.0,1.0,0.0,0.0,False,True,False,True,REVIEW,text not matching and no verified silence,,,
-2,7.525,PASS,False,4.0/4.0,اقرا باسم ربك الذي خلق,خلق الانسان من علق,منعلق,قربسمربكذخلق,قرربك,خلقنسنمنعلق,0.667,0.0,0.28,0.29,False,False,True,True,PASS_ACOUSTIC,"boundary in verified silence, text not matching",,,
+1,7.525,PASS,False,4.0/4.0,اقرا باسم ربك الذي خلق,خلق الانسان من علق,ذخلق,قربسمربكذخلق,خلقنسن,خلقنسنمنعلق,1.0,1.0,0.28,0.29,True,True,True,True,PASS_ACOUSTIC,"boundary in verified silence, text not matching",,,
+2,11.435,PASS,False,4.0/4.0,خلق الانسان من علق,اقرا وربك الاكرم,منعلق,خلقنسنمنعلق,قرربك,قرربككرم,1.0,1.0,0.14,0.55,True,True,False,False,OK,text matches,,,
 3,15.06,PASS,False,4.0/4.0,اقرا وربك الاكرم,الذي يعلم بالقلم علم,ربككرم,قرربككرم,ذعلم,ذعلمبلقلمعلم,1.0,1.0,0.18,0.15,True,True,False,False,OK,text matches,,,
 4,18.24,PASS,False,4.0/4.0,الذي يعلم بالقلم,علم الانسان ما لم يعرف,علمبلقلم,ذعلمبلقلم,علمنسن,علمنسنملمعرف,1.0,1.0,0.22,0.21,True,True,True,False,PASS_ACOUSTIC,"boundary in verified silence, text not matching",,,
 5,23.33,PASS,False,4.0/4.0,الانسان ما لم يعلم,كلا ان الانسان,لمعلم,نسنملمعلم,كلن,كلننسن,1.0,1.0,0.25,0.3,True,True,False,False,OK,text matches,,,
