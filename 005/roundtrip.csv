@@ -3,7 +3,7 @@ boundary,time,align_status,structural,window,tail_text,head_text,tail_skel_exp,t
 1,40.2,PASS,True,/,,,مرد,,هذن,,0,0,0.73,0.72,False,False,False,False,PASS,structural: cut between ayah 0 and 1 words
 2,144.235,PASS,True,/,,,شدعقب,,حرمتعلكم,,0,0,0.52,0.55,False,False,False,False,PASS,structural: cut between ayah 1 and 2 words
 3,252.405,PASS,True,/,,,غفررحم,,سلنكمذ,,0,0,0.82,0.82,False,False,False,False,PASS,structural: cut between ayah 2 and 3 words
-4,302.06,PASS_TIGHT,True,/,,,سرعحسب,,محل,,0,0,0.08,1.14,False,False,False,False,MAWSUL,structural: cut between ayah 3 and 4 words
+4,302.43,PASS,True,/,,,سرعحسب,,محل,,0,0,0.45,0.77,False,False,False,False,PASS,structural: cut between ayah 3 and 4 words
 5,377.48,PASS,True,/,,,منخسرن,,هذن,,0,0,0.6,0.59,False,False,False,False,PASS,structural: cut between ayah 4 and 5 words
 6,495.06,PASS,True,/,,,لعلكمتشكرن,,ذكرنعمه,,0,0,0.66,0.65,False,False,False,False,PASS,structural: cut between ayah 5 and 6 words
 7,526.61,PASS,True,/,,,بذتصدر,,هذن,,0,0,0.59,0.58,False,False,False,False,PASS,structural: cut between ayah 6 and 7 words
@@ -115,8 +115,7 @@ boundary,time,align_status,structural,window,tail_text,head_text,tail_skel_exp,t
 113,4286.31,PASS,True,/,,,منشهدن,,قلعس,,0,0,0.83,0.82,False,False,False,False,PASS,structural: cut between ayah 112 and 113 words
 114,4328.365,PASS,True,/,,,خررزقن,,قلله,,0,0,0.67,0.67,False,False,False,False,PASS,structural: cut between ayah 113 and 114 words
 115,4356.075,PASS,True,/,,,منعلمن,,ذقل,,0,0,1.18,1.22,False,False,False,False,PASS,structural: cut between ayah 114 and 115 words
-116,4412.865,PASS_TIGHT,True,/,,,علمغب,,مقلت,,0,0,0.05,1.0,False,False,False,False,MAWSUL,structural: cut between ayah 115 and 116 words
+116,4413.34,PASS,True,/,,,علمغب,,مقلت,,0,0,0.53,0.52,False,False,False,False,PASS,structural: cut between ayah 115 and 116 words
 117,4455.745,PASS,True,/,,,ششهد,,نتعذبهم,,0,0,0.61,0.61,False,False,False,False,PASS,structural: cut between ayah 116 and 117 words
 118,4475.18,PASS,True,/,,,عزحكم,,قلله,,0,0,0.66,0.65,False,False,False,False,PASS,structural: cut between ayah 117 and 118 words
 119,4510.725,PASS,True,/,,,فزعظم,,لهملك,,0,0,0.11,0.89,False,False,False,False,MAWSUL,structural: cut between ayah 118 and 119 words
-121,4527.62,TAIL_CUT,,,,,,,,,,,,,,,,,TAIL_CUT,end of surah

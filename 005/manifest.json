@@ -42,15 +42,15 @@
    "ayah": 4,
    "file": "005_004.mp3",
    "start": 252.405,
-   "end": 302.06,
-   "duration": 49.655
+   "end": 302.43,
+   "duration": 50.026
   },
   {
    "ayah": 5,
    "file": "005_005.mp3",
-   "start": 302.06,
+   "start": 302.43,
    "end": 377.48,
-   "duration": 75.42
+   "duration": 75.051
   },
   {
    "ayah": 6,
@@ -826,15 +826,15 @@
    "ayah": 116,
    "file": "005_116.mp3",
    "start": 4356.075,
-   "end": 4412.865,
-   "duration": 56.79
+   "end": 4413.34,
+   "duration": 57.265
   },
   {
    "ayah": 117,
    "file": "005_117.mp3",
-   "start": 4412.865,
+   "start": 4413.34,
    "end": 4455.745,
-   "duration": 42.88
+   "duration": 42.405
   },
   {
    "ayah": 118,
@@ -858,8 +858,348 @@
    "duration": 16.895
   }
  ],
- "total_duration": 4527.621,
+ "total_duration": 4527.623,
  "source_duration": 4527.62,
+ "gap_audit": {
+  "filled": [
+   {
+    "from": 76.74,
+    "to": 82.02,
+    "speech": 3.52,
+    "words": 2,
+    "transcribed": 19
+   },
+   {
+    "from": 170.0,
+    "to": 172.7,
+    "speech": 2.38,
+    "words": 1,
+    "transcribed": 14
+   },
+   {
+    "from": 251.46,
+    "to": 269.58,
+    "speech": 13.99,
+    "words": 14,
+    "transcribed": 35
+   },
+   {
+    "from": 301.98,
+    "to": 323.92,
+    "speech": 16.36,
+    "words": 13,
+    "transcribed": 24
+   },
+   {
+    "from": 711.31,
+    "to": 713.93,
+    "speech": 2.49,
+    "words": 0,
+    "transcribed": 13
+   },
+   {
+    "from": 817.49,
+    "to": 820.09,
+    "speech": 1.99,
+    "words": 0,
+    "transcribed": 16
+   },
+   {
+    "from": 1677.94,
+    "to": 1681.25,
+    "speech": 1.96,
+    "words": 1,
+    "transcribed": 20
+   },
+   {
+    "from": 1796.19,
+    "to": 1799.61,
+    "speech": 3.01,
+    "words": 0,
+    "transcribed": 21
+   },
+   {
+    "from": 2117.46,
+    "to": 2120.94,
+    "speech": 2.78,
+    "words": 1,
+    "transcribed": 20
+   },
+   {
+    "from": 2760.7,
+    "to": 2763.78,
+    "speech": 1.44,
+    "words": 0,
+    "transcribed": 20
+   },
+   {
+    "from": 3621.42,
+    "to": 3629.12,
+    "speech": 5.62,
+    "words": 5,
+    "transcribed": 27
+   },
+   {
+    "from": 3974.97,
+    "to": 3977.59,
+    "speech": 0.8,
+    "words": 1,
+    "transcribed": 24
+   },
+   {
+    "from": 4253.55,
+    "to": 4259.67,
+    "speech": 3.96,
+    "words": 5,
+    "transcribed": 25
+   },
+   {
+    "from": 4261.07,
+    "to": 4264.71,
+    "speech": 2.51,
+    "words": 0,
+    "transcribed": 25
+   },
+   {
+    "from": 4412.76,
+    "to": 4438.6,
+    "speech": 19.33,
+    "words": 20,
+    "transcribed": 44
+   },
+   {
+    "from": 711.31,
+    "to": 713.93,
+    "speech": 2.49,
+    "words": 0,
+    "transcribed": 13
+   },
+   {
+    "from": 817.49,
+    "to": 820.09,
+    "speech": 1.99,
+    "words": 0,
+    "transcribed": 16
+   },
+   {
+    "from": 1677.94,
+    "to": 1681.25,
+    "speech": 1.96,
+    "words": 0,
+    "transcribed": 20
+   },
+   {
+    "from": 1796.19,
+    "to": 1799.61,
+    "speech": 3.01,
+    "words": 0,
+    "transcribed": 21
+   },
+   {
+    "from": 2760.7,
+    "to": 2763.78,
+    "speech": 1.44,
+    "words": 0,
+    "transcribed": 20
+   }
+  ],
+  "remaining": [
+   {
+    "from": 711.31,
+    "to": 713.93,
+    "speech": 2.49
+   },
+   {
+    "from": 817.49,
+    "to": 820.09,
+    "speech": 1.99
+   },
+   {
+    "from": 1677.94,
+    "to": 1681.25,
+    "speech": 1.96
+   },
+   {
+    "from": 1796.19,
+    "to": 1799.61,
+    "speech": 3.01
+   },
+   {
+    "from": 2760.7,
+    "to": 2763.78,
+    "speech": 1.44
+   }
+  ]
+ },
+ "loop_fix": {
+  "fixed": [
+   {
+    "from": 4066.61,
+    "to": 4077.95,
+    "gram": "ان",
+    "count": 3,
+    "text": 2,
+    "dropped": 11,
+    "added": 9
+   }
+  ],
+  "skipped": [
+   {
+    "from": 55.88,
+    "to": 68.72,
+    "gram": "ولا",
+    "count": 4,
+    "text": 6
+   },
+   {
+    "from": 288.96,
+    "to": 298.26,
+    "gram": "الله",
+    "count": 3,
+    "text": 6
+   },
+   {
+    "from": 325.32,
+    "to": 335.32,
+    "gram": "من",
+    "count": 3,
+    "text": 7
+   },
+   {
+    "from": 561.75,
+    "to": 575.53,
+    "gram": "الله",
+    "count": 3,
+    "text": 6
+   },
+   {
+    "from": 901.73,
+    "to": 916.41,
+    "gram": "ان",
+    "count": 3,
+    "text": 3
+   },
+   {
+    "from": 974.17,
+    "to": 985.93,
+    "gram": "من",
+    "count": 3,
+    "text": 4
+   },
+   {
+    "from": 1597.42,
+    "to": 1611.48,
+    "gram": "الله",
+    "count": 3,
+    "text": 7
+   },
+   {
+    "from": 1641.26,
+    "to": 1656.16,
+    "gram": "الذين",
+    "count": 3,
+    "text": 4
+   },
+   {
+    "from": 2372.41,
+    "to": 2387.25,
+    "gram": "الذين",
+    "count": 3,
+    "text": 3
+   },
+   {
+    "from": 3236.61,
+    "to": 3241.71,
+    "gram": "من",
+    "count": 3,
+    "text": 3
+   },
+   {
+    "from": 4167.95,
+    "to": 4182.11,
+    "gram": "باذني",
+    "count": 3,
+    "text": 4
+   },
+   {
+    "from": 55.88,
+    "to": 68.72,
+    "gram": "ولا",
+    "count": 4,
+    "text": 6
+   },
+   {
+    "from": 288.96,
+    "to": 298.26,
+    "gram": "الله",
+    "count": 3,
+    "text": 6
+   },
+   {
+    "from": 325.32,
+    "to": 335.32,
+    "gram": "من",
+    "count": 3,
+    "text": 7
+   },
+   {
+    "from": 561.75,
+    "to": 575.53,
+    "gram": "الله",
+    "count": 3,
+    "text": 6
+   },
+   {
+    "from": 901.73,
+    "to": 916.41,
+    "gram": "ان",
+    "count": 3,
+    "text": 3
+   },
+   {
+    "from": 974.17,
+    "to": 985.93,
+    "gram": "من",
+    "count": 3,
+    "text": 4
+   },
+   {
+    "from": 1597.42,
+    "to": 1611.48,
+    "gram": "الله",
+    "count": 3,
+    "text": 7
+   },
+   {
+    "from": 1641.26,
+    "to": 1656.16,
+    "gram": "الذين",
+    "count": 3,
+    "text": 4
+   },
+   {
+    "from": 2372.41,
+    "to": 2387.25,
+    "gram": "الذين",
+    "count": 3,
+    "text": 3
+   },
+   {
+    "from": 3236.61,
+    "to": 3241.71,
+    "gram": "من",
+    "count": 3,
+    "text": 3
+   },
+   {
+    "from": 4167.95,
+    "to": 4182.11,
+    "gram": "باذني",
+    "count": 3,
+    "text": 4
+   }
+  ]
+ },
  "s0": 0.0,
  "basmala_file": "005_000.mp3",
  "tail_cut": {
@@ -868,5 +1208,47 @@
   "seconds": 0.2,
   "kind": "extend",
   "text": ""
- }
+ },
+ "asr_gaps": [
+  {
+   "from": 711.31,
+   "to": 713.93,
+   "ayah": 12,
+   "speech_s": 2.5,
+   "verdict": "asr_gap_inside_ayah",
+   "note": "gap sits inside one ayah, no boundary inside it; 30 s window re-transcription returned no new word (stretched madd)"
+  },
+  {
+   "from": 817.49,
+   "to": 820.09,
+   "ayah": 14,
+   "speech_s": 2.0,
+   "verdict": "asr_gap_inside_ayah",
+   "note": "gap sits inside one ayah, no boundary inside it; 30 s window re-transcription returned no new word (stretched madd)"
+  },
+  {
+   "from": 1677.94,
+   "to": 1681.25,
+   "ayah": 41,
+   "speech_s": 2.0,
+   "verdict": "asr_gap_inside_ayah",
+   "note": "gap sits inside one ayah, no boundary inside it; 30 s window re-transcription returned no new word (stretched madd)"
+  },
+  {
+   "from": 1796.19,
+   "to": 1799.61,
+   "ayah": 43,
+   "speech_s": 3.0,
+   "verdict": "asr_gap_inside_ayah",
+   "note": "gap sits inside one ayah, no boundary inside it; 30 s window re-transcription returned no new word (stretched madd)"
+  },
+  {
+   "from": 2760.7,
+   "to": 2763.78,
+   "ayah": 68,
+   "speech_s": 1.4,
+   "verdict": "asr_gap_inside_ayah",
+   "note": "gap sits inside one ayah, no boundary inside it; 30 s window re-transcription returned no new word (stretched madd)"
+  }
+ ]
 }
