@@ -50,7 +50,8 @@ SILENCE_OK = 0.15
 LEAK_SIM = 0.85
 BASMALA = ["بسم", "الله", "الرحمن", "الرحيم"]
 STATUSES = ("PASS", "PASS_TIGHT", "PASS_ACOUSTIC", "MAWSUL", "PASS_MAWSUL_HEAD",
-            "TAIL_CUT", "REVIEW", "unverified_inside_gap")
+            "PASS_MAWSUL_HEAD_JOINED", "PASS_MAWSUL_END", "TAIL_CUT", "REVIEW",
+            "unverified_inside_gap")
 MARGIN = 0.15
 FIELDS = ["boundary", "time", "align_status", "structural", "window", "tail_text", "head_text",
           "tail_skel_exp", "tail_skel_asr", "head_skel_exp", "head_skel_asr",
@@ -305,7 +306,33 @@ def check(surah, audio_dir, text_path, out_dir, model_name, compute, device, res
         leak_tail = leak_head = False
         tail_ok = head_ok = False
         text_ok = False
-        if structural:
+        madd_end = str(r.get("moved", "")) == "madd_end"
+        if madd_end:
+            # madd_pass moved this cut to the end of a stretched madd, so it sits
+            # outside the two words' bracket by design. Judge it on presence, with a
+            # window that starts before the cut so the stretched word is whole.
+            tail = checks.round_trip(master, max(0.0, t - 2.5), t, transcribe)
+            head, wh = side(transcribe, master, t, forward=True)
+            wt = 2.5
+            tail = join_disjoint_letters(tail)
+            head = join_disjoint_letters(head)
+            tail_hits = [present(tail, w) for w in need_tail]
+            head_hits = [present(head, w) for w in need_head]
+            tail_ok = all(h[0] for h in tail_hits)
+            head_ok = all(h[0] for h in head_hits)
+            leak_tail = leaked(tail, next_words[0])
+            leak_head = leaked(head, prev_words[-1])
+            text_ok = tail_ok and head_ok and not leak_tail and not leak_head
+            if text_ok:
+                result = "PASS_MAWSUL_END"
+                note = "madd_end: presence test with a 2.5 s window before the cut"
+            elif min(sil_tail, sil_head) >= SILENCE_OK:
+                result = "PASS_ACOUSTIC"
+                note = "madd_end: text not matching but the cut sits in verified silence"
+            else:
+                result = "REVIEW"
+                note = "madd_end and the text does not match on both sides"
+        elif structural:
             # the cut sits between the two ayahs' own words: structure decides,
             # unless it sits inside a stretch the transcription never heard
             gap = asr_gap_at(out_dir, t)
@@ -483,7 +510,8 @@ def check(surah, audio_dir, text_path, out_dir, model_name, compute, device, res
             w.writerow({k: r.get(k, "") for k in FIELDS})
     bad = [r["boundary"] for r in out_rows if r["result"] in ("REVIEW", "unverified_inside_gap")]
     checked = [r for r in out_rows if r["result"] in ("OK", "PASS", "MAWSUL", "PASS_ACOUSTIC",
-                                                      "PASS_MAWSUL_HEAD", "REVIEW",
+                                                      "PASS_MAWSUL_HEAD", "PASS_MAWSUL_END",
+                                                      "PASS_MAWSUL_HEAD_JOINED", "REVIEW",
                                                       "unverified_inside_gap")]
     summary = {"surah": surah, "boundaries": len(checked), "ok": len(checked) - len(bad),
                "review": bad, "passed": not bad and bool(checked),

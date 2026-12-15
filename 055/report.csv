@@ -1,5 +1,5 @@
 boundary,time,status,level,tail,head,moved,note
-0,5.14,PASS,,0.1,-0.1,,"silence -12dB | mawsu_l: no silence before basmala, cut at word edge | false_gap: 498.10-503.96 (energy 4.64s) - a 30s window retranscription (483-513) yields exactly the words already in words.json (تكذبان 495.8 then مدهامتان 503.98); no words between them in either pass"
+0,5.14,PASS_ACOUSTIC,,0.1,-0.1,,"boundary in verified silence, text not matching"
 1,8.005,PASS_TIGHT,-33.2,0.255,0.045,,
 2,11.565,PASS,-39.3,0.555,0.385,,
 3,15.26,PASS_TIGHT,-34.6,0.23,0.07,,

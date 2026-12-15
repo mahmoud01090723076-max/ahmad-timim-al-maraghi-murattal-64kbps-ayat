@@ -1,5 +1,5 @@
 boundary,time,status,level,tail,head,moved,note
-0,3.74,PASS_ACOUSTIC,,0.1,-0.1,,"silence -12dB | mawsu_l: no silence before basmala, cut at word edge | b1 measured on the master at -12 dB by basmala_split; round-trip is advisory for this boundary"
+0,3.74,REVIEW,,0.1,-0.1,,text not matching and no verified silence
 1,8.205,PASS,-38.1,0.195,0.105,,
 2,11.54,PASS,-37.3,0.11,0.19,,
 4,15.25,TAIL_CUT,-30.4,0.06,,15.080 -> 15.250,extended 0.170s of tail

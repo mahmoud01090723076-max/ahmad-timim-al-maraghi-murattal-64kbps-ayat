@@ -1,0 +1,48 @@
+boundary,time,status,level,tail,head,moved,note
+0,4.71,PASS,,0.17,1.69,,silence -12dB | silence -12dB | boundary 0 verified after review: 079_000.mp3 transcribed = basmala complete; 079_001.mp3 starts on ayah 1 (أَيَّانَ يَوْمَ... no leak); b1=4.710 placed by basmala_split in silence at -12 dB
+1,9.345,PASS,-33.7,0.655,1.105,,
+2,13.315,PASS,-38.3,0.685,0.555,,
+3,16.57,PASS,-31.4,0.52,0.6,,
+4,20.015,PASS,-37.0,0.505,0.875,,
+5,23.635,PASS,-41.1,0.425,0.235,,
+6,26.715,PASS_TIGHT,-32.6,0.245,0.055,,
+7,29.73,PASS,-30.8,0.2,0.1,,
+8,35.115,PASS,-42.6,0.145,0.155,,
+9,38.84,PASS,-43.1,1.09,0.69,,
+10,45.84,MAWSUL,-17.1,0.15,0.15,mawsu_l,
+11,51.62,PASS,-32.8,0.21,0.09,,
+12,57.465,PASS,-31.8,0.195,0.105,,
+13,63.54,PASS,-34.4,0.11,0.19,,
+14,67.83,PASS,-43.6,0.74,0.5,,
+15,71.185,PASS,-37.9,0.595,0.285,,
+16,76.295,PASS,-37.9,1.405,0.215,,
+17,81.02,PASS,-36.4,0.67,0.37,,
+18,85.81,PASS,-34.3,0.68,0.22,,
+19,89.76,PASS,-29.9,0.53,0.37,,
+20,93.495,PASS,-36.7,0.605,0.195,,
+21,95.44,MAWSUL,-12.4,0.15,0.15,madd_end,"mawsu_l: cut was inside 'وعصي', moved after it"
+22,98.76,PASS,-33.0,0.21,0.09,,
+23,100.75,PASS_TIGHT,-31.3,0.08,0.22,,
+24,104.7,MAWSUL,-11.5,0.15,0.15,madd_end,"mawsu_l: cut was inside 'الاعلي', moved after it"
+25,109.985,PASS,-43.0,0.115,0.185,,
+26,115.655,PASS,-41.1,0.145,0.155,,
+27,124.485,PASS_TIGHT,-29.5,0.255,0.045,,
+28,128.915,PASS,-30.8,0.145,0.155,,
+29,133.1,PASS,-34.1,0.19,0.11,,
+30,137.705,PASS,-38.8,0.655,0.305,,
+31,143.84,PASS,-37.8,0.15,0.15,,
+32,146.82,PASS,-37.5,0.19,0.11,,
+33,151.45,PASS,-46.6,2.68,0.64,,
+34,161.9,MAWSUL,-17.6,0.15,0.15,mawsu_l,
+35,167.0,PASS_TIGHT,-31.4,0.25,0.05,,
+36,171.81,PASS_TIGHT,-34.7,0.24,0.06,,
+37,175.365,PASS_TIGHT,-33.2,0.075,0.225,,
+38,188.4,MAWSUL,-17.4,0.15,0.15,mawsu_l,
+39,192.405,PASS,-35.1,0.515,0.605,,
+40,208.46,MAWSUL,-19.7,0.15,0.15,mawsu_l,
+41,213.285,PASS,-33.7,0.595,0.325,,
+42,218.72,MAWSUL,-27.1,0.15,0.15,madd_end,"mawsu_l: cut was inside 'مرساها', moved after it | madd_end_verified: cut at madd end, prev file transcribed (last 3s) contains the complete final word, next file starts on the next ayah first word"
+43,222.7,MAWSUL,-15.3,0.15,0.15,madd_end,"mawsu_l: cut was inside 'ذكرها', moved after it"
+44,226.56,MAWSUL,-13.6,0.15,0.15,madd_end,"mawsu_l: cut was inside 'منتهاها', moved after it"
+45,232.86,PASS,-30.9,0.15,0.15,,
+47,241.91,TAIL_CUT,-26.8,0.06,,241.600 -> 241.910,extended 0.310s of tail

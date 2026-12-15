@@ -12,9 +12,9 @@
   {
    "ayah": 0,
    "file": "017_000.mp3",
-   "start": 0.1,
+   "start": 0.7,
    "end": 4.7,
-   "duration": 4.6,
+   "duration": 4.0,
    "content": "basmala"
   },
   {
@@ -795,9 +795,9 @@
    "duration": 25.475
   }
  ],
- "total_duration": 2003.374,
+ "total_duration": 2002.774,
  "source_duration": 2003.37,
- "s0": 0.1,
+ "s0": 0.7,
  "basmala_file": "017_000.mp3",
  "tail_cut": {
   "from": 2003.4,
@@ -811,5 +811,10 @@
   "cleaned_words": 1732,
   "max_boundary_shift_s": 0.0,
   "note": "audited: no zero-length or duplicate token sits in any boundary gap, so no boundary moves"
+ },
+ "silence_trim": {
+  "files": 1,
+  "trimmed_seconds": 0.6,
+  "total_duration": 2002.774
  }
 }

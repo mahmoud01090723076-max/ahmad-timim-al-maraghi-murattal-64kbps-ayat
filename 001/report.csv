@@ -1,7 +1,7 @@
-boundary,time,status,level,tail,head,moved,note
-1,12.49,PASS,-52.6,0.59,0.68,,round-trip OK (skeleton match after dropping ال and long vowels); files checked by direct transcription
-2,18.52,PASS,-49.7,0.63,0.62,to_wider_gap,
-3,22.81,PASS,-49.6,0.56,0.57,to_wider_gap,
-4,26.54,PASS,-35.7,0.12,1.17,,
-5,33.44,PASS_ACOUSTIC,-50.7,0.67,0.67,,"round-trip PASS_ACOUSTIC: text did not match (whisper heard بدوءيا كنستعين), 0.67s real silence on both sides; files checked by direct transcription"
-6,38.93,PASS,-47.9,0.49,0.49,manual 45.370 -> 38.930,"aligner cut inside ayah 7, moved to the real gap at 38.930; round-trip OK; 001_006 = اهدنا الصراط المستقيم, 001_007 = صراط الذين أنعمت عليهم غير المغضوب عليهم ولا الضالين"
+boundary,time,status,note
+0,18.87,PASS_ACOUSTIC,boundary in verified silence (round-trip text did not match: whisper spelling)
+1,23.0,PASS_ACOUSTIC,boundary in verified silence (round-trip text did not match: whisper spelling)
+2,26.81,PASS_ACOUSTIC,boundary in verified silence (round-trip text did not match: whisper spelling)
+3,33.21,PASS_ACOUSTIC,boundary in verified silence (round-trip text did not match: whisper spelling)
+4,38.69,PASS_ACOUSTIC,boundary in verified silence (round-trip text did not match: whisper spelling)
+5,43.93,REVIEW,text not matching and no verified silence
