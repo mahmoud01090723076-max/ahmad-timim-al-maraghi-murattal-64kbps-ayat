@@ -9,25 +9,30 @@ sit in the middle of the sound: on surah 41 the first file came out 0.25 s long
 with the rest of «حم» in the next file.
 
 This pass looks at every boundary, not only the REVIEW ones. For each it
-transcribes a window around the cut from the master, and if the cut falls inside a
-word it moves the cut to the end of that word plus 0.06 s, re-cuts the two files
-either side, and records the boundary as MAWSUL with the reason.
+transcribes a window around the cut from the master and, if the cut falls inside a
+word while the audio there is not silent, it moves the cut to the end of that word
+plus 0.06 s, re-cuts the two files either side, and records the boundary as MAWSUL
+with the reason.
 
     python3 scripts/madd_pass.py --surah 41 --audio J --text uthmani.json --out out/041
     python3 scripts/madd_pass.py --surah 41 ... --dry-run
+
+Speed: the whisper model is loaded once for the whole surah (a fresh model per
+boundary cost 8 s each and two live models is what used to OOM the box), and every
+boundary's verdict is appended to <out>/madd.jsonl as soon as it is decided, so a
+run that is interrupted resumes where it stopped instead of starting over.
 
 Run it after align_surah.py and basmala_split.py, before round_trip_check.
 """
 
 import argparse
 import csv
+import difflib
 import gc
 import json
 import os
 import subprocess
 import sys
-
-import difflib
 
 import numpy as np
 
@@ -38,7 +43,7 @@ import checks
 
 EDGE_PAD = 0.06
 RADIUS = 8.0
-SILENCE_DB = 12.0
+FIELDS = ["boundary", "time", "level", "threshold", "word", "side", "decision"]
 
 
 def similar(a, b):
@@ -61,6 +66,29 @@ def cut_file(src, out_path, start, end, bitrate):
                                 capture_output=True, text=True).stdout.strip() or 0)
 
 
+def load_model(args):
+    from faster_whisper import WhisperModel
+    return WhisperModel(args.model, device=args.device, compute_type=args.compute)
+
+
+def transcribe_with(model, path):
+    """The transcription align_surah.transcribe makes, with a model we already hold."""
+    segments, _ = model.transcribe(
+        path,
+        language="ar",
+        beam_size=1,
+        temperature=0,
+        word_timestamps=True,
+        vad_filter=False,
+        condition_on_previous_text=False,
+    )
+    words = []
+    for seg in segments:
+        for w in seg.words or []:
+            words.append([float(w.start), float(w.end), w.word])
+    return words
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--surah", type=int, required=True)
@@ -73,6 +101,10 @@ def main():
     ap.add_argument("--bitrate", default="64k")
     ap.add_argument("--radius", type=float, default=RADIUS)
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--needs-only", action="store_true",
+                    help="only boundaries that look tight: MAWSUL, from_word_end < 0.15, "
+                         "or tail/head silence < 0.15 (skips everything else without transcribing)")
+    ap.add_argument("--boundaries", default=None, help="explicit list, e.g. 3,17,42")
     args = ap.parse_args()
 
     src = os.path.join(args.audio, "%03d.mp3" % args.surah)
@@ -89,85 +121,126 @@ def main():
     texts = [checks.normalize(t) for t in texts]
 
     def text_of(i):
-        """Normalised words of manifest entry i (entry 0 is the basmala when present)."""
         if offset and i == 0:
             return texts[0][:4]
         return texts[ay[i]["ayah"] - 1]
 
-    moved = 0
-    for r in rows:
+    # resume: one line per boundary already decided
+    jl_path = os.path.join(args.out, "madd.jsonl")
+    done = {}
+    if os.path.exists(jl_path):
+        for line in open(jl_path, encoding="utf-8"):
+            try:
+                d = json.loads(line)
+            except Exception:
+                continue
+            done[str(d["boundary"])] = d
+
+    def wanted(r):
         if not str(r.get("boundary", "")).isdigit():
-            continue
-        k = int(r["boundary"])
-        left, right = k - 1 + offset, k + offset
-        if left < 0 or right >= len(ay):
-            continue
-        t = float(r["time"])
-        w0 = max(0.0, t - args.radius)
-        wav = "/tmp/_mp_%03d.wav" % args.surah
-        subprocess.run(["ffmpeg", "-v", "quiet", "-y", "-ss", f"{w0:.3f}",
-                        "-t", f"{2 * args.radius:.3f}", "-i", src, "-ac", "1", "-ar", "16000", wav],
-                       check=True)
-        words, model = A.transcribe(wav, args.model, args.compute, args.device)
-        del model          # A.transcribe builds a model per call; holding two is an OOM
-        gc.collect()
-        spans = checks.word_spans(words, offset=w0)
-        idx = checks.inside_word(spans, t)
-        if idx is None:
-            continue
-        s, e, toks = spans[idx]
-        # whisper stretches words across pauses, so its span alone is not evidence:
-        # if the cut sits in real silence the audio is not inside any word. The
-        # threshold is taken over the whole 2*radius window, not over a sliver
-        # around the cut, or a mostly-silent sliver sets its threshold at the noise
-        # floor and never looks silent.
-        x = pcm(src, w0, 2 * args.radius)
-        if len(x) >= 320:
+            return False
+        if args.boundaries:
+            return str(r["boundary"]) in [b.strip() for b in args.boundaries.split(",")]
+        if not args.needs_only:
+            return True
+        if str(r.get("status", "")).upper() == "MAWSUL":
+            return True
+        for key in ("from_word_end", "tail", "head"):
+            try:
+                if abs(float(r.get(key))) < 0.15:
+                    return True
+            except (TypeError, ValueError):
+                continue
+        return False
+
+    todo = [r for r in rows if wanted(r) and str(r["boundary"]) not in done]
+    print("surah %d: %d boundaries, %d selected, %d already decided, %d to check"
+          % (args.surah, len([r for r in rows if str(r.get("boundary", "")).isdigit()]),
+             len([r for r in rows if wanted(r)]), len(done), len(todo)), flush=True)
+
+    model = None
+    log = []
+    moved = 0
+    jl = open(jl_path, "a", encoding="utf-8")
+    try:
+        for r in todo:
+            k = int(r["boundary"])
+            left, right = k - 1 + offset, k + offset
+            if left < 0 or right >= len(ay):
+                continue
+            t = float(r["time"])
+            w0 = max(0.0, t - args.radius)
+            wav = "/tmp/_mp_%03d.wav" % args.surah
+            subprocess.run(["ffmpeg", "-v", "quiet", "-y", "-ss", f"{w0:.3f}",
+                            "-t", f"{2 * args.radius:.3f}", "-i", src, "-ac", "1",
+                            "-ar", "16000", wav], check=True)
+            if model is None:
+                model = load_model(args)
+            words = transcribe_with(model, wav)
+            spans = checks.word_spans(words, offset=w0)
+
+            # energy at the cut, threshold over the whole window
+            x = pcm(src, w0, 2 * args.radius)
             ldb = checks.frame_db(x)
             lthr = checks.silence_threshold(ldb)
             kc = min(len(ldb) - 1, max(0, int((t - w0) * 1000 / checks.FRAME_MS)))
-            if float(ldb[kc]) < lthr:
-                print("  boundary %d at %.3f: span %r covers it but the frame is %.1f dB "
-                      "(below %.1f), the cut is in silence, left alone"
-                      % (k, t, " ".join(toks), float(ldb[kc]), lthr))
-                continue
-        # which ayah owns this word? the cut goes to that side, so a madd is never
-        # split and never lands in the wrong file
-        left_t = text_of(left)
-        right_t = text_of(right)
-        left_last = left_t[-1] if left_t else ""
-        right_first = right_t[0] if right_t else ""
-        belongs_right = any(similar(tk, right_first) for tk in toks)
-        belongs_left = any(similar(tk, left_last) for tk in toks)
-        if belongs_right and not belongs_left:
-            new_t = round(max(0.0, s - EDGE_PAD), 3)
-            side = "before (word starts the next ayah)"
-        elif belongs_left and not belongs_right:
-            new_t = round(e + EDGE_PAD, 3)
-            side = "after (word ends this ayah)"
-        else:
-            print("  boundary %d at %.3f inside %r: cannot tell which ayah owns it "
-                  "(left %r, right %r), left alone" % (k, t, " ".join(toks), left_last, right_first))
-            continue
-        if new_t >= ay[right]["end"] - 0.02 or new_t <= ay[left]["start"] + 0.02:
-            print("  boundary %d: inside %r but no room to move (%.3f)" % (k, " ".join(toks), new_t))
-            continue
-        print("  boundary %d at %.3f inside %r -> %.3f, %s (MAWSUL)"
-              % (k, t, " ".join(toks), new_t, side), flush=True)
-        if args.dry_run:
-            moved += 1
-            continue
-        d1 = cut_file(src, os.path.join(args.out, ay[left]["file"]), ay[left]["start"], new_t, args.bitrate)
-        d2 = cut_file(src, os.path.join(args.out, ay[right]["file"]), new_t, ay[right]["end"], args.bitrate)
-        ay[left].update(end=round(new_t, 3), duration=round(d1, 3))
-        ay[right].update(start=round(new_t, 3), duration=round(d2, 3))
-        r.update(time=new_t, status="MAWSUL", moved="madd_end",
-                 note=(r.get("note", "") + " | mawsu_l: cut was inside %r, moved to its end"
-                       % " ".join(toks)).strip(" |"))
-        moved += 1
+            level = round(float(ldb[kc]), 1)
 
-    if args.dry_run or not moved:
-        print("surah %d: %d boundary(ies) %s" % (args.surah, moved, "to move" if args.dry_run else "inside a word"))
+            rec = {"boundary": k, "time": t, "level": level, "threshold": round(lthr, 1),
+                   "word": "", "side": "", "decision": "left_alone"}
+            idx = checks.inside_word(spans, t)
+            if idx is None:
+                rec["decision"] = "not_inside_word"
+            elif level < lthr:
+                s, e, toks = spans[idx]
+                rec["word"] = " ".join(toks)
+                rec["decision"] = "silent_frame"
+            else:
+                s, e, toks = spans[idx]
+                rec["word"] = " ".join(toks)
+                left_t, right_t = text_of(left), text_of(right)
+                left_last = left_t[-1] if left_t else ""
+                right_first = right_t[0] if right_t else ""
+                belongs_right = any(similar(tk, right_first) for tk in toks)
+                belongs_left = any(similar(tk, left_last) for tk in toks)
+                if belongs_right and not belongs_left:
+                    new_t, side = round(max(0.0, s - EDGE_PAD), 3), "before"
+                elif belongs_left and not belongs_right:
+                    new_t, side = round(e + EDGE_PAD, 3), "after"
+                else:
+                    new_t, side = None, "unknown"
+                if new_t is None:
+                    rec["decision"] = "owner_unknown"
+                elif new_t >= ay[right]["end"] - 0.02 or new_t <= ay[left]["start"] + 0.02:
+                    rec["decision"] = "no_room"
+                else:
+                    rec.update(side=side, decision="moved")
+                    print("  boundary %d %.3f -> %.3f (%s %r)" % (k, t, new_t, side, " ".join(toks)),
+                          flush=True)
+                    if not args.dry_run:
+                        d1 = cut_file(src, os.path.join(args.out, ay[left]["file"]),
+                                      ay[left]["start"], new_t, args.bitrate)
+                        d2 = cut_file(src, os.path.join(args.out, ay[right]["file"]),
+                                      new_t, ay[right]["end"], args.bitrate)
+                        ay[left].update(end=round(new_t, 3), duration=round(d1, 3))
+                        ay[right].update(start=round(new_t, 3), duration=round(d2, 3))
+                        r.update(time=new_t, status="MAWSUL", moved="madd_end",
+                                 note=(r.get("note", "") + " | mawsu_l: cut was inside %r, "
+                                       "moved %s it" % (" ".join(toks), side)).strip(" |"))
+                    moved += 1
+            jl.write(json.dumps(rec, ensure_ascii=False) + "\n")
+            jl.flush()
+            log.append(rec)
+    finally:
+        jl.close()
+        del model
+        gc.collect()
+
+    if args.dry_run:
+        print("surah %d: %d boundary(ies) would move" % (args.surah, moved))
+        return
+    if not moved and not log:
+        print("surah %d: nothing to change" % args.surah)
         return
 
     manifest["total_duration"] = round(sum(a["duration"] for a in ay), 3)
@@ -177,7 +250,15 @@ def main():
         w = csv.DictWriter(fh, fieldnames=list(rows[0].keys()))
         w.writeheader()
         w.writerows(rows)
-    print("surah %d: %d boundary(ies) moved to a word end, total %.3fs = last end - s0 %.3fs"
+
+    # the energy audit for every boundary this pass looked at
+    allrec = list(done.values()) + log
+    with open(os.path.join(args.out, "madd.csv"), "w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=FIELDS)
+        w.writeheader()
+        for rec in sorted(allrec, key=lambda d: int(d["boundary"])):
+            w.writerow({k: rec.get(k, "") for k in FIELDS})
+    print("surah %d: %d boundary(ies) moved, total %.3fs = last end - s0 %.3fs"
           % (args.surah, moved, manifest["total_duration"], manifest["source_duration"]))
 
 
