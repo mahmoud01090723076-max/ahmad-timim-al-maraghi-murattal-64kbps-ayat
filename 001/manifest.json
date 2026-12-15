@@ -1,0 +1,64 @@
+{
+ "surah": 1,
+ "ayah_count": 7,
+ "bitrate": "64k",
+ "channels": 1,
+ "sample_rate": 44100,
+ "source": "/downloads/maraghi/A/001.mp3",
+ "end_of_recitation": 53.39,
+ "watermark_found": false,
+ "watermark_score": 0.028,
+ "ayahs": [
+  {
+   "ayah": 1,
+   "file": "001_001.mp3",
+   "start": 0.0,
+   "end": 12.44,
+   "duration": 12.44
+  },
+  {
+   "ayah": 2,
+   "file": "001_002.mp3",
+   "start": 12.44,
+   "end": 18.43,
+   "duration": 5.99
+  },
+  {
+   "ayah": 3,
+   "file": "001_003.mp3",
+   "start": 18.43,
+   "end": 22.75,
+   "duration": 4.32
+  },
+  {
+   "ayah": 4,
+   "file": "001_004.mp3",
+   "start": 22.75,
+   "end": 26.46,
+   "duration": 3.71
+  },
+  {
+   "ayah": 5,
+   "file": "001_005.mp3",
+   "start": 26.46,
+   "end": 33.307,
+   "duration": 6.847
+  },
+  {
+   "ayah": 6,
+   "file": "001_006.mp3",
+   "start": 33.307,
+   "end": 45.183,
+   "duration": 11.877
+  },
+  {
+   "ayah": 7,
+   "file": "001_007.mp3",
+   "start": 45.183,
+   "end": 52.82,
+   "duration": 7.637
+  }
+ ],
+ "total_duration": 52.821,
+ "source_duration": 52.82
+}

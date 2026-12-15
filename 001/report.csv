@@ -1,0 +1,7 @@
+boundary,time,status,level,tail,head,moved
+1,12.44,PASS,-50.7,0.58,0.69,
+2,18.43,PASS,-47.8,0.64,0.64,to_wider_gap
+3,22.75,PASS,-46.4,0.53,0.53,to_wider_gap
+4,26.46,PASS,-35.8,0.14,1.14,
+5,33.307,PASS,-48.6,0.66,0.67,
+6,45.183,PASS,-30.9,0.16,0.17,
