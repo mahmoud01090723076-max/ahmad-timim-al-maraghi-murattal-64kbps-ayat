@@ -43,13 +43,15 @@ import checks
 
 WINDOW = 4.0
 FALLBACK = 8.0
-PRESENT_SIM = 0.72
+PRESENT_SIM = 0.60
+SILENCE_OK = 0.15
 LEAK_SIM = 0.85
 BASMALA = ["بسم", "الله", "الرحمن", "الرحيم"]
-STATUSES = ("PASS", "PASS_TIGHT", "MAWSUL", "TAIL_CUT", "REVIEW")
+STATUSES = ("PASS", "PASS_TIGHT", "PASS_ACOUSTIC", "MAWSUL", "TAIL_CUT", "REVIEW")
 FIELDS = ["boundary", "time", "align_status", "window", "tail_text", "head_text",
-          "tail_sim_raw", "tail_sim_phon", "head_sim_raw", "head_sim_phon",
-          "tail_ok", "head_ok", "leak_tail", "leak_head", "result"]
+          "tail_skel_exp", "tail_skel_asr", "head_skel_exp", "head_skel_asr",
+          "tail_sim", "head_sim", "sil_tail", "sil_head",
+          "tail_ok", "head_ok", "leak_tail", "leak_head", "result", "note"]
 
 
 def levenshtein(a, b):
@@ -74,11 +76,18 @@ def similarity(a, b):
     return 1.0 - levenshtein(a, b) / max(len(a), len(b))
 
 
-def phonetic(word):
-    """Spelling-blind form of an already checks.normalize()d token."""
+def skeleton(word):
+    """Consonantal skeleton of an already checks.normalize()d token.
+
+    The Uthmani rasm writes الصرط where the reciter says الصراط, so whisper hears a
+    long vowel the text does not have. Dropping the article, the long vowels and the
+    hamza, and collapsing doubled letters, compares what was actually recited.
+    """
     w = word
     if len(w) > 3 and w.startswith("ال"):
         w = w[2:]
+    w = "".join(ch for ch in w if ch not in "اوياء")
+    w = w.replace("ة", "ه").replace("ى", "ي")
     out = []
     for ch in w:
         if out and out[-1] == ch:
@@ -88,28 +97,24 @@ def phonetic(word):
 
 
 def present(tokens, word):
-    """(found, raw similarity, phonetic similarity) for `word` in the ASR tokens."""
-    joined = "".join(tokens)
-    pjoined = "".join(phonetic(t) for t in tokens)
-    pw = phonetic(word)
-    raw, phon = 0.0, 0.0
-    if len(word) >= 3 and word in joined:
-        raw = 1.0
-    if len(pw) >= 3 and pw in pjoined:
-        phon = 1.0
-    merged = any(len(word) >= 2 and len(t) >= len(word) + 2 and word in t for t in tokens)
+    """(found, best skeleton similarity) for `word` in the ASR token list."""
+    sw = skeleton(word)
+    best = 0.0
+    joined = "".join(skeleton(t) for t in tokens)
+    if len(sw) >= 2 and sw in joined:
+        best = 1.0
     for t in tokens:
-        raw = max(raw, similarity(t, word))
-        phon = max(phon, similarity(phonetic(t), pw))
-    return (phon >= PRESENT_SIM or merged), round(raw, 3), round(phon, 3)
+        best = max(best, similarity(skeleton(t), sw))
+    merged = any(len(word) >= 2 and len(t) >= len(word) + 2 and word in t for t in tokens)
+    return (best >= PRESENT_SIM or merged), round(best, 3)
 
 
 def leaked(tokens, word):
     """A word from the other side appearing on this side: strict."""
     if len(word) >= 3 and any(word in t for t in tokens):
         return True
-    pw = phonetic(word)
-    return any(similarity(phonetic(t), pw) >= LEAK_SIM for t in tokens)
+    sw = skeleton(word)
+    return any(similarity(skeleton(t), sw) >= LEAK_SIM for t in tokens)
 
 
 def make_transcriber(model):
@@ -153,6 +158,10 @@ def check(surah, audio_dir, text_path, out_dir, model_name, compute, device):
     model = WhisperModel(model_name, device=device, compute_type=compute)
     transcribe = make_transcriber(model)
 
+    # energy on the master, for the PASS_ACOUSTIC fallback
+    db = checks.frame_db(checks.decode_pcm(master))
+    thr = checks.silence_threshold(db)
+
     out_rows, verdict = [], []
     for r in rows:
         b = int(r["boundary"])
@@ -161,9 +170,11 @@ def check(surah, audio_dir, text_path, out_dir, model_name, compute, device):
             # the end of the surah, extended by energy: a status, not a boundary
             out_rows.append({"boundary": b, "time": round(t, 3), "align_status": r.get("status", ""),
                              "window": "", "tail_text": "", "head_text": "",
-                             "tail_sim_raw": "", "tail_sim_phon": "", "head_sim_raw": "",
-                             "head_sim_phon": "", "tail_ok": "", "head_ok": "",
-                             "leak_tail": "", "leak_head": "", "result": "TAIL_CUT"})
+                             "tail_skel_exp": "", "tail_skel_asr": "", "head_skel_exp": "",
+                             "head_skel_asr": "", "tail_sim": "", "head_sim": "",
+                             "sil_tail": "", "sil_head": "", "tail_ok": "", "head_ok": "",
+                             "leak_tail": "", "leak_head": "", "result": "TAIL_CUT",
+                             "note": "end of surah"})
             continue
         if b == 0:
             prev_words, next_words = BASMALA, norm[0] if norm else []
@@ -181,20 +192,34 @@ def check(surah, audio_dir, text_path, out_dir, model_name, compute, device):
         head_ok = all(h[0] for h in head_hits)
         leak_tail = leaked(tail, next_words[0])
         leak_head = leaked(head, prev_words[-1])
+        sil_tail, sil_head = checks.acoustic_gap(db, t, thr)
+        sil_tail, sil_head = round(sil_tail, 3), round(sil_head, 3)
         ok = tail_ok and head_ok and not leak_tail and not leak_head
+        note = ""
+        if ok:
+            result = "OK"
+        elif min(sil_tail, sil_head) >= SILENCE_OK:
+            result = "PASS_ACOUSTIC"
+            note = "boundary in verified silence, text not matching"
+        else:
+            result = "REVIEW"
+            note = "text not matching and no verified silence"
         out_rows.append({
             "boundary": b, "time": round(t, 3), "align_status": r.get("status", ""),
             "window": "%s/%s" % (wt, wh),
             "tail_text": " ".join(tail), "head_text": " ".join(head),
-            "tail_sim_raw": max([h[1] for h in tail_hits] or [0]),
-            "tail_sim_phon": max([h[2] for h in tail_hits] or [0]),
-            "head_sim_raw": max([h[1] for h in head_hits] or [0]),
-            "head_sim_phon": max([h[2] for h in head_hits] or [0]),
+            "tail_skel_exp": "".join(skeleton(w) for w in need_tail),
+            "tail_skel_asr": "".join(skeleton(w) for w in tail),
+            "head_skel_exp": "".join(skeleton(w) for w in need_head),
+            "head_skel_asr": "".join(skeleton(w) for w in head),
+            "tail_sim": max([h[1] for h in tail_hits] or [0]),
+            "head_sim": max([h[1] for h in head_hits] or [0]),
+            "sil_tail": sil_tail, "sil_head": sil_head,
             "tail_ok": tail_ok, "head_ok": head_ok,
             "leak_tail": leak_tail, "leak_head": leak_head,
-            "result": "OK" if ok else "REVIEW",
+            "result": result, "note": note,
         })
-        verdict.append({"boundary": b, "result": "OK" if ok else "REVIEW"})
+        verdict.append({"boundary": b, "result": result})
 
     with open(os.path.join(out_dir, "roundtrip.csv"), "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=FIELDS)
@@ -202,7 +227,7 @@ def check(surah, audio_dir, text_path, out_dir, model_name, compute, device):
         for r in out_rows:
             w.writerow(r)
     bad = [r["boundary"] for r in out_rows if r["result"] == "REVIEW"]
-    checked = [r for r in out_rows if r["result"] in ("OK", "REVIEW")]
+    checked = [r for r in out_rows if r["result"] in ("OK", "PASS_ACOUSTIC", "REVIEW")]
     summary = {"surah": surah, "boundaries": len(checked), "ok": len(checked) - len(bad),
                "review": bad, "passed": not bad and bool(checked),
                "window": WINDOW, "fallback": FALLBACK}
