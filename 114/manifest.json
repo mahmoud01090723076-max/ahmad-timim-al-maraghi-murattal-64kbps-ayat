@@ -1,0 +1,74 @@
+{
+ "surah": 114,
+ "ayah_count": 6,
+ "bitrate": "64k",
+ "channels": 1,
+ "sample_rate": 44100,
+ "source": "/downloads/maraghi/J/114.mp3",
+ "end_of_recitation": 31.88,
+ "watermark_found": false,
+ "watermark_score": 0.127,
+ "ayahs": [
+  {
+   "ayah": 0,
+   "file": "114_000.mp3",
+   "start": 0.0,
+   "end": 3.94,
+   "duration": 3.94,
+   "content": "basmala"
+  },
+  {
+   "ayah": 1,
+   "file": "114_001.mp3",
+   "start": 3.94,
+   "end": 9.095,
+   "duration": 5.155
+  },
+  {
+   "ayah": 2,
+   "file": "114_002.mp3",
+   "start": 9.095,
+   "end": 12.295,
+   "duration": 3.2
+  },
+  {
+   "ayah": 3,
+   "file": "114_003.mp3",
+   "start": 12.295,
+   "end": 15.77,
+   "duration": 3.475
+  },
+  {
+   "ayah": 4,
+   "file": "114_004.mp3",
+   "start": 15.77,
+   "end": 20.995,
+   "duration": 5.226
+  },
+  {
+   "ayah": 5,
+   "file": "114_005.mp3",
+   "start": 20.995,
+   "end": 26.925,
+   "duration": 5.931
+  },
+  {
+   "ayah": 6,
+   "file": "114_006.mp3",
+   "start": 26.925,
+   "end": 31.88,
+   "duration": 4.955
+  }
+ ],
+ "total_duration": 31.882,
+ "source_duration": 31.88,
+ "s0": 0.0,
+ "basmala_file": "114_000.mp3",
+ "tail_cut": {
+  "from": 35.14,
+  "to": 31.88,
+  "seconds": -3.26,
+  "kind": "cut",
+  "text": "صدق الله العظيم"
+ }
+}

@@ -1,0 +1,8 @@
+boundary,time,align_status,structural,window,tail_text,head_text,tail_skel_exp,tail_skel_asr,head_skel_exp,head_skel_asr,tail_sim,head_sim,sil_tail,sil_head,tail_ok,head_ok,leak_tail,leak_head,result,note
+0,3.94,PASS,False,3.94/4.0,بسم الله الرحمن الرحيم,قل اعوذ بربنا,رحمنرحم,بسملهرحمنرحم,قلعذ,قلعذبربن,1.0,1.0,0.12,0.81,True,True,False,False,OK,text matches
+1,9.095,PASS,True,/,,,بربنس,,ملكنس,,0,0,0.19,0.19,False,False,False,False,PASS,structural: cut between ayah 0 and 1 words
+2,12.295,PASS,True,/,,,ملكنس,,لهنس,,0,0,0.28,0.28,False,False,False,False,PASS,structural: cut between ayah 1 and 2 words
+3,15.77,PASS,True,/,,,لهنس,,منشر,,0,0,0.1,0.09,False,False,False,False,MAWSUL,structural: cut between ayah 2 and 3 words
+4,20.995,PASS,True,/,,,سخنس,,ذس,,0,0,0.12,0.12,False,False,False,False,MAWSUL,structural: cut between ayah 3 and 4 words
+5,26.925,PASS,True,/,,,صدرنس,,منجنه,,0,0,0.26,0.26,False,False,False,False,PASS,structural: cut between ayah 4 and 5 words
+7,31.88,TAIL_CUT,,,,,,,,,,,,,,,,,TAIL_CUT,end of surah
