@@ -1,0 +1,60 @@
+{
+ "surah": 106,
+ "ayah_count": 4,
+ "bitrate": "64k",
+ "channels": 1,
+ "sample_rate": 44100,
+ "source": "/downloads/maraghi/J/106.mp3",
+ "end_of_recitation": 27.53,
+ "watermark_found": false,
+ "watermark_score": 0.116,
+ "ayahs": [
+  {
+   "ayah": 0,
+   "file": "106_000.mp3",
+   "start": 0.0,
+   "end": 4.26,
+   "duration": 4.26,
+   "content": "basmala"
+  },
+  {
+   "ayah": 1,
+   "file": "106_001.mp3",
+   "start": 4.26,
+   "end": 7.475,
+   "duration": 3.215
+  },
+  {
+   "ayah": 2,
+   "file": "106_002.mp3",
+   "start": 7.475,
+   "end": 14.81,
+   "duration": 7.335
+  },
+  {
+   "ayah": 3,
+   "file": "106_003.mp3",
+   "start": 14.81,
+   "end": 19.405,
+   "duration": 4.595
+  },
+  {
+   "ayah": 4,
+   "file": "106_004.mp3",
+   "start": 19.405,
+   "end": 27.53,
+   "duration": 8.125
+  }
+ ],
+ "total_duration": 27.53,
+ "source_duration": 27.53,
+ "s0": 0.0,
+ "basmala_file": "106_000.mp3",
+ "tail_cut": {
+  "from": 27.1,
+  "to": 27.53,
+  "seconds": 0.43,
+  "kind": "extend",
+  "text": ""
+ }
+}
