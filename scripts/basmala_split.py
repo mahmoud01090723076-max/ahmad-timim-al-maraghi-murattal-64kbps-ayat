@@ -23,6 +23,10 @@ What it does for surahs other than 1 and 9
      report.csv (a boundary 0 row).
 
 Surah 1: nothing to do, file 001 already holds isti'adha + basmala + ayah 1, s0 = 0.
+
+The last file's tail is not this script's business: scripts/tail_trim.py owns it and
+measures it on the master by energy. Trimming it here from a short transcription
+window cut 23 s of the last ayah on surah 58.
 Surah 9: no basmala file; if the master opens with an isti'adha it is cut off the
 front of file 001 and s0 moves to the start of ayah 1.
 
@@ -224,48 +228,6 @@ def fix_madd(args, src, out_dir, rows, manifest):
 
 
 
-def trim_tail(args, src, out_dir, manifest):
-    """End the last file at the last word of the last ayah.
-
-    The master keeps going after the last ayah: a trailing "صدق الله العظيم" on
-    most surahs, then silence. The last file must hold the last ayah only, so the
-    end of the recitation is the end of its last word, not the end of the file.
-    An-Nas (114) is the one exception: there the phrase stays in the last ayah.
-    """
-    if args.surah == 114:
-        return None
-    ay = manifest["ayahs"]
-    last = ay[-1]
-    start = last["start"]
-    words = speech_words(transcribe_words(src, start, min(last["end"] - start, 45.0), args))
-    if not words:
-        return "no speech in the last file, left as is"
-    w_end = words[-1][1]
-    if last["end"] - w_end < 0.15:
-        return None
-    w0 = max(0.0, w_end - 1.0)
-    x = pcm(src, w0, 4.0)
-    new_end = None
-    if len(x) >= 320:
-        ldb = frame_db(x)
-        lthr = silence_threshold(ldb)
-        new_end = silence_cut(ldb, lthr, w_end - w0, w_end - w0 + 1.0, "start")
-        if new_end is not None:
-            new_end = round(new_end + w0, 3)
-    if new_end is None or new_end < w_end:
-        new_end = round(w_end + EDGE_PAD, 3)
-    if new_end >= last["end"] - 0.05:
-        return None
-    d = cut_file(src, os.path.join(out_dir, last["file"]), start, new_end, args.bitrate)
-    old = last["end"]
-    last.update(end=round(new_end, 3), duration=round(d, 3))
-    manifest["total_duration"] = round(sum(a["duration"] for a in ay), 3)
-    manifest["source_duration"] = round(ay[-1]["end"] - manifest.get("s0", ay[0]["start"]), 3)
-    manifest["end_of_recitation"] = round(new_end, 3)
-    manifest["tail_trimmed_from"] = round(old, 3)
-    return "last file %.3f -> %.3f (last word ends %.3f)" % (old, new_end, w_end)
-
-
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--surah", type=int, required=True)
@@ -294,11 +256,6 @@ def main():
 
     if args.surah == 1:
         print("surah 1: file %s holds isti'adha + basmala + ayah 1, no 000, s0 = 0" % ay[0]["file"])
-        if not args.dry_run:
-            note = trim_tail(args, src, args.out, manifest)
-            if note:
-                print("  tail: " + note)
-                json.dump(manifest, open(man_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         return
 
     has_000 = any(int(a.get("ayah", -1)) == 0 for a in ay)
@@ -382,11 +339,6 @@ def main():
              "tail": round(b1 - rahim_end, 3), "head": round(next_start - b1, 3),
              "moved": "", "note": b1_note + " | " + s0_note}] + rows
     write_report(rep_path, rows)
-
-    note = trim_tail(args, src, args.out, manifest)
-    if note:
-        print("  tail: " + note)
-        json.dump(manifest, open(man_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
     if args.fix_madd:
         changed = fix_madd(args, src, args.out, rows, manifest)
