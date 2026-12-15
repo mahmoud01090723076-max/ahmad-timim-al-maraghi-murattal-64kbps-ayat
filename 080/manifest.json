@@ -351,5 +351,55 @@
   "seconds": 0.09,
   "kind": "extend",
   "text": ""
+ },
+ "boundary_0_verification": {
+  "checked": "2026-12-15",
+  "evidence": {
+   "basmala_file": "080_000.mp3 transcribed = بسم الله الرحمن الرحيم, complete (3.26 s file)",
+   "ayah1_head": "080_001.mp3 first 2.5 s with initial_prompt = عَبَسَ وَتَوَلَّىٰ, complete, no basmala leak",
+   "cut_silence": "master 080 frames 2.76-3.76 s: speech to 3.12 s (-25 dB) then -30.7/-34.9/-38/-45 dB; cut at 3.26 s sits in that silence"
+  },
+  "verdict": "boundary 0 correct, no re-cut"
+ },
+ "boundary_text_spot_checks": {
+  "method": "re-transcribe 2 s either side of the cut from the master with initial_prompt = the Uthmani text of the adjacent ayahs",
+  "checked": [
+   {
+    "boundary": 1,
+    "time": 8.22,
+    "tail": "عبس وتولى",
+    "head": "أن جاءه",
+    "verdict": "ok"
+   },
+   {
+    "boundary": 2,
+    "time": 12.48,
+    "tail": "أن جاءه الأعمى",
+    "head": "وما يدريك لعله",
+    "verdict": "ok"
+   },
+   {
+    "boundary": 3,
+    "time": 17.03,
+    "tail": "وما يزكى",
+    "head": "أو يذكر",
+    "verdict": "ok"
+   },
+   {
+    "boundary": 40,
+    "time": 189.74,
+    "tail": "عليها غبرة",
+    "head": "ترهقها قترة",
+    "verdict": "ok"
+   },
+   {
+    "boundary": 41,
+    "time": 192.5,
+    "tail": "قترة",
+    "head": "أُولَئِكَ (whisper looped on the prompt in this window)",
+    "verdict": "tail ok, head inconclusive - re-check"
+   }
+  ],
+  "remaining": "35 of the 40 structural-only boundaries not yet text-checked"
  }
 }
