@@ -12,9 +12,9 @@
   {
    "ayah": 0,
    "file": "002_000.mp3",
-   "start": 6.22,
+   "start": 7.99,
    "end": 12.62,
-   "duration": 6.4,
+   "duration": 4.63,
    "content": "basmala"
   },
   {
@@ -2020,7 +2020,7 @@
    "duration": 60.115
   }
  ],
- "total_duration": 8720.649,
+ "total_duration": 8718.879,
  "source_duration": 8720.64,
  "gap_audit": {
   "filled": [
@@ -2067,5 +2067,10 @@
   "basmala": "isti'adha before the basmala is not in any file; s0 = 6.220 = start of the basmala run",
   "tail_gate": "last speech frame before the sadaqa phrase 8726.85 s vs last file end 8726.86 s = 0.01 s",
   "round_trip": "286/286 boundaries OK (4 s window, 8 s fallback, read from the master)"
+ },
+ "silence_trim": {
+  "files": 1,
+  "trimmed_seconds": 1.77,
+  "total_duration": 8718.879
  }
 }

@@ -144,7 +144,6 @@ def main():
             new_end = end - trail + PAD
         if abs(new_start - start) < 0.005 and abs(new_end - end) < 0.005:
             continue
-        changed += 1
         print("  %s lead %.2fs tail %.2fs: %.3f-%.3f -> %.3f-%.3f"
               % (rec["file"], lead, trail, start, end, new_start, new_end), flush=True)
         if args.dry_run:
@@ -160,6 +159,7 @@ def main():
                       " file restored" % (rec["file"], heard[:80]), flush=True)
                 continue
         os.remove(old_copy)
+        changed += 1
         trimmed += (new_start - start) + (end - new_end)
         rec["start"], rec["end"] = round(new_start, 3), round(new_end, 3)
         rec["duration"] = round(duration_of(path), 3)

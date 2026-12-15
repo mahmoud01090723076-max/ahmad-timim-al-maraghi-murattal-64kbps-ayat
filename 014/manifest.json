@@ -12,9 +12,9 @@
   {
    "ayah": 0,
    "file": "014_000.mp3",
-   "start": 0.1,
+   "start": 0.72,
    "end": 5.245,
-   "duration": 5.145,
+   "duration": 4.525,
    "content": "basmala"
   },
   {
@@ -382,7 +382,7 @@
    "duration": 19.3
   }
  ],
- "total_duration": 1205.24,
+ "total_duration": 1204.62,
  "source_duration": 1205.24,
  "gap_audit": {
   "filled": [
@@ -474,5 +474,10 @@
    "note": "window transcription produced no new words; words exist with stretched times"
   }
  ],
- "boundary_0_note": "round_trip boundary 0 REVIEW (advisory): head window catches only the first letters of the disjoint letters; basmala_split measured real silence at b1=5.245 and 014_000.mp3 holds the basmala alone"
+ "boundary_0_note": "round_trip boundary 0 REVIEW (advisory): head window catches only the first letters of the disjoint letters; basmala_split measured real silence at b1=5.245 and 014_000.mp3 holds the basmala alone",
+ "silence_trim": {
+  "files": 1,
+  "trimmed_seconds": 0.62,
+  "total_duration": 1204.62
+ }
 }
