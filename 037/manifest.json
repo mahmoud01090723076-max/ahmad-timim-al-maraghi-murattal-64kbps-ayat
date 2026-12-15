@@ -1371,5 +1371,16 @@
    "boundary": 86,
    "note": "manual fix: cut was inside a word, moved 555.310 -> 555.565 (0.45 s silent run)"
   }
+ ],
+ "roundtrip_advisory": [
+  {
+   "boundary": 158,
+   "time": 960.225,
+   "verdict": "advisory_verified",
+   "silence_run_s": 0.57,
+   "level_db": -33.6,
+   "threshold_db": -28.1,
+   "reason": "round_trip text check failed on whisper's spelling of أنهم لمحضرون; the cut sits in 0.57 s of measured silence and both sides carry the right words"
+  }
  ]
 }
