@@ -12,9 +12,9 @@
   {
    "ayah": 0,
    "file": "114_000.mp3",
-   "start": 0.0,
+   "start": 0.88,
    "end": 3.94,
-   "duration": 3.94,
+   "duration": 3.06,
    "content": "basmala"
   },
   {
@@ -60,9 +60,9 @@
    "duration": 8.435
   }
  ],
- "total_duration": 35.362,
- "source_duration": 35.36,
- "s0": 0.0,
+ "total_duration": 34.482,
+ "source_duration": 34.48,
+ "s0": 0.88,
  "basmala_file": "114_000.mp3",
  "tail_cut": {
   "from": 31.88,
@@ -71,5 +71,17 @@
   "kind": "extend",
   "text": "صدق الله العظيم (merged into the last ayah of An-Nas, per the project rule)",
   "note": "previous build cut the phrase; extended to the last speech frame + 0.06 s"
- }
+ },
+ "silence_trim": [
+  {
+   "files": 1,
+   "detail": [
+    {
+     "file": "114_000.mp3",
+     "delta_ms": -880.0,
+     "why": "lead 0.94s"
+    }
+   ]
+  }
+ ]
 }
