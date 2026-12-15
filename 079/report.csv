@@ -15,7 +15,7 @@ boundary,time,status,level,tail,head,moved,note
 13,63.54,PASS,-34.4,0.11,0.19,,
 14,67.83,PASS,-43.6,0.74,0.5,,
 15,71.185,PASS,-37.9,0.595,0.285,,
-16,76.295,PASS,-37.9,1.405,0.215,,
+16,76.295,REVIEW,-37.9,1.405,0.215,,text not matching and no verified silence
 17,81.02,PASS,-36.4,0.67,0.37,,
 18,85.81,PASS,-34.3,0.68,0.22,,
 19,89.76,PASS,-29.9,0.53,0.37,,
@@ -30,17 +30,17 @@ boundary,time,status,level,tail,head,moved,note
 28,128.915,PASS,-30.8,0.145,0.155,,
 29,133.1,PASS,-34.1,0.19,0.11,,
 30,137.705,PASS,-38.8,0.655,0.305,,
-31,143.84,PASS,-37.8,0.15,0.15,,
+31,143.84,PASS_ACOUSTIC,-37.8,0.15,0.15,,"boundary in verified silence, text not matching"
 32,146.82,PASS,-37.5,0.19,0.11,,
-33,151.45,PASS,-46.6,2.68,0.64,,
+33,151.45,PASS_ACOUSTIC,-46.6,2.68,0.64,,"boundary in verified silence, text not matching"
 34,161.9,MAWSUL,-17.6,0.15,0.15,mawsu_l,
 35,167.0,PASS_TIGHT,-31.4,0.25,0.05,,
 36,171.81,PASS_TIGHT,-34.7,0.24,0.06,,
 37,178.450,PASS_ACOUSTIC,-33.2,0.075,0.225,,madd_end verified: cut moved 175.365 -> 178.450 so ayah 37 keeps the whole madd and 038 starts at «وآثر»
 38,188.4,MAWSUL,-17.4,0.15,0.15,mawsu_l,
-39,192.405,PASS,-35.1,0.515,0.605,,
+39,192.405,PASS_ACOUSTIC,-35.1,0.515,0.605,,"boundary in verified silence, text not matching"
 40,208.46,MAWSUL,-19.7,0.15,0.15,mawsu_l,
-41,213.285,PASS,-33.7,0.595,0.325,,
+41,213.285,PASS_ACOUSTIC,-33.7,0.595,0.325,,"boundary in verified silence, text not matching"
 42,218.72,MAWSUL,-27.1,0.15,0.15,madd_end,"mawsu_l: cut was inside 'مرساها', moved after it | madd_end_verified: cut at madd end, prev file transcribed (last 3s) contains the complete final word, next file starts on the next ayah first word"
 43,222.7,MAWSUL,-15.3,0.15,0.15,madd_end,"mawsu_l: cut was inside 'ذكرها', moved after it"
 44,226.56,MAWSUL,-13.6,0.15,0.15,madd_end,"mawsu_l: cut was inside 'منتهاها', moved after it"

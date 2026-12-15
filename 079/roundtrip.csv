@@ -1,47 +1,48 @@
-boundary,time,align_status,structural,window,tail_text,head_text,tail_skel_exp,tail_skel_asr,head_skel_exp,head_skel_asr,tail_sim,head_sim,sil_tail,sil_head,tail_ok,head_ok,leak_tail,leak_head,result,note
-0,4.71,PASS,False,4.0/4.0,بسم الله الرحمن الرحيم,والنازعات غرقا,رحمنرحم,بسملهرحمنرحم,لنزعتغرق,لنزعتغرق,1.0,1.0,0.08,0.13,True,True,False,False,OK,text matches
-1,9.345,PASS,True,/,,,لنزعتغرق,,لنشطتنشط,,0,0,0.17,0.17,False,False,False,False,PASS,structural: cut between ayah 0 and 1 words
-2,13.315,PASS,True,/,,,لنشطتنشط,,لسبحتسبح,,0,0,0.11,0.11,False,False,False,False,MAWSUL,structural: cut between ayah 1 and 2 words
-3,16.57,PASS,True,/,,,لسبحتسبح,,فلسبقتسبق,,0,0,0.21,0.2,False,False,False,False,PASS,structural: cut between ayah 2 and 3 words
-4,20.015,PASS,True,/,,,فلسبقتسبق,,فلمدبرتمر,,0,0,0.17,0.17,False,False,False,False,PASS,structural: cut between ayah 3 and 4 words
-5,23.635,PASS,True,/,,,فلمدبرتمر,,مترجف,,0,0,0.17,0.17,False,False,False,False,PASS,structural: cut between ayah 4 and 5 words
-6,26.715,PASS_TIGHT,True,/,,,ترجفرجفه,,تبعهردفه,,0,0,0.06,0.21,False,False,False,False,MAWSUL,structural: cut between ayah 5 and 6 words
-7,29.73,PASS,True,/,,,تبعهردفه,,قلبمذ,,0,0,0.11,0.51,False,False,False,False,MAWSUL,structural: cut between ayah 6 and 7 words
-8,35.115,PASS,True,/,,,مذجفه,,بصرهخشعه,,0,0,0.52,0.17,False,False,False,False,PASS,structural: cut between ayah 7 and 8 words
-9,38.84,PASS,True,/,,,بصرهخشعه,,قلنن,,0,0,0.67,0.66,False,False,False,False,PASS,structural: cut between ayah 8 and 9 words
-10,45.84,MAWSUL,True,/,,,فحفره,,ذكن,,0,0,0.0,0.0,False,False,False,False,MAWSUL,structural: cut between ayah 9 and 10 words
-11,51.62,PASS,True,/,,,عظمنخره,,قلتلك,,0,0,0.1,0.69,False,False,False,False,MAWSUL,structural: cut between ayah 10 and 11 words
-12,57.465,PASS,True,/,,,كرهخسره,,فنمه,,0,0,0.11,0.68,False,False,False,False,MAWSUL,structural: cut between ayah 11 and 12 words
-13,63.54,PASS,True,/,,,زجرهحده,,فذهم,,0,0,0.19,0.11,False,False,False,False,MAWSUL,structural: cut between ayah 12 and 13 words
-14,67.83,PASS,True,/,,,همبلسهره,,هلتك,,0,0,0.42,0.41,False,False,False,False,PASS,structural: cut between ayah 13 and 14 words
-15,71.185,PASS,True,/,,,حدثمس,,ذنده,,0,0,0.17,0.17,False,False,False,False,PASS,structural: cut between ayah 14 and 15 words
-16,76.295,PASS,True,/,,,مقدسط,,ذهبل,,0,0,0.1,0.1,False,False,False,False,MAWSUL,structural: cut between ayah 15 and 16 words
-17,81.02,PASS,True,/,,,نهطغ,,فقلهل,,0,0,0.32,0.31,False,False,False,False,PASS,structural: cut between ayah 16 and 17 words
-18,85.81,PASS,True,/,,,نتزك,,هدكل,,0,0,0.18,0.17,False,False,False,False,PASS,structural: cut between ayah 17 and 18 words
-19,89.76,PASS,True,/,,,ربكفتخش,,فرهه,,0,0,0.32,0.31,False,False,False,False,PASS,structural: cut between ayah 18 and 19 words
-20,93.495,PASS,True,/,,,هكبر,,فكذبعص,,0,0,0.15,0.15,False,False,False,False,PASS,structural: cut between ayah 19 and 20 words
-21,95.44,MAWSUL,False,4.0/4.0,فيها تلكبري فكذب وعصا,ثم ادبر يسعي,فكذبعص,فهتلكبرفكذبعص,ثمدبر,ثمدبرسع,1.0,1.0,0.01,0.15,True,True,False,False,OK,text matches
-22,98.76,PASS,True,/,,,دبرسع,,فحشرفند,,0,0,0.1,0.18,False,False,False,False,MAWSUL,structural: cut between ayah 21 and 22 words
-23,100.75,PASS_TIGHT,True,/,,,فحشرفند,,فقلن,,0,0,0.07,0.06,False,False,False,False,MAWSUL,structural: cut between ayah 22 and 23 words
-24,104.7,MAWSUL,False,4.0/4.0,فقال انا ربكم الاعلي,فاخذه الله نكالي الافره وال,ربكمعل,فقلنربكمعل,فخذهله,فخذهلهنكلفرهل,1.0,1.0,0.13,0.17,True,True,False,False,OK,text matches
-25,109.985,PASS,True,/,,,خرهل,,نف,,0,0,0.27,0.13,False,False,False,False,MAWSUL,structural: cut between ayah 24 and 25 words
-26,115.655,PASS,True,/,,,لمنخش,,نتمشد,,0,0,0.18,0.48,False,False,False,False,PASS,structural: cut between ayah 25 and 26 words
-27,124.485,PASS_TIGHT,True,/,,,سمبنه,,رفعسمكه,,0,0,0.05,0.83,False,False,False,False,MAWSUL,structural: cut between ayah 26 and 27 words
-28,128.915,PASS,True,/,,,سمكهفسه,,غطشله,,0,0,0.22,0.26,False,False,False,False,PASS,structural: cut between ayah 27 and 28 words
-29,133.1,PASS,True,/,,,خرجضحه,,لرضبعد,,0,0,0.12,0.67,False,False,False,False,MAWSUL,structural: cut between ayah 28 and 29 words
-30,137.705,PASS,True,/,,,ذلكدحه,,خرجمنه,,0,0,0.31,0.46,False,False,False,False,PASS,structural: cut between ayah 29 and 30 words
-31,143.84,PASS,True,/,,,مهمرعه,,لجبلرسه,,0,0,0.42,0.3,False,False,False,False,PASS,structural: cut between ayah 30 and 31 words
-32,146.82,PASS,True,/,,,لجبلرسه,,متعلكم,,0,0,0.12,0.7,False,False,False,False,MAWSUL,structural: cut between ayah 31 and 32 words
-33,151.45,PASS,True,/,,,لكملنعمكم,,فذجت,,0,0,0.61,0.6,False,False,False,False,PASS,structural: cut between ayah 32 and 33 words
-34,161.9,MAWSUL,True,/,,,طمهكبر,,متذكر,,0,0,0.0,0.0,False,False,False,False,MAWSUL,structural: cut between ayah 33 and 34 words
-35,167.0,PASS_TIGHT,True,/,,,مسع,,برزتجحم,,0,0,0.06,0.43,False,False,False,False,MAWSUL,structural: cut between ayah 34 and 35 words
-36,171.81,PASS_TIGHT,True,/,,,لمنر,,فممن,,0,0,0.07,0.13,False,False,False,False,MAWSUL,structural: cut between ayah 35 and 36 words
-37,175.365,PASS_TIGHT,True,/,,,منطغ,,ثرحه,,0,0,0.1,0.08,False,False,False,False,MAWSUL,structural: cut between ayah 36 and 37 words
-38,188.4,MAWSUL,True,/,,,حهدن,,فنجحم,,0,0,0.0,0.0,False,False,False,False,MAWSUL,structural: cut between ayah 37 and 38 words
-39,192.405,PASS,True,/,,,هم,,ممن,,0,0,0.38,0.38,False,False,False,False,PASS,structural: cut between ayah 38 and 39 words
-40,208.46,MAWSUL,True,/,,,عنه,,فنجنه,,0,0,0.0,0.0,False,False,False,False,MAWSUL,structural: cut between ayah 39 and 40 words
-41,213.285,PASS,True,/,,,هم,,سلنكعن,,0,0,0.27,0.27,False,False,False,False,PASS,structural: cut between ayah 40 and 41 words
-42,218.72,MAWSUL,False,4.0/4.0,كان الساعه ايان موسي,فيما انت من ذكرها,نمرسه,كنسعهنمس,فمنت,فمنتمنذكره,1.0,1.0,0.06,0.01,False,True,False,False,REVIEW,text not matching and no verified silence
-43,222.7,MAWSUL,False,4.0/4.0,فيما انت من ذكرها,الي ربك من تهاها,منذكره,فمنتمنذكره,لربك,لربكمنته,1.0,1.0,0.0,0.0,True,True,False,False,OK,text matches
-44,226.56,MAWSUL,False,4.0/4.0,الي ربك من تهاها,انما انت منذر,ربكمنته,لربكمنته,نمنت,نمنتمنذر,1.0,1.0,0.01,0.03,True,True,False,False,OK,text matches
-45,232.86,PASS,True,/,,,منخشه,,كنهمم,,0,0,0.21,0.36,False,False,False,False,PASS,structural: cut between ayah 44 and 45 words
+boundary,time,align_status,structural,window,tail_text,head_text,tail_skel_exp,tail_skel_asr,head_skel_exp,head_skel_asr,tail_sim,head_sim,sil_tail,sil_head,tail_ok,head_ok,leak_tail,leak_head,result,note,basmala_sim,sil_max,next_result
+0,4.71,PASS,False,4.0/4.0,بسم الله الرحمن الرحيم,والنازعات غرقا,رحمنرحم,بسملهرحمنرحم,لنزعتغرق,لنزعتغرق,1.0,1.0,0.08,0.13,True,True,False,False,OK,text matches,,,
+1,9.345,PASS,False,4.0/4.0,والنازعات غرقا,والناجقات نشطا,لنزعتغرق,لنزعتغرق,لنشطتنشط,لنجقتنشط,1.0,1.0,0.17,0.17,True,True,False,False,OK,text matches,,,
+2,13.315,PASS,False,4.0/4.0,والناجقات نشطا,والسابحات سبحاء,لنشطتنشط,لنجقتنشط,لسبحتسبح,لسبحتسبح,1.0,1.0,0.11,0.11,True,True,False,False,OK,text matches,,,
+3,16.57,PASS,False,4.0/4.0,والسابحات سبحاء,فالسابقاره سابقاره,لسبحتسبح,لسبحتسبح,فلسبقتسبق,فلسبقرهسبقره,1.0,1.0,0.21,0.2,True,True,False,False,OK,text matches,,,
+4,20.015,PASS,False,4.0/4.0,فسابقا رتي سابقا,فالمدبرات امر,فلسبقتسبق,فسبقرتسبق,فلمدبرتمر,فلمدبرتمر,1.0,1.0,0.17,0.17,True,True,False,False,OK,text matches,,,
+5,23.635,PASS,False,4.0/4.0,فالمدبرات امر,يوم ترجف الراجفه تت,فلمدبرتمر,فلمدبرتمر,مترجف,مترجفرجفهت,1.0,1.0,0.17,0.17,True,True,False,False,OK,text matches,,,
+6,26.715,PASS_TIGHT,False,4.0/4.0,يوم ترجف الراجفه,تتبعها الرادفه قلو,ترجفرجفه,مترجفرجفه,تبعهردفه,تبعهردفهقل,1.0,1.0,0.06,0.21,True,True,False,False,OK,text matches,,,
+7,29.73,PASS,False,4.0/4.0,رادفه تتبعها الرادفه,قلوب يوميذ,تبعهردفه,ردفهتبعهردفه,قلبمذ,قلبمذ,1.0,1.0,0.11,0.51,True,True,False,False,OK,text matches,,,
+8,35.115,PASS,False,4.0/4.0,اي يوم اذ واجفه,ابصارها خاشعه,مذجفه,مذجفه,بصرهخشعه,بصرهخشعه,1.0,1.0,0.52,0.17,True,True,False,False,OK,text matches,,,
+9,38.84,PASS,False,4.0/8.0,ابصارها خاشعه,يقولون انا لمردودون في الحافره,بصرهخشعه,بصرهخشعه,قلنن,قلننلمردنفحفره,1.0,1.0,0.67,0.66,True,True,False,False,OK,text matches,,,
+10,45.84,MAWSUL,False,4.0/4.0,ان لمردودون في الحافر,ايذا كنا عظا,فحفره,نلمردنفحفر,ذكن,ذكنعظ,1.0,1.0,0.0,0.0,True,True,False,False,OK,text matches,,,
+11,51.62,PASS,False,4.0/4.0,كنا عظاما نخرا,قالوا تلك اذا انكر,عظمنخره,كنعظمنخر,قلتلك,قلتلكذنكر,1.0,1.0,0.1,0.69,True,True,False,False,OK,text matches,,,
+12,57.465,PASS,False,4.0/4.0,فلكيذا كروه خاسره,فانما هي زدرت,كرهخسره,فلكذكرهخسره,فنمه,فنمهزدرت,1.0,1.0,0.11,0.68,True,True,False,False,OK,text matches,,,
+13,63.54,PASS,False,4.0/4.0,ما هي زجره واحده,فاذا هم بالساهر,زجرهحده,مهزجرهحده,فذهم,فذهمبلسهر,1.0,1.0,0.19,0.11,True,True,False,False,OK,text matches,,,
+14,67.83,PASS,False,4.0/4.0,فاذاهم بالساهر,هل اتاك حديث موسي اذن,همبلسهره,فذهمبلسهر,هلتك,هلتكحدثمسذن,1.0,1.0,0.42,0.41,True,True,False,False,OK,text matches,,,
+15,71.185,PASS,False,4.0/4.0,هل اتاك حديث موسي,اذ ناداه ربه بالواد المقدس,حدثمس,هلتكحدثمس,ذنده,ذندهربهبلدمقدس,1.0,1.0,0.17,0.17,True,True,False,False,OK,text matches,,,
+16,76.295,PASS,False,4.0/4.0,ربه بالواد المقدس قوي,اذهب الي فرعون انه طغا,مقدسط,ربهبلدمقدسق,ذهبل,ذهبلفرعننهطغ,1.0,1.0,0.1,0.1,False,True,False,False,REVIEW,text not matching and no verified silence,,,
+17,81.02,PASS,False,4.0/4.0,والي فرعون انه طغا,فقل هل لك الي ان تذكي,نهطغ,لفرعننهطغ,فقلهل,فقلهللكلنتذك,1.0,1.0,0.32,0.31,True,True,False,False,OK,text matches,,,
+18,85.81,PASS,False,4.0/4.0,هلك الي ان تزكي,واهديك الي ربك فتخشي,نتزك,هلكلنتزك,هدكل,هدكلربكفتخش,1.0,1.0,0.18,0.17,True,True,False,False,OK,text matches,,,
+19,89.76,PASS,False,4.0/4.0,واهديك الي ربك فتخشي,فاراه الايه الكبري,ربكفتخش,هدكلربكفتخش,فرهه,فرههكبر,1.0,1.0,0.32,0.31,True,True,False,False,OK,text matches,,,
+20,93.495,PASS,False,4.0/4.0,فاراه الايه الكبري,فكذب وعصاف ثم ادب رايه,هكبر,فرههكبر,فكذبعص,فكذبعصفثمدبره,1.0,1.0,0.15,0.15,True,True,False,False,OK,text matches,,,
+21,95.44,MAWSUL,False,2.5/4.0,فكذب وعصا,ثم ادبر يسعي,فكذبعص,فكذبعص,ثمدبر,ثمدبرسع,1.0,1.0,0.01,0.15,True,True,False,False,PASS_MAWSUL_END,madd_end: presence test with a 2.5 s window before the cut,,,
+22,98.76,PASS,False,4.0/4.0,ثم ادبر يسعي,فحش رف ناده فقال انا رب,دبرسع,ثمدبرسع,فحشرفند,فحشرفندهفقلنرب,1.0,1.0,0.1,0.18,True,True,False,False,OK,text matches,,,
+23,100.75,PASS_TIGHT,False,4.0/4.0,ادب ري السعي فحش رفناد,فقال انا ربكم الاعلي,فحشرفند,دبرسعفحشرفند,فقلن,فقلنربكمعل,1.0,1.0,0.07,0.06,True,True,False,False,OK,text matches,,,
+24,104.7,MAWSUL,False,2.5/4.0,ربكم الاعلي,فاخذه الله نكالي الافره وال,ربكمعل,ربكمعل,فخذهله,فخذهلهنكلفرهل,1.0,1.0,0.13,0.17,True,True,False,False,PASS_MAWSUL_END,madd_end: presence test with a 2.5 s window before the cut,,,
+25,109.985,PASS,False,4.0/4.0,وقالن كال الافره والاولي,ان في ذلك لعبره لمن,خرهل,قلنكلفرهل,نف,نفذلكلعبرهلمن,1.0,1.0,0.27,0.13,True,True,False,False,OK,text matches,,,
+26,115.655,PASS,False,4.0/4.0,ذلك لعبره لمن يخشاء,انتم اشد خلقا امسا,لمنخش,ذلكلعبرهلمنخش,نتمشد,نتمشدخلقمس,1.0,1.0,0.18,0.48,True,True,False,False,OK,text matches,,,
+27,124.485,PASS_TIGHT,False,8.0/4.0,انتم اشد خلقا ام السماء بناها,رفع سمكها فسواها,سمبنه,نتمشدخلقمسمبنه,رفعسمكه,رفعسمكهفسه,1.0,1.0,0.05,0.83,True,True,False,False,OK,text matches,,,
+28,128.915,PASS,False,4.0/4.0,رفع سمكها فسواها,واغطش ليلها واخرج ضحاها,سمكهفسه,رفعسمكهفسه,غطشله,غطشلهخرجضحه,1.0,1.0,0.22,0.26,True,True,False,False,OK,text matches,,,
+29,133.1,PASS,False,4.0/4.0,واغطش ليلها واخرج ضحاها,والارض بعد ذلك دحاها,خرجضحه,غطشلهخرجضحه,لرضبعد,لرضبعدذلكدحه,1.0,1.0,0.12,0.67,True,True,False,False,OK,text matches,,,
+30,137.705,PASS,False,4.0/4.0,والارض بعد ذلك دحاها,اخرج منها ماء,ذلكدحه,لرضبعدذلكدحه,خرجمنه,خرجمنهم,1.0,1.0,0.31,0.46,True,True,False,False,OK,text matches,,,
+31,143.84,PASS,False,4.0/4.0,و بروعها,والجبال ارساء,مهمرعه,برعه,لجبلرسه,لجبلرس,0.75,1.0,0.42,0.3,False,True,False,False,PASS_ACOUSTIC,"boundary in verified silence, text not matching",,,
+32,146.82,PASS,False,4.0/4.0,والجبال ارساها,متاع لكم ولان عامكم,لجبلرسه,لجبلرسه,متعلكم,متعلكملنعمكم,1.0,1.0,0.12,0.7,True,True,False,False,OK,text matches,,,
+33,151.45,PASS,False,4.0/4.0,متاعلكم ولانعامكم,فاذا جاء,لكملنعمكم,متعلكملنعمكم,فذجت,فذج,1.0,1.0,0.61,0.6,True,False,False,False,PASS_ACOUSTIC,"boundary in verified silence, text not matching",,,
+34,161.9,MAWSUL,False,8.0/4.0,,يوم يتمكو الانسان,طمهكبر,,متذكر,متمكنسن,0.0,1.0,0.0,0.0,False,False,False,False,REVIEW,text not matching and no verified silence,,,
+35,167.0,PASS_TIGHT,False,4.0/4.0,فتنكر الانسان ما سعي,وبرزه الجحيم لمن ياخذ,مسع,فتنكرنسنمسع,برزتجحم,برزهجحملمنخذ,1.0,1.0,0.06,0.43,True,True,False,False,OK,text matches,,,
+36,171.81,PASS_TIGHT,False,4.0/4.0,ارزت الجحيم لمن يري,فاما منطر فاما,لمنر,رزتجحملمنر,فممن,فممنطرفم,1.0,1.0,0.07,0.13,True,True,False,False,OK,text matches,,,
+37,178.45,PASS_ACOUSTIC,False,4.0/4.0,فاما من طري وقري,واثر الحياه الدنيا,منطغ,فممنطرقر,ثرحه,ثرحهدن,1.0,1.0,0.0,0.0,False,True,False,False,REVIEW,text not matching and no verified silence,,,
+38,188.4,MAWSUL,False,4.0/4.0,وافر الحياه الدنيا,فان الجحيم هي المقوي,حهدن,فرحهدن,فنجحم,فنجحمهمق,1.0,1.0,0.0,0.0,True,True,False,False,OK,text matches,,,
+39,192.405,PASS,False,4.0/4.0,فان الجحيم هي المقوي,وانما من خافم قام رب,هم,فنجحمهمق,ممن,نممنخفمقمرب,1.0,1.0,0.38,0.38,False,False,False,False,PASS_ACOUSTIC,"boundary in verified silence, text not matching",,,
+40,208.46,MAWSUL,False,4.0/4.0,ونهن نفس عن الهوي,فان الجنه هي المقوي,عنه,نهننفسعنه,فنجنه,فنجنههمق,1.0,1.0,0.0,0.0,True,True,False,True,REVIEW,text not matching and no verified silence,,,
+41,213.285,PASS,False,4.0/4.0,الجنه هي المقوا,يسالونك عن الساعه ايانا,هم,جنههمق,سلنكعن,سلنكعنسعهن,1.0,1.0,0.27,0.27,False,True,False,False,PASS_ACOUSTIC,"boundary in verified silence, text not matching",,,
+42,218.72,MAWSUL,False,2.5/4.0,ايان موساها,فيما انت من ذكرها,نمرسه,نمسه,فمنت,فمنتمنذكره,1.0,1.0,0.06,0.01,True,True,False,False,PASS_MAWSUL_END,madd_end: presence test with a 2.5 s window before the cut,,,
+43,222.7,MAWSUL,False,2.5/4.0,انت من بكرها,الي ربك من تهاها,منذكره,نتمنبكره,لربك,لربكمنته,1.0,1.0,0.0,0.0,True,True,False,False,PASS_MAWSUL_END,madd_end: presence test with a 2.5 s window before the cut,,,
+44,226.56,MAWSUL,False,2.5/4.0,بك من تهاها,انما انت منذر,ربكمنته,بكمنته,نمنت,نمنتمنذر,1.0,1.0,0.01,0.03,True,True,False,False,PASS_MAWSUL_END,madd_end: presence test with a 2.5 s window before the cut,,,
+45,232.86,PASS,False,4.0/4.0,انتم انذر من يخشاها,كانهم يوم يرونها لانتصار,منخشه,نتمنذرمنخشه,كنهمم,كنهممرنهلنتصر,1.0,1.0,0.21,0.36,True,True,False,False,OK,text matches,,,
+47,241.91,TAIL_CUT,,,,,,,,,,,,,,,,,TAIL_CUT,end of surah,,,
