@@ -2,7 +2,7 @@ boundary,time,status,level,tail,head,moved,note
 0,4.96,PASS,,0.1,-0.1,,"silence -12dB | mawsu_l: no silence before basmala, cut at word edge"
 1,8.855,PASS,-45.2,0.145,0.155,,
 2,14.195,PASS,-45.6,0.145,0.155,,
-3,23.26,MAWSUL,-27.7,0.15,0.15,madd_end,"mawsu_l: cut was inside 'يعلمون', moved to its end"
+3,22.66,MAWSUL,-27.7,0.15,0.15,mawsu_l,
 4,32.06,PASS,-44.0,0.77,0.65,,
 5,54.385,PASS,-48.9,0.735,0.805,,
 6,74.53,PASS,-52.5,0.58,0.66,,
@@ -30,7 +30,7 @@ boundary,time,status,level,tail,head,moved,note
 28,456.07,PASS,-51.9,0.64,0.62,,
 29,473.615,PASS,-52.7,0.705,1.675,,
 30,497.475,PASS,-36.7,0.175,0.125,,
-31,516.525,MAWSUL,-32.5,0.265,0.035,madd_end,"mawsu_l: cut was inside 'تدعوه', moved to its end"
+31,515.545,PASS_TIGHT,-32.5,0.265,0.035,,
 32,520.425,PASS_TIGHT,-37.8,0.265,0.035,,
 33,534.825,PASS,-35.3,0.165,0.135,,
 34,553.13,PASS,-43.6,0.15,0.15,,
@@ -39,7 +39,7 @@ boundary,time,status,level,tail,head,moved,note
 37,606.46,PASS,-51.6,1.42,0.68,,
 38,619.25,PASS,-35.7,0.15,0.15,,
 39,647.785,PASS,-44.8,0.825,0.575,,
-40,675.93,MAWSUL,-28.2,0.15,0.15,madd_end,"mawsu_l: cut was inside 'بصير', moved to its end"
+40,675.65,MAWSUL,-28.2,0.15,0.15,mawsu_l,
 41,689.64,PASS,-48.2,0.5,0.62,,
 42,703.14,PASS,-49.0,0.54,0.62,,
 43,718.455,PASS,-48.9,0.415,0.545,,

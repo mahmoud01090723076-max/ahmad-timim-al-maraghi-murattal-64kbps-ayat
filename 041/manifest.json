@@ -35,15 +35,15 @@
    "ayah": 3,
    "file": "041_003.mp3",
    "start": 14.195,
-   "end": 23.26,
-   "duration": 9.066
+   "end": 22.66,
+   "duration": 8.465
   },
   {
    "ayah": 4,
    "file": "041_004.mp3",
-   "start": 23.26,
+   "start": 22.66,
    "end": 32.06,
-   "duration": 8.8
+   "duration": 9.4
   },
   {
    "ayah": 5,
@@ -231,15 +231,15 @@
    "ayah": 31,
    "file": "041_031.mp3",
    "start": 497.475,
-   "end": 516.525,
-   "duration": 19.05
+   "end": 515.545,
+   "duration": 18.07
   },
   {
    "ayah": 32,
    "file": "041_032.mp3",
-   "start": 516.525,
+   "start": 515.545,
    "end": 520.425,
-   "duration": 3.9
+   "duration": 4.88
   },
   {
    "ayah": 33,
@@ -294,15 +294,15 @@
    "ayah": 40,
    "file": "041_040.mp3",
    "start": 647.785,
-   "end": 675.93,
-   "duration": 28.145
+   "end": 675.65,
+   "duration": 27.865
   },
   {
    "ayah": 41,
    "file": "041_041.mp3",
-   "start": 675.93,
+   "start": 675.65,
    "end": 689.64,
-   "duration": 13.71
+   "duration": 13.99
   },
   {
    "ayah": 42,
@@ -396,8 +396,25 @@
    "duration": 14.11
   }
  ],
- "total_duration": 951.431,
+ "total_duration": 951.43,
  "source_duration": 951.43,
+ "gap_audit": {
+  "filled": [
+   {
+    "from": 737.12,
+    "to": 739.7,
+    "speech": 1.5,
+    "words": 1
+   },
+   {
+    "from": 845.86,
+    "to": 863.18,
+    "speech": 15.25,
+    "words": 15
+   }
+  ],
+  "remaining": []
+ },
  "s0": 0.0,
  "basmala_file": "041_000.mp3",
  "tail_cut": {
