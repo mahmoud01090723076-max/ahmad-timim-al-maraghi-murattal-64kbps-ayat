@@ -164,6 +164,7 @@ def place_boundary(db, thr, lo, hi, edge_pad=0.06):
     sits at the word edge and the boundary is MAWSUL.
     """
     lo, hi = max(0.0, float(lo)), max(0.0, float(hi))
+    lo0 = lo
     if hi <= lo:
         hi = lo
     # whisper's word edges are approximate: allow a little room either side so a
@@ -188,11 +189,13 @@ def place_boundary(db, thr, lo, hi, edge_pad=0.06):
         run = (best[1] - best[0]) * checks.FRAME_MS / 1000.0
         status = "PASS" if run >= 0.16 else "PASS_TIGHT"
         detail = {"level": round(float(db[int(t * 1000.0 / checks.FRAME_MS)]), 1),
-                  "tail": round(t - lo, 3), "head": round(hi - t, 3)}
+                  "tail": round(t - lo, 3), "head": round(hi - t, 3),
+                  "from_word_end": round(t - lo0, 3)}
         return round(t, 3), status, detail
     t = round((lo + hi) / 2.0, 3)
     detail = {"level": round(float(db[min(len(db) - 1, int(t * 1000.0 / checks.FRAME_MS))]), 1),
-              "tail": round(t - lo, 3), "head": round(hi - t, 3), "moved": "mawsu_l",
+              "tail": round(t - lo, 3), "head": round(hi - t, 3),
+              "from_word_end": round(t - lo0, 3), "moved": "mawsu_l",
               "note": "no silence between the ayahs"}
     return t, "MAWSUL", detail
 
