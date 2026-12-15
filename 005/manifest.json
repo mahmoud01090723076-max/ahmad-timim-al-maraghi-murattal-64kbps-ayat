@@ -1208,5 +1208,47 @@
   "seconds": 0.2,
   "kind": "extend",
   "text": ""
- }
+ },
+ "asr_gaps": [
+  {
+   "from": 711.31,
+   "to": 713.93,
+   "ayah": 12,
+   "speech_s": 2.5,
+   "verdict": "asr_gap_inside_ayah",
+   "note": "gap sits inside one ayah, no boundary inside it; 30 s window re-transcription returned no new word (stretched madd)"
+  },
+  {
+   "from": 817.49,
+   "to": 820.09,
+   "ayah": 14,
+   "speech_s": 2.0,
+   "verdict": "asr_gap_inside_ayah",
+   "note": "gap sits inside one ayah, no boundary inside it; 30 s window re-transcription returned no new word (stretched madd)"
+  },
+  {
+   "from": 1677.94,
+   "to": 1681.25,
+   "ayah": 41,
+   "speech_s": 2.0,
+   "verdict": "asr_gap_inside_ayah",
+   "note": "gap sits inside one ayah, no boundary inside it; 30 s window re-transcription returned no new word (stretched madd)"
+  },
+  {
+   "from": 1796.19,
+   "to": 1799.61,
+   "ayah": 43,
+   "speech_s": 3.0,
+   "verdict": "asr_gap_inside_ayah",
+   "note": "gap sits inside one ayah, no boundary inside it; 30 s window re-transcription returned no new word (stretched madd)"
+  },
+  {
+   "from": 2760.7,
+   "to": 2763.78,
+   "ayah": 68,
+   "speech_s": 1.4,
+   "verdict": "asr_gap_inside_ayah",
+   "note": "gap sits inside one ayah, no boundary inside it; 30 s window re-transcription returned no new word (stretched madd)"
+  }
+ ]
 }
