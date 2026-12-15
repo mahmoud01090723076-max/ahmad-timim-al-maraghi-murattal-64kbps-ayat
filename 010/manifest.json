@@ -5,7 +5,7 @@
  "channels": 1,
  "sample_rate": 44100,
  "source": "/home/sandbox/work/audio/010.mp3",
- "end_of_recitation": 2415.84,
+ "end_of_recitation": 2415.8,
  "watermark_found": false,
  "watermark_score": 0.161,
  "ayahs": [
@@ -182,15 +182,15 @@
    "ayah": 24,
    "file": "010_024.mp3",
    "start": 639.28,
-   "end": 717.835,
-   "duration": 78.555
+   "end": 717.225,
+   "duration": 77.945
   },
   {
    "ayah": 25,
    "file": "010_025.mp3",
-   "start": 717.835,
+   "start": 717.225,
    "end": 732.365,
-   "duration": 14.53
+   "duration": 15.14
   },
   {
    "ayah": 26,
@@ -651,15 +651,15 @@
    "ayah": 91,
    "file": "010_091.mp3",
    "start": 2048.45,
-   "end": 2060.34,
-   "duration": 11.89
+   "end": 2059.805,
+   "duration": 11.355
   },
   {
    "ayah": 92,
    "file": "010_092.mp3",
-   "start": 2060.34,
+   "start": 2059.805,
    "end": 2078.45,
-   "duration": 18.11
+   "duration": 18.645
   },
   {
    "ayah": 93,
@@ -777,19 +777,251 @@
    "ayah": 109,
    "file": "010_109.mp3",
    "start": 2403.46,
-   "end": 2415.84,
-   "duration": 12.38
+   "end": 2415.8,
+   "duration": 12.34
   }
  ],
- "total_duration": 2415.842,
- "source_duration": 2415.84,
- "s0": 0.0,
- "basmala_file": "010_000.mp3",
+ "total_duration": 2415.802,
+ "source_duration": 2415.8,
  "tail_cut": {
-  "from": 2415.16,
-  "to": 2415.84,
-  "seconds": 0.68,
-  "kind": "extend",
+  "from": 2415.84,
+  "to": 2415.8,
+  "seconds": -0.04,
+  "kind": "cut",
   "text": ""
- }
+ },
+ "gap_audit": {
+  "filled": [
+   {
+    "from": 200.68,
+    "to": 203.28,
+    "speech": 2.27,
+    "words": 0,
+    "transcribed": 26
+   },
+   {
+    "from": 565.89,
+    "to": 575.53,
+    "speech": 4.61,
+    "words": 6,
+    "transcribed": 23
+   },
+   {
+    "from": 717.17,
+    "to": 723.07,
+    "speech": 3.96,
+    "words": 5,
+    "transcribed": 27
+   },
+   {
+    "from": 1262.41,
+    "to": 1265.71,
+    "speech": 2.78,
+    "words": 2,
+    "transcribed": 27
+   },
+   {
+    "from": 1439.67,
+    "to": 1454.95,
+    "speech": 12.03,
+    "words": 14,
+    "transcribed": 45
+   },
+   {
+    "from": 2047.79,
+    "to": 2052.33,
+    "speech": 3.06,
+    "words": 1,
+    "transcribed": 26
+   },
+   {
+    "from": 2108.67,
+    "to": 2127.53,
+    "speech": 13.93,
+    "words": 16,
+    "transcribed": 45
+   },
+   {
+    "from": 2286.0,
+    "to": 2309.94,
+    "speech": 17.84,
+    "words": 24,
+    "transcribed": 49
+   },
+   {
+    "from": 200.68,
+    "to": 203.28,
+    "speech": 2.27,
+    "words": 0,
+    "transcribed": 26
+   },
+   {
+    "from": 572.75,
+    "to": 575.53,
+    "speech": 1.58,
+    "words": 0,
+    "transcribed": 12
+   },
+   {
+    "from": 2047.79,
+    "to": 2052.33,
+    "speech": 3.06,
+    "words": 0,
+    "transcribed": 26
+   }
+  ],
+  "remaining": [
+   {
+    "from": 200.68,
+    "to": 203.28,
+    "speech": 2.27
+   },
+   {
+    "from": 572.75,
+    "to": 575.53,
+    "speech": 1.58
+   },
+   {
+    "from": 2047.79,
+    "to": 2052.33,
+    "speech": 3.06
+   }
+  ]
+ },
+ "loop_fix": {
+  "fixed": [
+   {
+    "from": 1460.23,
+    "to": 1468.95,
+    "gram": "باران باران ولم",
+    "count": 3,
+    "text": 0,
+    "dropped": 11,
+    "added": 8
+   }
+  ],
+  "skipped": [
+   {
+    "from": 408.64,
+    "to": 418.18,
+    "gram": "من",
+    "count": 3,
+    "text": 3
+   },
+   {
+    "from": 768.89,
+    "to": 779.79,
+    "gram": "من",
+    "count": 3,
+    "text": 3
+   },
+   {
+    "from": 855.45,
+    "to": 864.69,
+    "gram": "من",
+    "count": 3,
+    "text": 4
+   },
+   {
+    "from": 947.51,
+    "to": 958.79,
+    "gram": "يهدي",
+    "count": 3,
+    "text": 5
+   },
+   {
+    "from": 1403.91,
+    "to": 1416.71,
+    "gram": "الله",
+    "count": 3,
+    "text": 5
+   },
+   {
+    "from": 1836.33,
+    "to": 1849.25,
+    "gram": "الله",
+    "count": 3,
+    "text": 3
+   },
+   {
+    "from": 2124.17,
+    "to": 2136.39,
+    "gram": "من",
+    "count": 3,
+    "text": 5
+   },
+   {
+    "from": 2319.4,
+    "to": 2332.86,
+    "gram": "ولا",
+    "count": 3,
+    "text": 3
+   },
+   {
+    "from": 408.64,
+    "to": 418.18,
+    "gram": "من",
+    "count": 3,
+    "text": 3
+   },
+   {
+    "from": 768.89,
+    "to": 779.79,
+    "gram": "من",
+    "count": 3,
+    "text": 3
+   },
+   {
+    "from": 855.45,
+    "to": 864.69,
+    "gram": "من",
+    "count": 3,
+    "text": 4
+   },
+   {
+    "from": 947.51,
+    "to": 958.79,
+    "gram": "يهدي",
+    "count": 3,
+    "text": 5
+   },
+   {
+    "from": 1403.91,
+    "to": 1416.71,
+    "gram": "الله",
+    "count": 3,
+    "text": 5
+   },
+   {
+    "from": 1460.39,
+    "to": 1468.57,
+    "gram": "ولا",
+    "count": 3,
+    "text": 5
+   },
+   {
+    "from": 1836.33,
+    "to": 1849.25,
+    "gram": "الله",
+    "count": 3,
+    "text": 3
+   },
+   {
+    "from": 2124.17,
+    "to": 2136.39,
+    "gram": "من",
+    "count": 3,
+    "text": 5
+   },
+   {
+    "from": 2319.4,
+    "to": 2332.86,
+    "gram": "ولا",
+    "count": 3,
+    "text": 3
+   }
+  ]
+ },
+ "s0": 0.0,
+ "basmala_file": "010_000.mp3"
 }

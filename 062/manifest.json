@@ -1,0 +1,150 @@
+{
+ "surah": 62,
+ "ayah_count": 11,
+ "bitrate": "64k",
+ "channels": 1,
+ "sample_rate": 44100,
+ "source": "/downloads/maraghi/J/062.mp3",
+ "end_of_recitation": 194.77,
+ "watermark_found": false,
+ "watermark_score": 0.136,
+ "ayahs": [
+  {
+   "ayah": 0,
+   "file": "062_000.mp3",
+   "start": 0.0,
+   "end": 4.3,
+   "duration": 4.3,
+   "content": "basmala"
+  },
+  {
+   "ayah": 1,
+   "file": "062_001.mp3",
+   "start": 4.3,
+   "end": 14.74,
+   "duration": 10.44
+  },
+  {
+   "ayah": 2,
+   "file": "062_002.mp3",
+   "start": 14.74,
+   "end": 36.645,
+   "duration": 21.905
+  },
+  {
+   "ayah": 3,
+   "file": "062_003.mp3",
+   "start": 36.645,
+   "end": 45.635,
+   "duration": 8.99
+  },
+  {
+   "ayah": 4,
+   "file": "062_004.mp3",
+   "start": 45.635,
+   "end": 57.31,
+   "duration": 11.675
+  },
+  {
+   "ayah": 5,
+   "file": "062_005.mp3",
+   "start": 57.31,
+   "end": 80.685,
+   "duration": 23.375
+  },
+  {
+   "ayah": 6,
+   "file": "062_006.mp3",
+   "start": 80.685,
+   "end": 100.445,
+   "duration": 19.76
+  },
+  {
+   "ayah": 7,
+   "file": "062_007.mp3",
+   "start": 100.445,
+   "end": 113.75,
+   "duration": 13.305
+  },
+  {
+   "ayah": 8,
+   "file": "062_008.mp3",
+   "start": 113.75,
+   "end": 134.845,
+   "duration": 21.095
+  },
+  {
+   "ayah": 9,
+   "file": "062_009.mp3",
+   "start": 134.845,
+   "end": 156.845,
+   "duration": 22.0
+  },
+  {
+   "ayah": 10,
+   "file": "062_010.mp3",
+   "start": 156.845,
+   "end": 171.88,
+   "duration": 15.035
+  },
+  {
+   "ayah": 11,
+   "file": "062_011.mp3",
+   "start": 171.88,
+   "end": 194.77,
+   "duration": 22.89
+  }
+ ],
+ "total_duration": 194.77,
+ "source_duration": 194.77,
+ "gap_audit": {
+  "filled": [
+   {
+    "from": 113.3,
+    "to": 130.4,
+    "speech": 13.81,
+    "words": 16,
+    "transcribed": 68
+   }
+  ],
+  "remaining": []
+ },
+ "loop_fix": {
+  "fixed": [
+   {
+    "from": 115.62,
+    "to": 128.2,
+    "gram": "لاي موضوعا",
+    "count": 5,
+    "text": 0,
+    "dropped": 12,
+    "added": 12
+   }
+  ],
+  "skipped": [
+   {
+    "from": 7.08,
+    "to": 17.1,
+    "gram": "في",
+    "count": 3,
+    "text": 3
+   },
+   {
+    "from": 7.08,
+    "to": 17.1,
+    "gram": "في",
+    "count": 3,
+    "text": 3
+   }
+  ]
+ },
+ "s0": 0.0,
+ "basmala_file": "062_000.mp3",
+ "tail_cut": {
+  "from": 194.6,
+  "to": 194.77,
+  "seconds": 0.17,
+  "kind": "extend",
+  "text": ""
+ }
+}

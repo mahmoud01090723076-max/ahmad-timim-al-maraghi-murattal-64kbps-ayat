@@ -1,5 +1,6 @@
 boundary,time,align_status,structural,window,tail_text,head_text,tail_skel_exp,tail_skel_asr,head_skel_exp,head_skel_asr,tail_sim,head_sim,sil_tail,sil_head,tail_ok,head_ok,leak_tail,leak_head,result,note
 0,5.38,PASS,False,4.0/4.0,بسم الله الرحمن الرحيم,اليف لا,رحمنرحم,بسملهرحمنرحم,لرتلك,فل,1.0,0.5,0.27,0.97,True,False,True,False,PASS_ACOUSTIC,"boundary in verified silence, text not matching"
+0,5.38,PASS,False,4.0/4.0,بسم الله الرحمن الرحيم,اليف لا,رحمنرحم,بسملهرحمنرحم,لرتلك,فل,1.0,0.5,0.27,0.97,True,False,True,False,PASS_ACOUSTIC,"boundary in verified silence, text not matching"
 1,17.38,PASS,True,/,,,كتبحكم,,كنلنس,,0,0,0.48,0.47,False,False,False,False,PASS,structural: cut between ayah 0 and 1 words
 2,53.2,PASS,True,/,,,لسحرمبن,,نربكم,,0,0,0.52,0.51,False,False,False,False,PASS,structural: cut between ayah 1 and 2 words
 3,89.06,PASS,True,/,,,فلتذكرن,,همرجعكم,,0,0,0.16,0.79,False,False,False,False,PASS,structural: cut between ayah 2 and 3 words
@@ -23,7 +24,7 @@ boundary,time,align_status,structural,window,tail_text,head_text,tail_skel_exp,t
 21,537.02,PASS,True,/,,,متمكرن,,هذ,,0,0,0.47,0.55,False,False,False,False,PASS,structural: cut between ayah 20 and 21 words
 22,604.655,PASS,True,/,,,منشكرن,,فلمنجهم,,0,0,0.7,0.7,False,False,False,False,PASS,structural: cut between ayah 21 and 22 words
 23,639.28,PASS,True,/,,,كنتمتعملن,,نممثل,,0,0,0.55,0.54,False,False,False,False,PASS,structural: cut between ayah 22 and 23 words
-24,717.835,PASS,True,/,,,لقمتفكرن,,لهدع,,0,0,0.7,0.7,False,False,False,False,PASS,structural: cut between ayah 23 and 24 words
+24,717.225,PASS,False,4.0/4.0,لاتي لقوم يتفكون,والله يدعو الي,لقمتفكرن,لتلقمتفكن,لهدع,لهدعل,1.0,1.0,0.09,1.31,True,True,False,False,OK,text matches
 25,732.365,PASS,True,/,,,صرطمستقم,,لذنحسن,,0,0,0.45,0.67,False,False,False,False,PASS,structural: cut between ayah 24 and 25 words
 26,754.47,PASS,True,/,,,فهخلدن,,لذنكسب,,0,0,0.34,0.78,False,False,False,False,PASS,structural: cut between ayah 25 and 26 words
 27,791.915,PASS,True,/,,,فهخلدن,,منحشرهم,,0,0,0.44,0.44,False,False,False,False,PASS,structural: cut between ayah 26 and 27 words
@@ -90,7 +91,7 @@ boundary,time,align_status,structural,window,tail_text,head_text,tail_skel_exp,t
 88,1994.93,PASS,True,/,,,عذبلم,,قلقد,,0,0,0.4,0.37,False,False,False,False,PASS,structural: cut between ayah 87 and 88 words
 89,2012.51,PASS,True,/,,,لعلمن,,جزنبن,,0,0,0.57,0.56,False,False,False,False,PASS,structural: cut between ayah 88 and 89 words
 90,2048.45,PASS,True,/,,,منمسلمن,,لنقد,,0,0,0.79,0.8,False,False,False,False,PASS,structural: cut between ayah 89 and 90 words
-91,2060.34,PASS,True,/,,,منمفسدن,,فلمنجك,,0,0,0.73,0.69,False,False,False,False,PASS,structural: cut between ayah 90 and 91 words
+91,2059.805,PASS,True,/,,,منمفسدن,,فلمنجك,,0,0,0.19,1.23,False,False,False,False,PASS,structural: cut between ayah 90 and 91 words
 92,2078.45,PASS,True,/,,,تنلغفلن,,لقدبن,,0,0,0.47,0.48,False,False,False,False,PASS,structural: cut between ayah 91 and 92 words
 93,2109.445,PASS,True,/,,,فهختلفن,,فنكنت,,0,0,1.26,0.93,False,False,False,False,PASS,structural: cut between ayah 92 and 93 words
 94,2138.61,PASS,True,/,,,منمترن,,لتكن,,0,0,0.51,0.26,False,False,False,False,PASS,structural: cut between ayah 93 and 94 words

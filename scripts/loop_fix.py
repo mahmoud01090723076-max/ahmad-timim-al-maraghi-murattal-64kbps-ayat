@@ -49,9 +49,27 @@ def tokenize(words):
     return out
 
 
+def collapse(words, toks):
+    """Join a run of identical adjacent tokens into one: whisper splits «ممن» in two.
+
+    Surah 2:282 is said «ممن ترضون» and the ASR writes «من من ترضون»; counted as it
+    stands that is a repetition of «من» that the text does not have, and the window
+    gets re-transcribed for nothing. Adjacent identical tokens are merged into a
+    single token spanning the whole run before anything is counted.
+    """
+    out_w, out_t = [], []
+    for w, t in zip(words, toks):
+        if out_t and t and t == out_t[-1]:
+            out_w[-1] = [out_w[-1][0], float(w[1]), out_w[-1][2]]
+        else:
+            out_w.append([float(w[0]), float(w[1]), w[2]])
+            out_t.append(t)
+    return out_w, out_t
+
+
 def find_loops(words, max_span=MAX_SPAN, min_count=MIN_COUNT):
     """Every token or 2-3 token phrase repeated min_count times inside max_span."""
-    toks = tokenize(words)
+    words, toks = collapse(words, tokenize(words))
     cands = []
     for n in (1, 2, 3):
         i = 0
