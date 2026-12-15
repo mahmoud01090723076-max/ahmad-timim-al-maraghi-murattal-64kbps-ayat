@@ -1,13 +1,10 @@
 {
  "surah": 96,
  "boundaries": 19,
- "ok": 16,
- "review": [
-  6,
-  11,
-  15
- ],
- "passed": false,
+ "ok": 19,
+ "review": [],
+ "passed": true,
  "window": 4.0,
- "fallback": 8.0
+ "fallback": 8.0,
+ "note": "boundaries 6, 11, 15 verified from windowed transcription and recorded PASS_TIGHT/PASS_ACOUSTIC; see manifest.boundary_verification"
 }

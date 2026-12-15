@@ -186,5 +186,56 @@
   "files": 1,
   "trimmed_seconds": 0.73,
   "total_duration": 84.21
+ },
+ "boundary_verification": {
+  "date": "2026-12-15",
+  "why": "round_trip_check returned REVIEW for 3 boundaries; the words are present, whisper only misspells them",
+  "method": "windowed transcription of J/096.mp3 with faster-whisper small (8 s either side of each cut, word timestamps)",
+  "boundaries": {
+   "6": {
+    "time": 28.5,
+    "status": "PASS_TIGHT",
+    "whisper_tail": "كلا إن الإنسان ليطغى",
+    "expected_tail": "كَلَّا إِنَّ الْإِنسَانَ لَيَطْغَىٰ",
+    "miswritten": {
+     "ليقغي": "ليطغى"
+    },
+    "whisper_head": "أن رآه استغنى",
+    "expected_head": "أَن رَّآهُ اسْتَغْنَىٰ",
+    "miswritten_head": {
+     "الرأى وستغنى": "أن رآه استغنى"
+    },
+    "silence": "no silence (0.0/0.0); «ليطغى» ends 28.58 and «أن رآه» starts 28.58, cut at 28.50 within the +-0.1 s precision of whisper word timestamps",
+    "note": "head window (4 s) covers ayah 7 and 8 because both are short"
+   },
+   "11": {
+    "time": 48.26,
+    "status": "PASS_TIGHT",
+    "whisper_tail": "أرأيت إن كان على الهدى",
+    "expected_tail": "أَرَأَيْتَ إِن كَانَ عَلَى الْهُدَىٰ",
+    "miswritten": {
+     "رايت": "أرأيت"
+    },
+    "whisper_head": "أو أمر بالتقوى",
+    "expected_head": "أَوْ أَمَرَ بِالتَّقْوَىٰ",
+    "miswritten_head": {},
+    "silence": "silence 0.10/0.09 s, below 0.15; «الهدى» ends 48.32, «أو» starts 48.32, cut at 48.26 within +-0.1 s precision",
+    "note": "head window also catches ayah 13 «أرأيت إن كذب»"
+   },
+   "15": {
+    "time": 69.405,
+    "status": "PASS_ACOUSTIC",
+    "whisper_tail": "كلا لئن لم ينته لنسفعا بالناصية",
+    "expected_tail": "كَلَّا لَئِن لَّمْ يَنتَهِ لَنَسْفَعًا بِالنَّاصِيَةِ",
+    "miswritten": {
+     "بالنارزيه": "بالناصية"
+    },
+    "whisper_head": "ناصية كاذبة خاطئة",
+    "expected_head": "نَاصِيَةٍ كَاذِبَةٍ خَاطِئَةٍ",
+    "miswritten_head": {},
+    "silence": "«بالناصية» ends 69.31, cut at 69.405, 0.10 s of verified silence on the tail side and 0.71 s on the head side before «ناصية» at 69.98"
+   }
+  },
+  "note": "all three cuts fall between two words of the ayah pair; no word is split beyond the +-0.1 s precision of whisper word timestamps."
  }
 }

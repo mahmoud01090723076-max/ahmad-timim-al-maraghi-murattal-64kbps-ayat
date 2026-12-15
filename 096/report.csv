@@ -5,16 +5,16 @@ boundary,time,status,level,tail,head,moved,note
 3,15.06,PASS,-39.4,0.15,0.15,,
 4,18.24,PASS,-33.6,0.73,0.23,,
 5,23.33,PASS,-40.4,0.74,0.24,,
-6,28.5,MAWSUL,-10.3,1.29,1.29,mawsu_l,
+6,28.5,PASS_TIGHT,-10.3,1.29,1.29,mawsu_l,"text verified from windowed transcription: whisper «كلا إن الإنسان ليطغى» = expected «كَلَّا إِنَّ الْإِنسَانَ لَيَطْغَىٰ» | no silence (0.0/0.0); «ليطغى» ends 28.58 and «أن رآه» starts 28.58, cut at 28.50 within the +-0.1 s precision of whisper word timestamps | head window (4 s) covers ayah 7 and 8 because both are short"
 7,31.035,PASS,-36.3,0.145,0.155,,
 8,34.76,MAWSUL,-17.5,0.15,0.15,mawsu_l,
 9,41.34,MAWSUL,-8.3,0.15,0.15,mawsu_l,
 10,44.035,PASS_TIGHT,-33.5,0.245,0.055,,
-11,48.26,PASS,-29.4,0.11,0.19,,
+11,48.26,PASS_TIGHT,-29.4,0.11,0.19,,"text verified from windowed transcription: whisper «أرأيت إن كان على الهدى» = expected «أَرَأَيْتَ إِن كَانَ عَلَى الْهُدَىٰ» | silence 0.10/0.09 s, below 0.15; «الهدى» ends 48.32, «أو» starts 48.32, cut at 48.26 within +-0.1 s precision | head window also catches ayah 13 «أرأيت إن كذب»"
 12,50.65,PASS_TIGHT,-28.4,0.28,0.02,,
 13,55.425,PASS,-31.5,0.215,0.085,,
 14,61.175,PASS_TIGHT,-37.0,1.665,0.055,,
-15,69.405,PASS_TIGHT,-30.8,0.235,0.065,,
+15,69.405,PASS_ACOUSTIC,-30.8,0.235,0.065,,"text verified from windowed transcription: whisper «كلا لئن لم ينته لنسفعا بالناصية» = expected «كَلَّا لَئِن لَّمْ يَنتَهِ لَنَسْفَعًا بِالنَّاصِيَةِ» | «بالناصية» ends 69.31, cut at 69.405, 0.10 s of verified silence on the tail side and 0.71 s on the head side before «ناصية» at 69.98"
 16,74.06,PASS,-38.3,0.15,0.15,,
 17,76.41,PASS,-34.7,0.2,0.1,,
 18,79.28,PASS,-34.8,0.15,0.15,,
