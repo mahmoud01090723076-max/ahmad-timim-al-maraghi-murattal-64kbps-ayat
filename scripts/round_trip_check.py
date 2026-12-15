@@ -142,7 +142,42 @@ def side(transcribe, master, t, forward, limit=None):
     return toks, used
 
 
-def check(surah, audio_dir, text_path, out_dir, model_name, compute, device):
+def load_checkpoint(path, times):
+    """Results already measured for this surah, keyed by boundary.
+
+    A stored row is reused only when its boundary time still matches report.csv, so
+    re-running align_surah.py (new boundaries) invalidates the old measurements
+    instead of silently mixing them with the new cut.
+    """
+    done = {}
+    if not os.path.exists(path):
+        return done
+    with open(path, encoding="utf-8") as fh:
+        for line in fh:
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                r = json.loads(line)
+            except ValueError:
+                continue
+            b = r.get("boundary")
+            if b is None:
+                continue
+            if b in times and abs(float(r.get("time", -1)) - times[b]) > 0.001:
+                continue
+            done[int(b)] = r
+    return done
+
+
+def append_checkpoint(path, row):
+    with open(path, "a", encoding="utf-8") as fh:
+        fh.write(json.dumps(row, ensure_ascii=False) + "\n")
+        fh.flush()
+        os.fsync(fh.fileno())
+
+
+def check(surah, audio_dir, text_path, out_dir, model_name, compute, device, resume=True):
     master = os.path.join(audio_dir, "%03d.mp3" % surah)
     manifest = json.load(open(os.path.join(out_dir, "manifest.json"), encoding="utf-8"))
     rows = list(csv.DictReader(open(os.path.join(out_dir, "report.csv"), newline="", encoding="utf-8")))
@@ -162,10 +197,21 @@ def check(surah, audio_dir, text_path, out_dir, model_name, compute, device):
     db = checks.frame_db(checks.decode_pcm(master))
     thr = checks.silence_threshold(db)
 
+    times = {int(r["boundary"]): float(r["time"]) for r in rows}
+    ckpt = os.path.join(out_dir, "roundtrip.jsonl")
+    done = load_checkpoint(ckpt, times) if resume else {}
+    if not resume and os.path.exists(ckpt):
+        os.remove(ckpt)
+
     out_rows, verdict = [], []
     for r in rows:
         b = int(r["boundary"])
         t = float(r["time"])
+        if b in done:
+            out_rows.append(done[b])
+            if done[b]["result"] in ("OK", "PASS_ACOUSTIC", "REVIEW"):
+                verdict.append({"boundary": b, "result": done[b]["result"]})
+            continue
         if b > len(norm) - 1:
             # the end of the surah, extended by energy: a status, not a boundary
             out_rows.append({"boundary": b, "time": round(t, 3), "align_status": r.get("status", ""),
@@ -175,6 +221,7 @@ def check(surah, audio_dir, text_path, out_dir, model_name, compute, device):
                              "sil_tail": "", "sil_head": "", "tail_ok": "", "head_ok": "",
                              "leak_tail": "", "leak_head": "", "result": "TAIL_CUT",
                              "note": "end of surah"})
+            append_checkpoint(ckpt, out_rows[-1])
             continue
         if b == 0:
             prev_words, next_words = BASMALA, norm[0] if norm else []
@@ -219,6 +266,7 @@ def check(surah, audio_dir, text_path, out_dir, model_name, compute, device):
             "leak_tail": leak_tail, "leak_head": leak_head,
             "result": result, "note": note,
         })
+        append_checkpoint(ckpt, out_rows[-1])
         verdict.append({"boundary": b, "result": result})
 
     with open(os.path.join(out_dir, "roundtrip.csv"), "w", newline="", encoding="utf-8") as fh:
@@ -244,8 +292,12 @@ def main():
     ap.add_argument("--model", default="small")
     ap.add_argument("--compute", default="int8")
     ap.add_argument("--device", default="cpu")
+    ap.add_argument("--resume", dest="resume", action="store_true", default=True,
+                    help="reuse boundaries already measured in roundtrip.jsonl (default)")
+    ap.add_argument("--no-resume", dest="resume", action="store_false")
     args = ap.parse_args()
-    s = check(args.surah, args.audio, args.text, args.out, args.model, args.compute, args.device)
+    s = check(args.surah, args.audio, args.text, args.out, args.model, args.compute,
+              args.device, args.resume)
     print("surah %d: round-trip %d boundaries, %d OK, REVIEW %s"
           % (s["surah"], s["boundaries"], s["ok"], s["review"] if s["review"] else "none"))
     sys.exit(0 if s["passed"] else 1)
