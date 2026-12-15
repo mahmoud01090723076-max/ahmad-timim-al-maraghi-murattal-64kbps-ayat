@@ -174,6 +174,44 @@ def main():
                 continue
             done[str(d["boundary"])] = d
 
+    # A run killed mid-pass (the driver gives this step a time budget) can leave the
+    # files re-cut while manifest.json still holds the old edges: the pass writes the
+    # manifest once at the end, and the next run skips the already-decided boundary.
+    # Reconcile from madd.jsonl before deciding anything new. Surah 078 boundaries
+    # 7/19/24/25 were cut at the new time but recorded at the old one this way.
+    repaired = 0
+    for key, d in done.items():
+        if d.get("decision") not in ("moved", "moved_after_gap"):
+            continue
+        try:
+            k = int(key)
+            new_t = round(float(d.get("time")), 3)
+        except (TypeError, ValueError):
+            continue
+        if k not in range(1, len(ay)):
+            continue
+        left, right = k - 1 + offset, k + offset
+        if not (0 <= left < len(ay) and 0 <= right < len(ay)):
+            continue
+        if abs(float(ay[left]["end"]) - new_t) < 0.005 and abs(float(ay[right]["start"]) - new_t) < 0.005:
+            continue
+        if not (ay[left]["start"] + 0.02) < new_t < (ay[right]["end"] - 0.02):
+            continue
+        d1 = cut_file(src, os.path.join(args.out, ay[left]["file"]),
+                      ay[left]["start"], new_t, args.bitrate)
+        d2 = cut_file(src, os.path.join(args.out, ay[right]["file"]),
+                      new_t, ay[right]["end"], args.bitrate)
+        ay[left].update(end=new_t, duration=round(d1, 3))
+        ay[right].update(start=new_t, duration=round(d2, 3))
+        for r in rows:
+            if str(r.get("boundary")) == str(k):
+                r["time"] = new_t
+                break
+        repaired += 1
+    if repaired:
+        print("surah %d: repaired %d boundary(ies) left out of step by an earlier killed run"
+              % (args.surah, repaired), flush=True)
+
     def wanted(r):
         if not str(r.get("boundary", "")).isdigit():
             return False
@@ -241,7 +279,7 @@ def main():
                     end_t = walk_end(spans, t, right_first0)
                     new_t = round(end_t + EDGE_PAD, 3) if end_t else None
                     if new_t and (ay[left]["start"] + 0.02) < new_t < (ay[right]["end"] - 0.02):
-                        rec.update(decision="moved_after_gap", side="after")
+                        rec.update(decision="moved_after_gap", side="after", old_time=t, time=round(new_t, 3))
                         print("  boundary %d %.3f -> %.3f (walk to the end of the madd)"
                               % (k, t, new_t), flush=True)
                         if not args.dry_run:
@@ -273,7 +311,7 @@ def main():
                             last = int(len(sp) - sp[::-1].argmax())
                             new_t = round(prev_end + last * checks.FRAME_MS / 1000.0 + EDGE_PAD, 3)
                             if (ay[left]["start"] + 0.02) < new_t < (ay[right]["end"] - 0.02):
-                                rec.update(decision="moved_after_gap", side="after")
+                                rec.update(decision="moved_after_gap", side="after", old_time=t, time=round(new_t, 3))
                                 print("  boundary %d %.3f -> %.3f (after a %.2fs ASR hole)"
                                       % (k, t, new_t, hole), flush=True)
                                 if not args.dry_run:
@@ -301,7 +339,7 @@ def main():
                     end_t = walk_end(spans, t, right_first0)
                     new_t = round(end_t + EDGE_PAD, 3) if end_t else None
                     if (ay[left]["start"] + 0.02) < new_t < (ay[right]["end"] - 0.02):
-                        rec.update(decision="moved_after_gap", side="after")
+                        rec.update(decision="moved_after_gap", side="after", old_time=t, time=round(new_t, 3))
                         print("  boundary %d %.3f -> %.3f (after a fragment file)"
                               % (k, t, new_t), flush=True)
                         if not args.dry_run:
@@ -341,7 +379,7 @@ def main():
                 elif new_t >= ay[right]["end"] - 0.02 or new_t <= ay[left]["start"] + 0.02:
                     rec["decision"] = "no_room"
                 else:
-                    rec.update(side=side, decision="moved")
+                    rec.update(side=side, decision="moved", old_time=t, time=round(new_t, 3))
                     print("  boundary %d %.3f -> %.3f (%s %r)" % (k, t, new_t, side, " ".join(toks)),
                           flush=True)
                     if not args.dry_run:
@@ -366,7 +404,7 @@ def main():
     if args.dry_run:
         print("surah %d: %d boundary(ies) would move" % (args.surah, moved))
         return
-    if not moved and not log:
+    if not moved and not log and not repaired:
         print("surah %d: nothing to change" % args.surah)
         return
 
