@@ -121,8 +121,9 @@ def main():
         ay[k].update(start=round(t, 3), duration=round(d1, 3))
         row = by_boundary.get(str(k))
         if row is not None:
-            row.update(time=t, status=status, moved="boundary_fix",
-                       note="edges rebuilt from words.json")
+            row.update(time=t, status=status, moved="boundary_fix")
+            if "note" in row:
+                row["note"] = "edges rebuilt from words.json"
 
     if args.dry_run:
         print("surah %d: %d boundary(ies) would move" % (args.surah, moved))
