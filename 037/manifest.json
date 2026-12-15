@@ -1378,8 +1378,6 @@
    "time": 960.225,
    "verdict": "advisory_verified",
    "silence_run_s": 0.57,
-   "level_db": -33.6,
-   "threshold_db": -28.1,
    "reason": "round_trip text check failed on whisper's spelling of أنهم لمحضرون; the cut sits in 0.57 s of measured silence and both sides carry the right words"
   }
  ]
