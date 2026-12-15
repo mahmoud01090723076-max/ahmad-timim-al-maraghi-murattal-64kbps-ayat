@@ -1,5 +1,5 @@
 boundary,time,status,level,tail,head,moved,note
-0,4.34,PASS,,0.1,3.5,,"silence -12dB | mawsu_l: no silence before basmala, cut at word edge | reviewed: head window «نور والقلم وما يسك» = ن heard as نور (mufassal single letter); content verified, accepted"
+0,4.34,REVIEW,,0.1,3.5,,"boundary 0 stays REVIEW: basmala file ok (1.00), silence on the cut 1.00s, next boundary PASS"
 1,13.575,PASS,-37.0,2.085,0.535,,
 2,18.815,PASS,-41.3,0.405,0.475,,
 3,23.6,PASS,-40.9,0.43,0.35,,

@@ -1,5 +1,5 @@
 boundary,time,status,level,tail,head,moved,note
-0,5.445,PASS,,0.085,-0.085,,"silence -12dB | mawsu_l: no silence before basmala, cut at word edge"
+0,5.445,PASS_MAWSUL_HEAD_JOINED,,0.085,-0.085,,"boundary 0 joined: basmala 1.00, speech at the end of 000 and the start of 001, ayah 1 file 13.20s"
 1,18.65,PASS,-43.4,0.66,0.52,,
 2,25.7,PASS_TIGHT,-38.3,0.23,0.07,,
 3,35.7,PASS,-35.3,0.63,0.27,,

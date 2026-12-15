@@ -1,5 +1,5 @@
 boundary,time,status,level,tail,head,moved,note
-0,3.66,PASS,,0.1,-0.1,,silence -12dB | silence -12dB
+0,3.66,PASS_ACOUSTIC,,0.1,-0.1,,"boundary in verified silence, text not matching"
 1,9.46,PASS,-37.8,0.15,0.15,,
 2,14.18,PASS,-43.5,0.15,0.15,,
 3,18.46,MAWSUL,-26.9,0.15,0.15,mawsu_l,

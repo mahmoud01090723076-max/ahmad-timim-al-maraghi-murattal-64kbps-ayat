@@ -157,7 +157,7 @@ boundary,time,status,level,tail,head,moved,note
 155,937.13,MAWSUL,-20.6,0.15,0.15,mawsu_l,
 156,941.695,PASS,-42.6,0.395,0.425,,
 157,947.93,PASS,-37.7,0.29,0.41,,
-158,960.225,PASS_TIGHT,-32.3,0.225,0.075,,"boundary 158 REVIEW resolved: prompt-guided retranscription of 945-980 (initial_prompt = ayahs 157-160) gives innahum lamuhdarun ending 958.6 then subhana starting 960.4; the cut at 960.225 sits in that 1.8 s gap. ASR word lamasbun is a mishearing of lamuhdarun, audio is correct"
+158,960.225,REVIEW,-32.3,0.225,0.075,,text not matching and no verified silence
 159,964.785,PASS,-36.5,0.205,0.095,,
 160,969.05,PASS,-36.7,0.17,0.13,,
 161,973.05,PASS,-36.1,0.17,0.13,,
