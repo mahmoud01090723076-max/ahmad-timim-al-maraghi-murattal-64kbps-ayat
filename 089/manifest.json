@@ -230,7 +230,7 @@
  ],
  "total_duration": 185.741,
  "source_duration": 186.74,
- "s0": 0.0,
+ "s0": 1.0,
  "basmala_file": "089_000.mp3",
  "silence_trim": {
   "files": 1,

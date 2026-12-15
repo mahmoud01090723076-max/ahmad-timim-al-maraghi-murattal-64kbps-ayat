@@ -202,7 +202,7 @@
  ],
  "total_duration": 104.731,
  "source_duration": 105.48,
- "s0": 0.0,
+ "s0": 0.75,
  "basmala_file": "088_000.mp3",
  "boundary0": "PASS_ACOUSTIC: b1 measured on the master at -12 dB",
  "silence_trim": {

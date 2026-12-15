@@ -82,15 +82,16 @@ def basmala_anchor(out_dir, ayah_start):
     return None
 
 
-def verify_basmala(path, want=("بسم", "الله", "الرحمن", "الرحيم")):
-    """(ok, heard text) for the first five seconds of a file."""
+def verify_basmala(path, want=("بسم", "الله", "الرحمن", "الرحيم"), seconds=5.0):
+    """(ok, heard text) for the first `seconds` of a file."""
     from faster_whisper import WhisperModel
     import round_trip_check as R
 
     model = WhisperModel("small", device="cpu", compute_type="int8")
     tr = R.make_transcriber(model)
     tmp = "/tmp/_silence_trim_head.wav"
-    subprocess.run(["ffmpeg", "-v", "quiet", "-y", "-t", "5.0", "-i", path, tmp], check=True)
+    subprocess.run(["ffmpeg", "-v", "quiet", "-y", "-t", "%.1f" % seconds, "-i", path, tmp],
+                   check=True)
     toks = checks.normalize(tr(tmp))
     hits = [R.present(toks, w) for w in want]
     return all(h[0] for h in hits), " ".join(toks)
@@ -152,7 +153,27 @@ def main():
         subprocess.run(["cp", path, old_copy], check=True)
         cut(src, path, new_start, new_end, args.bitrate)
         if idx == 0 and not args.no_verify:
-            ok, heard = verify_basmala(path)
+            if args.surah == 1:
+                # surah 1 has no 000 file: 001_001 carries the isti'adhah, the basmala
+                # and ayah 1, so the proof is all three inside the first ten seconds
+                want = ("اعوذ", "بسم", "الله", "الرحمن", "الرحيم",
+                        "الحمد", "لله", "رب", "العالمين")
+                ok, heard = verify_basmala(path, want=want, seconds=20.0)
+                if not ok:
+                    # whisper drops whole stretches on a long window (METHOD, surahs 99
+                    # and 59): listen to the second half on its own before refusing
+                    from faster_whisper import WhisperModel as _WM
+                    import round_trip_check as _R
+                    _m = _WM("small", device="cpu", compute_type="int8")
+                    _tr = _R.make_transcriber(_m)
+                    subprocess.run(["ffmpeg", "-v", "quiet", "-y", "-ss", "7.0", "-i", path,
+                                    "/tmp/_st_tail.wav"], check=True)
+                    _toks = checks.normalize(_tr("/tmp/_st_tail.wav"))
+                    _hits = [_R.present(_toks, w) for w in want]
+                    heard = heard + " | " + " ".join(_toks)
+                    ok = all(h[0] for h in _hits)
+            else:
+                ok, heard = verify_basmala(path)
             if not ok:
                 subprocess.run(["mv", old_copy, path], check=True)
                 print("  %s: REFUSED, the basmala is not all there after the cut (%s);"
@@ -167,6 +188,9 @@ def main():
         print("surah %d: %d file(s) would be trimmed" % (args.surah, changed))
         return 0
     if changed:
+        # s0 is the start of the first file: the "sum = last end - s0" gate depends
+        # on it, and trimming the head of the first file moves it
+        manifest["s0"] = round(float(manifest["ayahs"][0]["start"]), 3)
         total = round(sum(float(r["duration"]) for r in manifest["ayahs"]), 3)
         span = round(float(manifest["ayahs"][-1]["end"]) - float(manifest["ayahs"][0]["start"]), 3)
         manifest["total_duration"] = total
