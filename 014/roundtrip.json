@@ -1,9 +1,12 @@
 {
  "surah": 14,
- "boundaries": 52,
- "ok": 52,
- "review": [],
- "passed": true,
+ "boundaries": 53,
+ "ok": 51,
+ "review": [
+  0,
+  0
+ ],
+ "passed": false,
  "window": 4.0,
  "fallback": 8.0
 }
