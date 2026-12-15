@@ -80,6 +80,19 @@ def _prev_next(spans, t):
     return max(ends), min(starts)
 
 
+def _starts_between(spans, t, new_t, margin=0.03):
+    """True when a word begins between the old cut and the new one.
+
+    walk_end stops only on a token that resembles the next ayah's first word; when the
+    ASR splits that word («وطور» -> «و» + «طور») the walk runs past it and the cut lands
+    inside the next ayah: 095/1 went to 9.040, inside «سينين», and 091/2 to 11.44,
+    inside «والنهار». A word onset between the two points means the move would swallow
+    its beginning, so the cut stays where it was.
+    """
+    lo, hi = min(t, new_t) - margin, max(t, new_t)
+    return any(lo <= s <= hi for s, e, tk in spans)
+
+
 def pcm(path, t0, dur):
     raw = subprocess.run(["ffmpeg", "-v", "quiet", "-ss", f"{t0:.3f}", "-t", f"{dur:.3f}",
                           "-i", path, "-ac", "1", "-ar", "16000", "-f", "f32le", "-"],
@@ -278,7 +291,8 @@ def main():
                     right_first0 = (text_of(right) or [""])[0]
                     end_t = walk_end(spans, t, right_first0)
                     new_t = round(end_t + EDGE_PAD, 3) if end_t else None
-                    if new_t and (ay[left]["start"] + 0.02) < new_t < (ay[right]["end"] - 0.02):
+                    if new_t and (ay[left]["start"] + 0.02) < new_t < (ay[right]["end"] - 0.02) \
+                            and not _starts_between(spans, t, new_t):
                         rec.update(decision="moved_after_gap", side="after", old_time=t, time=round(new_t, 3))
                         print("  boundary %d %.3f -> %.3f (walk to the end of the madd)"
                               % (k, t, new_t), flush=True)
@@ -310,7 +324,8 @@ def main():
                         if sp.any():
                             last = int(len(sp) - sp[::-1].argmax())
                             new_t = round(prev_end + last * checks.FRAME_MS / 1000.0 + EDGE_PAD, 3)
-                            if (ay[left]["start"] + 0.02) < new_t < (ay[right]["end"] - 0.02):
+                            if (ay[left]["start"] + 0.02) < new_t < (ay[right]["end"] - 0.02) \
+                                    and not _starts_between(spans, t, new_t):
                                 rec.update(decision="moved_after_gap", side="after", old_time=t, time=round(new_t, 3))
                                 print("  boundary %d %.3f -> %.3f (after a %.2fs ASR hole)"
                                       % (k, t, new_t, hole), flush=True)
@@ -338,7 +353,8 @@ def main():
                     right_first0 = (text_of(right) or [""])[0]
                     end_t = walk_end(spans, t, right_first0)
                     new_t = round(end_t + EDGE_PAD, 3) if end_t else None
-                    if (ay[left]["start"] + 0.02) < new_t < (ay[right]["end"] - 0.02):
+                    if (ay[left]["start"] + 0.02) < new_t < (ay[right]["end"] - 0.02) \
+                            and not _starts_between(spans, t, new_t):
                         rec.update(decision="moved_after_gap", side="after", old_time=t, time=round(new_t, 3))
                         print("  boundary %d %.3f -> %.3f (after a fragment file)"
                               % (k, t, new_t), flush=True)
