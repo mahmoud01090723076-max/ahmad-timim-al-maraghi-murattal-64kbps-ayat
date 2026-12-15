@@ -4,61 +4,67 @@
  "bitrate": "64k",
  "channels": 1,
  "sample_rate": 44100,
- "source": "/downloads/maraghi/A/001.mp3",
- "end_of_recitation": 53.39,
+ "source": "/downloads/maraghi/J/001.mp3",
+ "end_of_recitation": 53.56,
  "watermark_found": false,
- "watermark_score": 0.028,
+ "watermark_score": 0.174,
  "ayahs": [
   {
    "ayah": 1,
    "file": "001_001.mp3",
    "start": 0.0,
-   "end": 12.44,
-   "duration": 12.44
+   "end": 12.49,
+   "duration": 12.49
   },
   {
    "ayah": 2,
    "file": "001_002.mp3",
-   "start": 12.44,
-   "end": 18.43,
-   "duration": 5.99
+   "start": 12.49,
+   "end": 18.52,
+   "duration": 6.03
   },
   {
    "ayah": 3,
    "file": "001_003.mp3",
-   "start": 18.43,
-   "end": 22.75,
-   "duration": 4.32
+   "start": 18.52,
+   "end": 22.81,
+   "duration": 4.29
   },
   {
    "ayah": 4,
    "file": "001_004.mp3",
-   "start": 22.75,
-   "end": 26.46,
-   "duration": 3.71
+   "start": 22.81,
+   "end": 26.54,
+   "duration": 3.73
   },
   {
    "ayah": 5,
    "file": "001_005.mp3",
-   "start": 26.46,
-   "end": 33.307,
-   "duration": 6.847
+   "start": 26.54,
+   "end": 33.44,
+   "duration": 6.9
   },
   {
    "ayah": 6,
    "file": "001_006.mp3",
-   "start": 33.307,
-   "end": 45.183,
-   "duration": 11.877
+   "start": 33.44,
+   "end": 38.93,
+   "duration": 5.49
   },
   {
    "ayah": 7,
    "file": "001_007.mp3",
-   "start": 45.183,
-   "end": 52.82,
-   "duration": 7.637
+   "start": 38.93,
+   "end": 53.0,
+   "duration": 14.07
   }
  ],
- "total_duration": 52.821,
- "source_duration": 52.82
+ "total_duration": 53.0,
+ "source_duration": 53.0,
+ "manual_fix": {
+  "boundary": 6,
+  "from": 45.37,
+  "to": 38.93,
+  "why": "aligner put the ayah 6/7 cut inside ayah 7; gap at 38.93 has 0.49s silence each side"
+ }
 }

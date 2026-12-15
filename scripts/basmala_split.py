@@ -208,18 +208,62 @@ def fix_madd(args, src, out_dir, rows, manifest):
         ldb = frame_db(x)
         lthr = silence_threshold(ldb)
         k = int(r["boundary"])
-        tail, head = checks.acoustic_gap(ldb, int(1.5 * 1000 / checks.FRAME_MS), lthr)
+        kc = min(len(ldb) - 1, max(0, int(1.5 * 1000 / checks.FRAME_MS)))
+        tail, head = checks.acoustic_gap(ldb, kc, lthr)
         if 1 <= k < len(ay) - 1:
             d1 = cut_file(src, os.path.join(out_dir, ay[k]["file"]), ay[k]["start"], new_t, args.bitrate)
             d2 = cut_file(src, os.path.join(out_dir, ay[k + 1]["file"]), new_t, ay[k + 1]["end"], args.bitrate)
             ay[k].update(end=round(new_t, 3), duration=round(d1, 3))
             ay[k + 1].update(start=round(new_t, 3), duration=round(d2, 3))
         r.update(time=new_t, status="MAWSUL",
-                 level=round(float(ldb[int(1.5 * 1000 / checks.FRAME_MS)]), 1),
+                 level=round(float(ldb[kc]), 1),
                  tail=round(tail, 3), head=round(head, 3), moved="madd_end",
                  note="mawsu_l: cut was inside %r, moved to its end" % " ".join(toks))
         changed.append((k, t, new_t))
     return changed
+
+
+
+def trim_tail(args, src, out_dir, manifest):
+    """End the last file at the last word of the last ayah.
+
+    The master keeps going after the last ayah: a trailing "صدق الله العظيم" on
+    most surahs, then silence. The last file must hold the last ayah only, so the
+    end of the recitation is the end of its last word, not the end of the file.
+    An-Nas (114) is the one exception: there the phrase stays in the last ayah.
+    """
+    if args.surah == 114:
+        return None
+    ay = manifest["ayahs"]
+    last = ay[-1]
+    start = last["start"]
+    words = speech_words(transcribe_words(src, start, min(last["end"] - start, 45.0), args))
+    if not words:
+        return "no speech in the last file, left as is"
+    w_end = words[-1][1]
+    if last["end"] - w_end < 0.15:
+        return None
+    w0 = max(0.0, w_end - 1.0)
+    x = pcm(src, w0, 4.0)
+    new_end = None
+    if len(x) >= 320:
+        ldb = frame_db(x)
+        lthr = silence_threshold(ldb)
+        new_end = silence_cut(ldb, lthr, w_end - w0, w_end - w0 + 1.0, "start")
+        if new_end is not None:
+            new_end = round(new_end + w0, 3)
+    if new_end is None or new_end < w_end:
+        new_end = round(w_end + EDGE_PAD, 3)
+    if new_end >= last["end"] - 0.05:
+        return None
+    d = cut_file(src, os.path.join(out_dir, last["file"]), start, new_end, args.bitrate)
+    old = last["end"]
+    last.update(end=round(new_end, 3), duration=round(d, 3))
+    manifest["total_duration"] = round(sum(a["duration"] for a in ay), 3)
+    manifest["source_duration"] = round(ay[-1]["end"] - manifest.get("s0", ay[0]["start"]), 3)
+    manifest["end_of_recitation"] = round(new_end, 3)
+    manifest["tail_trimmed_from"] = round(old, 3)
+    return "last file %.3f -> %.3f (last word ends %.3f)" % (old, new_end, w_end)
 
 
 def main():
@@ -249,7 +293,12 @@ def main():
     name = "%03d" % args.surah
 
     if args.surah == 1:
-        print("surah 1: file %s holds isti'adha + basmala + ayah 1, no 000, s0 = 0 (nothing to do)" % ay[0]["file"])
+        print("surah 1: file %s holds isti'adha + basmala + ayah 1, no 000, s0 = 0" % ay[0]["file"])
+        if not args.dry_run:
+            note = trim_tail(args, src, args.out, manifest)
+            if note:
+                print("  tail: " + note)
+                json.dump(manifest, open(man_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         return
 
     has_000 = any(int(a.get("ayah", -1)) == 0 for a in ay)
@@ -328,6 +377,11 @@ def main():
              "tail": round(b1 - rahim_end, 3), "head": round(next_start - b1, 3),
              "moved": "", "note": b1_note + " | " + s0_note}] + rows
     write_report(rep_path, rows)
+
+    note = trim_tail(args, src, args.out, manifest)
+    if note:
+        print("  tail: " + note)
+        json.dump(manifest, open(man_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
     if args.fix_madd:
         changed = fix_madd(args, src, args.out, rows, manifest)
