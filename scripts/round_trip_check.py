@@ -49,12 +49,14 @@ PRESENT_SIM = 0.60
 SILENCE_OK = 0.15
 LEAK_SIM = 0.85
 BASMALA = ["بسم", "الله", "الرحمن", "الرحيم"]
-STATUSES = ("PASS", "PASS_TIGHT", "PASS_ACOUSTIC", "MAWSUL", "TAIL_CUT", "REVIEW")
+STATUSES = ("PASS", "PASS_TIGHT", "PASS_ACOUSTIC", "MAWSUL", "PASS_MAWSUL_HEAD",
+            "TAIL_CUT", "REVIEW")
 MARGIN = 0.15
 FIELDS = ["boundary", "time", "align_status", "structural", "window", "tail_text", "head_text",
           "tail_skel_exp", "tail_skel_asr", "head_skel_exp", "head_skel_asr",
           "tail_sim", "head_sim", "sil_tail", "sil_head",
-          "tail_ok", "head_ok", "leak_tail", "leak_head", "result", "note"]
+          "tail_ok", "head_ok", "leak_tail", "leak_head", "result", "note",
+          "basmala_sim", "sil_max", "next_result"]
 
 
 def levenshtein(a, b):
@@ -254,6 +256,7 @@ def check(surah, audio_dir, text_path, out_dir, model_name, compute, device, res
                              "head_skel_asr": "", "tail_sim": "", "head_sim": "",
                              "sil_tail": "", "sil_head": "", "tail_ok": "", "head_ok": "",
                              "leak_tail": "", "leak_head": "", "result": "TAIL_CUT",
+                             "basmala_sim": "", "sil_max": "", "next_result": "",
                              "note": "end of surah"})
             append_checkpoint(ckpt, out_rows[-1])
             continue
@@ -318,17 +321,48 @@ def check(surah, audio_dir, text_path, out_dir, model_name, compute, device, res
             "tail_ok": tail_ok, "head_ok": head_ok,
             "leak_tail": leak_tail, "leak_head": leak_head,
             "result": result, "note": note,
+            "basmala_sim": "", "sil_max": "", "next_result": "",
         })
         append_checkpoint(ckpt, out_rows[-1])
         verdict.append({"boundary": b, "result": result})
+
+    # Boundary 0 is never judged by the ASR: the surahs that open with disjoint
+    # letters have no words there («الف لام را تلك» is not «الر تلك»), and the cut
+    # from the basmala to the letters is a mawsu_l with no silence to fall back on.
+    # Judge it on the audio instead: the basmala file must carry the whole basmala,
+    # no long silence may sit on the cut, and the next boundary must pass normally.
+    if out_rows and out_rows[0]["boundary"] == 0 and out_rows[0]["result"] == "REVIEW":
+        row0 = out_rows[0]
+        bpath = os.path.join(out_dir, "%03d_000.mp3" % surah)
+        bsim, bok = "", False
+        if os.path.exists(bpath):
+            btoks = checks.normalize(transcribe(bpath))
+            hits = [present(btoks, w) for w in BASMALA]
+            bsim = round(min([h[1] for h in hits] or [0.0]), 3)
+            bok = all(h[0] for h in hits)
+        sil_max = round(max(float(row0["sil_tail"] or 0), float(row0["sil_head"] or 0)), 3)
+        nxt = out_rows[1]["result"] if len(out_rows) > 1 else "missing"
+        row0["basmala_sim"] = bsim
+        row0["sil_max"] = sil_max
+        row0["next_result"] = nxt
+        if bok and sil_max < 0.6 and nxt in ("OK", "PASS", "MAWSUL", "PASS_ACOUSTIC"):
+            row0["result"] = "PASS_MAWSUL_HEAD"
+            row0["note"] = ("boundary 0 judged on audio: basmala file round-trip %.2f,"
+                            " longest silence on the cut %.2fs, next boundary %s"
+                            % (bsim, sil_max, nxt))
+        else:
+            row0["note"] = ("boundary 0 stays REVIEW: basmala file %s (%.2f), silence on the"
+                            " cut %.2fs, next boundary %s"
+                            % ("ok" if bok else "failed", bsim or 0.0, sil_max, nxt))
 
     with open(os.path.join(out_dir, "roundtrip.csv"), "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=FIELDS)
         w.writeheader()
         for r in out_rows:
-            w.writerow(r)
+            w.writerow({k: r.get(k, "") for k in FIELDS})
     bad = [r["boundary"] for r in out_rows if r["result"] == "REVIEW"]
-    checked = [r for r in out_rows if r["result"] in ("OK", "PASS", "MAWSUL", "PASS_ACOUSTIC", "REVIEW")]
+    checked = [r for r in out_rows if r["result"] in ("OK", "PASS", "MAWSUL", "PASS_ACOUSTIC",
+                                                      "PASS_MAWSUL_HEAD", "REVIEW")]
     summary = {"surah": surah, "boundaries": len(checked), "ok": len(checked) - len(bad),
                "review": bad, "passed": not bad and bool(checked),
                "window": WINDOW, "fallback": FALLBACK}
