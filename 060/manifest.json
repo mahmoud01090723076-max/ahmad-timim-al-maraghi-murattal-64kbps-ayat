@@ -1,0 +1,123 @@
+{
+ "surah": 60,
+ "ayah_count": 13,
+ "bitrate": "64k",
+ "channels": 1,
+ "sample_rate": 44100,
+ "source": "/downloads/maraghi/J/060.mp3",
+ "end_of_recitation": 431.47,
+ "watermark_found": false,
+ "watermark_score": 0.139,
+ "ayahs": [
+  {
+   "ayah": 0,
+   "file": "060_000.mp3",
+   "start": 0.1,
+   "end": 3.82,
+   "duration": 3.72,
+   "content": "basmala"
+  },
+  {
+   "ayah": 1,
+   "file": "060_001.mp3",
+   "start": 3.82,
+   "end": 62.465,
+   "duration": 58.646
+  },
+  {
+   "ayah": 2,
+   "file": "060_002.mp3",
+   "start": 62.465,
+   "end": 82.65,
+   "duration": 20.185
+  },
+  {
+   "ayah": 3,
+   "file": "060_003.mp3",
+   "start": 82.65,
+   "end": 98.755,
+   "duration": 16.105
+  },
+  {
+   "ayah": 4,
+   "file": "060_004.mp3",
+   "start": 98.755,
+   "end": 160.94,
+   "duration": 62.185
+  },
+  {
+   "ayah": 5,
+   "file": "060_005.mp3",
+   "start": 160.94,
+   "end": 176.315,
+   "duration": 15.375
+  },
+  {
+   "ayah": 6,
+   "file": "060_006.mp3",
+   "start": 176.315,
+   "end": 195.055,
+   "duration": 18.74
+  },
+  {
+   "ayah": 7,
+   "file": "060_007.mp3",
+   "start": 195.055,
+   "end": 213.5,
+   "duration": 18.445
+  },
+  {
+   "ayah": 8,
+   "file": "060_008.mp3",
+   "start": 213.5,
+   "end": 235.945,
+   "duration": 22.445
+  },
+  {
+   "ayah": 9,
+   "file": "060_009.mp3",
+   "start": 235.945,
+   "end": 262.58,
+   "duration": 26.635
+  },
+  {
+   "ayah": 10,
+   "file": "060_010.mp3",
+   "start": 262.58,
+   "end": 338.065,
+   "duration": 75.485
+  },
+  {
+   "ayah": 11,
+   "file": "060_011.mp3",
+   "start": 338.065,
+   "end": 363.135,
+   "duration": 25.07
+  },
+  {
+   "ayah": 12,
+   "file": "060_012.mp3",
+   "start": 363.135,
+   "end": 414.78,
+   "duration": 51.645
+  },
+  {
+   "ayah": 13,
+   "file": "060_013.mp3",
+   "start": 414.78,
+   "end": 431.47,
+   "duration": 16.69
+  }
+ ],
+ "total_duration": 431.371,
+ "source_duration": 431.37,
+ "s0": 0.1,
+ "basmala_file": "060_000.mp3",
+ "tail_cut": {
+  "from": 431.21,
+  "to": 431.47,
+  "seconds": 0.26,
+  "kind": "extend",
+  "text": ""
+ }
+}
