@@ -1,0 +1,242 @@
+{
+ "surah": 67,
+ "ayah_count": 30,
+ "bitrate": "64k",
+ "channels": 1,
+ "sample_rate": 44100,
+ "source": "/downloads/maraghi/J/067.mp3",
+ "end_of_recitation": 367.95,
+ "watermark_found": false,
+ "watermark_score": 0.166,
+ "ayahs": [
+  {
+   "ayah": 0,
+   "file": "067_000.mp3",
+   "start": 0.0,
+   "end": 4.5,
+   "duration": 4.5,
+   "content": "basmala"
+  },
+  {
+   "ayah": 1,
+   "file": "067_001.mp3",
+   "start": 4.5,
+   "end": 13.785,
+   "duration": 9.285
+  },
+  {
+   "ayah": 2,
+   "file": "067_002.mp3",
+   "start": 13.785,
+   "end": 25.48,
+   "duration": 11.695
+  },
+  {
+   "ayah": 3,
+   "file": "067_003.mp3",
+   "start": 25.48,
+   "end": 42.46,
+   "duration": 16.981
+  },
+  {
+   "ayah": 4,
+   "file": "067_004.mp3",
+   "start": 42.46,
+   "end": 53.075,
+   "duration": 10.615
+  },
+  {
+   "ayah": 5,
+   "file": "067_005.mp3",
+   "start": 53.075,
+   "end": 70.775,
+   "duration": 17.7
+  },
+  {
+   "ayah": 6,
+   "file": "067_006.mp3",
+   "start": 70.775,
+   "end": 80.375,
+   "duration": 9.6
+  },
+  {
+   "ayah": 7,
+   "file": "067_007.mp3",
+   "start": 80.375,
+   "end": 88.25,
+   "duration": 7.875
+  },
+  {
+   "ayah": 8,
+   "file": "067_008.mp3",
+   "start": 88.25,
+   "end": 102.63,
+   "duration": 14.38
+  },
+  {
+   "ayah": 9,
+   "file": "067_009.mp3",
+   "start": 102.63,
+   "end": 121.125,
+   "duration": 18.496
+  },
+  {
+   "ayah": 10,
+   "file": "067_010.mp3",
+   "start": 121.125,
+   "end": 131.34,
+   "duration": 10.215
+  },
+  {
+   "ayah": 11,
+   "file": "067_011.mp3",
+   "start": 131.34,
+   "end": 139.475,
+   "duration": 8.135
+  },
+  {
+   "ayah": 12,
+   "file": "067_012.mp3",
+   "start": 139.475,
+   "end": 150.095,
+   "duration": 10.62
+  },
+  {
+   "ayah": 13,
+   "file": "067_013.mp3",
+   "start": 150.095,
+   "end": 159.765,
+   "duration": 9.67
+  },
+  {
+   "ayah": 14,
+   "file": "067_014.mp3",
+   "start": 159.765,
+   "end": 165.675,
+   "duration": 5.91
+  },
+  {
+   "ayah": 15,
+   "file": "067_015.mp3",
+   "start": 165.675,
+   "end": 177.98,
+   "duration": 12.305
+  },
+  {
+   "ayah": 16,
+   "file": "067_016.mp3",
+   "start": 177.98,
+   "end": 190.53,
+   "duration": 12.55
+  },
+  {
+   "ayah": 17,
+   "file": "067_017.mp3",
+   "start": 190.53,
+   "end": 205.18,
+   "duration": 14.65
+  },
+  {
+   "ayah": 18,
+   "file": "067_018.mp3",
+   "start": 205.18,
+   "end": 212.995,
+   "duration": 7.815
+  },
+  {
+   "ayah": 19,
+   "file": "067_019.mp3",
+   "start": 212.995,
+   "end": 234.955,
+   "duration": 21.96
+  },
+  {
+   "ayah": 20,
+   "file": "067_020.mp3",
+   "start": 234.955,
+   "end": 250.25,
+   "duration": 15.295
+  },
+  {
+   "ayah": 21,
+   "file": "067_021.mp3",
+   "start": 250.25,
+   "end": 261.885,
+   "duration": 11.635
+  },
+  {
+   "ayah": 22,
+   "file": "067_022.mp3",
+   "start": 261.885,
+   "end": 275.015,
+   "duration": 13.13
+  },
+  {
+   "ayah": 23,
+   "file": "067_023.mp3",
+   "start": 275.015,
+   "end": 287.45,
+   "duration": 12.435
+  },
+  {
+   "ayah": 24,
+   "file": "067_024.mp3",
+   "start": 287.45,
+   "end": 293.765,
+   "duration": 6.315
+  },
+  {
+   "ayah": 25,
+   "file": "067_025.mp3",
+   "start": 293.765,
+   "end": 302.005,
+   "duration": 8.24
+  },
+  {
+   "ayah": 26,
+   "file": "067_026.mp3",
+   "start": 302.005,
+   "end": 312.67,
+   "duration": 10.665
+  },
+  {
+   "ayah": 27,
+   "file": "067_027.mp3",
+   "start": 312.67,
+   "end": 328.185,
+   "duration": 15.515
+  },
+  {
+   "ayah": 28,
+   "file": "067_028.mp3",
+   "start": 328.185,
+   "end": 341.69,
+   "duration": 13.505
+  },
+  {
+   "ayah": 29,
+   "file": "067_029.mp3",
+   "start": 341.69,
+   "end": 354.54,
+   "duration": 12.85
+  },
+  {
+   "ayah": 30,
+   "file": "067_030.mp3",
+   "start": 354.54,
+   "end": 367.95,
+   "duration": 13.41
+  }
+ ],
+ "total_duration": 367.952,
+ "source_duration": 367.95,
+ "s0": 0.0,
+ "basmala_file": "067_000.mp3",
+ "tail_cut": {
+  "from": 367.84,
+  "to": 367.95,
+  "seconds": 0.11,
+  "kind": "extend",
+  "text": ""
+ }
+}
