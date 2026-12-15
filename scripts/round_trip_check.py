@@ -118,6 +118,13 @@ def check(surah, audio_dir, text_path, out_dir, model_name, compute, device):
     rows = list(csv.DictReader(open(os.path.join(out_dir, "report.csv"), newline="", encoding="utf-8")))
     ayahs = json.load(open(text_path, encoding="utf-8"))[str(surah)]["ayahs"]
     norm = [checks.normalize(a) for a in ayahs]
+    # uthmani.json carries the basmala inside ayah 1 of every surah except 1 and 9,
+    # but the build cuts it out into NNN_000.mp3: ayah 1's file starts after it, so the
+    # basmala tokens must not be required at the head of ayah 1 or at the tail of
+    # boundary 1. Surah 1 keeps isti'adha + basmala + ayah 1 in one file; surah 9 has
+    # neither, and its ayah 1 text has no basmala to strip.
+    if surah not in (1, 9) and norm and norm[0][:4] == BASMALA:
+        norm[0] = norm[0][4:]
 
     from faster_whisper import WhisperModel
     model = WhisperModel(model_name, device=device, compute_type=compute)
