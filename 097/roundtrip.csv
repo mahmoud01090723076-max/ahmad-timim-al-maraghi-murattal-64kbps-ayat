@@ -1,0 +1,7 @@
+boundary,time,align_status,structural,window,tail_text,head_text,tail_skel_exp,tail_skel_asr,head_skel_exp,head_skel_asr,tail_sim,head_sim,sil_tail,sil_head,tail_ok,head_ok,leak_tail,leak_head,result,note
+0,3.66,PASS,False,3.66/4.0,بسم الله الرحمن الرحيم,انه انزلناه في لحظه,رحمنرحم,بسملهرحمنرحم,ننزلنه,نهنزلنهفلحظه,1.0,1.0,0.16,0.51,True,False,False,False,PASS_ACOUSTIC,"boundary in verified silence, text not matching"
+1,9.46,PASS,True,/,,,لهقدر,,مدرك,,0,0,0.25,0.49,False,False,False,False,PASS,structural: cut between ayah 0 and 1 words
+2,14.18,PASS,True,/,,,لهقدر,,لهقدر,,0,0,0.57,0.17,False,False,False,False,PASS,structural: cut between ayah 1 and 2 words
+3,18.46,MAWSUL,True,/,,,لفشهر,,تنزلملكه,,0,0,0.0,0.0,False,False,False,False,MAWSUL,structural: cut between ayah 2 and 3 words
+4,30.125,PASS_TIGHT,True,/,,,كلمر,,سلمه,,0,0,0.07,0.07,False,False,False,False,MAWSUL,structural: cut between ayah 3 and 4 words
+6,34.68,TAIL_CUT,,,,,,,,,,,,,,,,,TAIL_CUT,end of surah
