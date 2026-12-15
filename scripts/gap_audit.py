@@ -89,17 +89,20 @@ def transcribe_window(path, start, dur):
     return words
 
 
-def dedupe_by_time(words, min_overlap=0.6):
-    """Keep one copy of each word: the overlap regions are transcribed twice."""
+def dedupe_by_time(words, min_gap=0.15):
+    """Keep one copy of each word: the overlap regions are transcribed twice.
+
+    Two words are the same word when their midpoints are closer than min_gap; an
+    overlap test also drops a genuinely new word that merely starts a little before
+    the previous one ended, which is how recovered words disappeared.
+    """
     words = sorted(words, key=lambda w: (float(w[0]), float(w[1])))
     out = []
     for w in words:
-        s, e = float(w[0]), float(w[1])
+        mid = (float(w[0]) + float(w[1])) / 2.0
         if out:
-            ps, pe = float(out[-1][0]), float(out[-1][1])
-            inter = max(0.0, min(e, pe) - max(s, ps))
-            span = max(1e-6, min(e - s, pe - ps))
-            if inter / span >= min_overlap:
+            pmid = (float(out[-1][0]) + float(out[-1][1])) / 2.0
+            if abs(mid - pmid) < min_gap:
                 continue
         out.append(w)
     return out
@@ -149,7 +152,7 @@ def main():
         if not gaps:
             break
         if rnd == args.rounds:
-            remaining = gaps
+            remaining = [(a, b, sp) for i, a, b, sp in gaps]
             break
         for i, a, b, sp in gaps:
             w0 = max(0.0, a - 2.0)
@@ -189,18 +192,30 @@ def main():
                     filled.append({"from": round(last_end, 3), "to": round(end_rec, 3),
                                    "speech": round(sp, 3), "words": len(fresh)})
 
+    left_after = []
+    for i in range(len(words) - 1):
+        a, b = float(words[i][1]), float(words[i + 1][0])
+        if b - a >= args.max_gap:
+            sp = speech_seconds(src, a, b)
+            if sp >= MIN_SPEECH_S:
+                left_after.append((a, b, sp))
+    if left_after:
+        print("surah %d: %d gap(s) still hold speech after filling:" % (args.surah, len(left_after)))
+        for a, b, sp in left_after:
+            print("   %.2f-%.2f (%.1fs of speech)" % (a, b, sp))
+        remaining = [(a, b, sp) for a, b, sp in left_after]
+
     if remaining:
         print("surah %d: %d gap(s) still hold speech after %d rounds, REVIEW:"
               % (args.surah, len(remaining), args.rounds))
-        for i, a, b, sp in remaining:
+        for a, b, sp in remaining:
             print("   %.2f-%.2f (%.1fs of speech)" % (a, b, sp))
     if not filled:
         print("surah %d: no dropped speech found in %d word gaps" % (args.surah, len(words) - 1))
         return 0 if not remaining else 1
     print("surah %d: filled %d gap(s), %d words added"
           % (args.surah, len(filled), sum(f["words"] for f in filled)))
-    if _MODEL[0] is not None:
-        del _MODEL[0]
+    if _MODEL and _MODEL[0] is not None:
         _MODEL[0] = None
     if args.dry_run:
         return 0 if not remaining else 1
@@ -210,7 +225,7 @@ def main():
     data["spans"] = [[round(float(w[0]), 3), round(float(w[1]), 3), w[2].strip()] for w in words]
     data["gap_audit"] = {"filled": filled, "remaining": [
         {"from": round(a, 3), "to": round(b, 3), "speech": round(sp, 3)}
-        for i, a, b, sp in remaining]}
+        for a, b, sp in remaining]}
     json.dump(data, open(words_path, "w", encoding="utf-8"), ensure_ascii=False)
 
     man_path = os.path.join(args.out, "manifest.json")
