@@ -1,0 +1,116 @@
+{
+ "surah": 65,
+ "ayah_count": 12,
+ "bitrate": "64k",
+ "channels": 1,
+ "sample_rate": 44100,
+ "source": "/downloads/maraghi/J/065.mp3",
+ "end_of_recitation": 326.07,
+ "watermark_found": false,
+ "watermark_score": 0.152,
+ "ayahs": [
+  {
+   "ayah": 0,
+   "file": "065_000.mp3",
+   "start": 0.0,
+   "end": 3.66,
+   "duration": 3.66,
+   "content": "basmala"
+  },
+  {
+   "ayah": 1,
+   "file": "065_001.mp3",
+   "start": 3.66,
+   "end": 46.625,
+   "duration": 42.965
+  },
+  {
+   "ayah": 2,
+   "file": "065_002.mp3",
+   "start": 46.625,
+   "end": 84.985,
+   "duration": 38.36
+  },
+  {
+   "ayah": 3,
+   "file": "065_003.mp3",
+   "start": 84.985,
+   "end": 104.025,
+   "duration": 19.04
+  },
+  {
+   "ayah": 4,
+   "file": "065_004.mp3",
+   "start": 104.025,
+   "end": 135.9,
+   "duration": 31.875
+  },
+  {
+   "ayah": 5,
+   "file": "065_005.mp3",
+   "start": 135.9,
+   "end": 151.18,
+   "duration": 15.28
+  },
+  {
+   "ayah": 6,
+   "file": "065_006.mp3",
+   "start": 151.18,
+   "end": 196.23,
+   "duration": 45.05
+  },
+  {
+   "ayah": 7,
+   "file": "065_007.mp3",
+   "start": 196.23,
+   "end": 222.86,
+   "duration": 26.63
+  },
+  {
+   "ayah": 8,
+   "file": "065_008.mp3",
+   "start": 222.86,
+   "end": 239.795,
+   "duration": 16.935
+  },
+  {
+   "ayah": 9,
+   "file": "065_009.mp3",
+   "start": 239.795,
+   "end": 247.43,
+   "duration": 7.635
+  },
+  {
+   "ayah": 10,
+   "file": "065_010.mp3",
+   "start": 247.43,
+   "end": 263.62,
+   "duration": 16.19
+  },
+  {
+   "ayah": 11,
+   "file": "065_011.mp3",
+   "start": 263.62,
+   "end": 301.57,
+   "duration": 37.95
+  },
+  {
+   "ayah": 12,
+   "file": "065_012.mp3",
+   "start": 301.57,
+   "end": 326.07,
+   "duration": 24.5
+  }
+ ],
+ "total_duration": 326.07,
+ "source_duration": 326.07,
+ "s0": 0.0,
+ "basmala_file": "065_000.mp3",
+ "tail_cut": {
+  "from": 325.92,
+  "to": 326.07,
+  "seconds": 0.15,
+  "kind": "extend",
+  "text": ""
+ }
+}
