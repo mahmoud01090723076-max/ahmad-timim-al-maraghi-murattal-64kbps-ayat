@@ -4,7 +4,7 @@
  "bitrate": "64k",
  "channels": 1,
  "sample_rate": 44100,
- "source": "/tmp/maraghi/J/081.mp3",
+ "source": "/downloads/maraghi/J/081.mp3",
  "end_of_recitation": 133.92,
  "watermark_found": false,
  "watermark_score": 0.152,
@@ -147,15 +147,15 @@
    "ayah": 19,
    "file": "081_019.mp3",
    "start": 70.63,
-   "end": 76.65,
-   "duration": 6.02
+   "end": 76.47,
+   "duration": 5.84
   },
   {
    "ayah": 20,
    "file": "081_020.mp3",
-   "start": 76.65,
+   "start": 76.47,
    "end": 82.215,
-   "duration": 5.565
+   "duration": 5.745
   },
   {
    "ayah": 21,

@@ -18,7 +18,7 @@ boundary,time,status,level,tail,head,moved,note
 16,63.44,PASS_TIGHT,-35.4,0.11,0.19,,
 17,66.915,PASS_TIGHT,-30.6,0.265,0.035,,
 18,70.63,PASS,-38.4,0.78,0.32,,
-19,76.65,MAWSUL,-30.5,0.26,0.04,madd_end,"mawsu_l: cut was inside 'كريم', moved after it"
+19,76.47,PASS_TIGHT,-30.5,0.26,0.04,,
 20,82.215,PASS_TIGHT,-43.6,0.245,0.055,,
 21,86.955,PASS_TIGHT,-32.7,0.225,0.075,,
 22,92.07,PASS,-41.5,0.48,0.44,,

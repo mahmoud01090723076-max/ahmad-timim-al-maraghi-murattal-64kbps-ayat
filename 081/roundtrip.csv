@@ -18,7 +18,7 @@ boundary,time,align_status,structural,window,tail_text,head_text,tail_skel_exp,t
 16,63.44,PASS_TIGHT,True,/,,,جركنس,,لذ,,0,0,0.08,0.07,False,False,False,False,MAWSUL,structural: cut between ayah 15 and 16 words,,,
 17,66.915,PASS_TIGHT,True,/,,,ذعسعس,,لصبحذ,,0,0,0.04,0.65,False,False,False,False,MAWSUL,structural: cut between ayah 16 and 17 words,,,
 18,70.63,PASS,True,/,,,ذتنفس,,نهلقل,,0,0,0.33,0.43,False,False,False,False,PASS,structural: cut between ayah 17 and 18 words,,,
-19,76.65,MAWSUL,False,2.5/4.0,ولين كريم,ذي قوه عند العرش,رسلكرم,لنكرم,ذقه,ذقهعندعرش,1.0,1.0,0.23,0.63,False,True,False,False,PASS_ACOUSTIC,madd_end: text not matching but the cut sits in verified silence,,,
+19,76.47,PASS_TIGHT,True,/,,,رسلكرم,,ذقه,,0,0,0.05,0.81,False,False,False,False,MAWSUL,structural: cut between ayah 18 and 19 words,,,
 20,82.215,PASS_TIGHT,True,/,,,عرشمكن,,مطعثم,,0,0,0.06,0.54,False,False,False,False,MAWSUL,structural: cut between ayah 19 and 20 words,,,
 21,86.955,PASS_TIGHT,True,/,,,ثممن,,مصحبكم,,0,0,0.08,0.53,False,False,False,False,MAWSUL,structural: cut between ayah 20 and 21 words,,,
 22,92.07,PASS,True,/,,,صحبكمبمجن,,لقدره,,0,0,0.45,0.95,False,False,False,False,PASS,structural: cut between ayah 21 and 22 words,,,
