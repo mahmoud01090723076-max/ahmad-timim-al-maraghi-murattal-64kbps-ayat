@@ -50,7 +50,12 @@
    "file": "107_005.mp3",
    "start": 22.66,
    "end": 27.15,
-   "duration": 4.49
+   "duration": 4.49,
+   "joined_boundary": true,
+   "joined_silence_s": [
+    0.0,
+    0.0
+   ]
   },
   {
    "ayah": 6,
