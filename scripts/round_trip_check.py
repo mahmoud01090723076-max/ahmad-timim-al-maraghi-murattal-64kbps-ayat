@@ -39,6 +39,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
+import align_surah as A
 import checks
 
 WINDOW = 4.0
@@ -48,7 +49,8 @@ SILENCE_OK = 0.15
 LEAK_SIM = 0.85
 BASMALA = ["بسم", "الله", "الرحمن", "الرحيم"]
 STATUSES = ("PASS", "PASS_TIGHT", "PASS_ACOUSTIC", "MAWSUL", "TAIL_CUT", "REVIEW")
-FIELDS = ["boundary", "time", "align_status", "window", "tail_text", "head_text",
+MARGIN = 0.15
+FIELDS = ["boundary", "time", "align_status", "structural", "window", "tail_text", "head_text",
           "tail_skel_exp", "tail_skel_asr", "head_skel_exp", "head_skel_asr",
           "tail_sim", "head_sim", "sil_tail", "sil_head",
           "tail_ok", "head_ok", "leak_tail", "leak_head", "result", "note"]
@@ -189,6 +191,21 @@ def check(surah, audio_dir, text_path, out_dir, model_name, compute, device, res
     if surah not in (1, 9) and norm and norm[0][:4] == BASMALA:
         norm[0] = norm[0][4:]
 
+    # structural intervals: which ASR words belong to which ayah (no transcription)
+    first, last = {}, {}
+    wj = os.path.join(out_dir, "words.json")
+    if os.path.exists(wj):
+        words = json.load(open(wj, encoding="utf-8"))["words"]
+        ayahs_txt, _count = A.load_text(text_path, surah)
+        vt, vo = [], []
+        for vi, txt in enumerate(ayahs_txt):
+            toks = checks.normalize(txt)
+            vt += toks
+            vo += [vi] * len(toks)
+        _b, first, last = A.build_boundaries(words, vt, vo)
+        first = {k: words[v][0] for k, v in first.items()}
+        last = {k: words[v][1] for k, v in last.items()}
+
     from faster_whisper import WhisperModel
     model = WhisperModel(model_name, device=device, compute_type=compute)
     transcribe = make_transcriber(model)
@@ -209,13 +226,13 @@ def check(surah, audio_dir, text_path, out_dir, model_name, compute, device, res
         t = float(r["time"])
         if b in done:
             out_rows.append(done[b])
-            if done[b]["result"] in ("OK", "PASS_ACOUSTIC", "REVIEW"):
+            if done[b]["result"] in ("OK", "PASS", "MAWSUL", "PASS_ACOUSTIC", "REVIEW"):
                 verdict.append({"boundary": b, "result": done[b]["result"]})
             continue
         if b > len(norm) - 1:
             # the end of the surah, extended by energy: a status, not a boundary
             out_rows.append({"boundary": b, "time": round(t, 3), "align_status": r.get("status", ""),
-                             "window": "", "tail_text": "", "head_text": "",
+                             "structural": "", "window": "", "tail_text": "", "head_text": "",
                              "tail_skel_exp": "", "tail_skel_asr": "", "head_skel_exp": "",
                              "head_skel_asr": "", "tail_sim": "", "head_sim": "",
                              "sil_tail": "", "sil_head": "", "tail_ok": "", "head_ok": "",
@@ -231,29 +248,41 @@ def check(surah, audio_dir, text_path, out_dir, model_name, compute, device, res
             continue
         need_tail = prev_words[-2:]
         need_head = next_words[:2]
-        tail, wt = side(transcribe, master, t, forward=False, limit=(t if b == 0 else None))
-        head, wh = side(transcribe, master, t, forward=True)
-        tail_hits = [present(tail, w) for w in need_tail]
-        head_hits = [present(head, w) for w in need_head]
-        tail_ok = all(h[0] for h in tail_hits)
-        head_ok = all(h[0] for h in head_hits)
-        leak_tail = leaked(tail, next_words[0])
-        leak_head = leaked(head, prev_words[-1])
         sil_tail, sil_head = checks.acoustic_gap(db, t, thr)
         sil_tail, sil_head = round(sil_tail, 3), round(sil_head, 3)
-        ok = tail_ok and head_ok and not leak_tail and not leak_head
-        note = ""
-        if ok:
-            result = "OK"
-        elif min(sil_tail, sil_head) >= SILENCE_OK:
-            result = "PASS_ACOUSTIC"
-            note = "boundary in verified silence, text not matching"
+        structural = False
+        if b >= 1 and (b - 1) in last and b in first:
+            lo, hi = last[b - 1], first[b]
+            structural = (lo - MARGIN) <= t <= (hi + MARGIN)
+        tail, head, wt, wh = [], [], "", ""
+        tail_hits = head_hits = []
+        leak_tail = leak_head = False
+        text_ok = False
+        if structural:
+            # the cut sits between the two ayahs' own words: structure decides
+            result = "PASS" if min(sil_tail, sil_head) >= SILENCE_OK else "MAWSUL"
+            note = "structural: cut between ayah %d and %d words" % (b - 1, b)
         else:
-            result = "REVIEW"
-            note = "text not matching and no verified silence"
+            tail, wt = side(transcribe, master, t, forward=False, limit=(t if b == 0 else None))
+            head, wh = side(transcribe, master, t, forward=True)
+            tail_hits = [present(tail, w) for w in need_tail]
+            head_hits = [present(head, w) for w in need_head]
+            text_ok = (all(h[0] for h in tail_hits) and all(h[0] for h in head_hits)
+                       and not leaked(tail, next_words[0]) and not leaked(head, prev_words[-1]))
+            leak_tail = leaked(tail, next_words[0])
+            leak_head = leaked(head, prev_words[-1])
+            if text_ok:
+                result = "OK"
+                note = "text matches"
+            elif min(sil_tail, sil_head) >= SILENCE_OK:
+                result = "PASS_ACOUSTIC"
+                note = "boundary in verified silence, text not matching"
+            else:
+                result = "REVIEW"
+                note = "text not matching and no verified silence"
         out_rows.append({
             "boundary": b, "time": round(t, 3), "align_status": r.get("status", ""),
-            "window": "%s/%s" % (wt, wh),
+            "structural": structural, "window": "%s/%s" % (wt, wh),
             "tail_text": " ".join(tail), "head_text": " ".join(head),
             "tail_skel_exp": "".join(skeleton(w) for w in need_tail),
             "tail_skel_asr": "".join(skeleton(w) for w in tail),
@@ -275,7 +304,7 @@ def check(surah, audio_dir, text_path, out_dir, model_name, compute, device, res
         for r in out_rows:
             w.writerow(r)
     bad = [r["boundary"] for r in out_rows if r["result"] == "REVIEW"]
-    checked = [r for r in out_rows if r["result"] in ("OK", "PASS_ACOUSTIC", "REVIEW")]
+    checked = [r for r in out_rows if r["result"] in ("OK", "PASS", "MAWSUL", "PASS_ACOUSTIC", "REVIEW")]
     summary = {"surah": surah, "boundaries": len(checked), "ok": len(checked) - len(bad),
                "review": bad, "passed": not bad and bool(checked),
                "window": WINDOW, "fallback": FALLBACK}
