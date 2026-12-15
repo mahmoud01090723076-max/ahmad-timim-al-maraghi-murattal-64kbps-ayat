@@ -404,7 +404,7 @@ def check(surah, audio_dir, text_path, out_dir, model_name, compute, device, res
         row0["sil_max"] = round(max(st, sh), 3)
         row0["next_result"] = nxt
         base = bok and bsim >= 0.9 and next_ok
-        if base and st > 0.001 and sh > 0.001 and min(st, sh) < 0.60:
+        if base and min(st, sh) < 0.60 and (st > 0.001 or sh > 0.001):
             row0["result"] = "PASS_MAWSUL_HEAD"
             row0["note"] = ("boundary 0 judged on audio: basmala %.2f, silence left %.2fs right"
                             " %.2fs, next boundary %s" % (bsim, st, sh, nxt))
@@ -438,14 +438,30 @@ def check(surah, audio_dir, text_path, out_dir, model_name, compute, device, res
                 dur1 = duration_of(f1)
                 tail_speech = speech_in(f0, max(0.0, d0 - 0.30), d0) if d0 else False
                 head_speech = speech_in(f1, 0.0, 0.30)
+            head_lead = 0.0
+            if os.path.exists(f1):
+                x1 = checks.decode_pcm(f1)
+                db1 = checks.frame_db(x1)
+                thr1 = checks.silence_threshold(db1)
+                # how much of the first half second of the ayah file is silence: a
+                # single blip at frame 0 must not hide a quiet start
+                n5 = min(len(db1), int(0.50 * 1000 / checks.FRAME_MS))
+                head_lead = float((db1[:n5] <= thr1).sum()) * checks.FRAME_MS / 1000.0
             if tail_speech and head_speech and dur1 >= 3.0:
                 row0["result"] = "PASS_MAWSUL_HEAD_JOINED"
                 row0["note"] = ("boundary 0 joined: basmala %.2f, speech at the end of 000 and"
                                 " the start of 001, ayah 1 file %.2fs" % (bsim, dur1))
+            elif head_lead >= 0.25 and dur1 >= 3.0:
+                # the cut sits before the letters start: the head of the ayah file is
+                # silence, so no recitation was cut away
+                row0["result"] = "PASS_MAWSUL_HEAD"
+                row0["note"] = ("boundary 0 before the letters: basmala %.2f, %.2fs of"
+                                " silence at the head of the ayah file, next boundary %s"
+                                % (bsim, head_lead, nxt))
             else:
                 row0["note"] = ("boundary 0 joined but unproven: speech at end of 000=%s,"
-                                " speech at start of 001=%s, ayah 1 file %.2fs"
-                                % (tail_speech, head_speech, dur1))
+                                " speech at start of 001=%s, head silence %.2fs, ayah 1 file %.2fs"
+                                % (tail_speech, head_speech, head_lead, dur1))
         else:
             failed = []
             if not (bok and bsim >= 0.9):

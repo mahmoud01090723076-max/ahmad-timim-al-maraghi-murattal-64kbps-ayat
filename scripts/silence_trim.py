@@ -83,16 +83,23 @@ def main():
     man_path = os.path.join(args.out, "manifest.json")
     manifest = json.load(open(man_path, encoding="utf-8"))
     changed = 0
-    for rec in manifest["ayahs"]:
+    trimmed = 0.0
+    # only the two ends of the surah: the dead air before the basmala and after the
+    # last word. The pause between two ayahs is the reciter's own stop and every file
+    # already carries its share of it, so the files in between are left alone.
+    keep = {0, len(manifest["ayahs"]) - 1}
+    for idx, rec in enumerate(manifest["ayahs"]):
+        if idx not in keep:
+            continue
         path = os.path.join(args.out, rec["file"])
         if not os.path.exists(path):
             continue
         lead, trail = edges(path)
         start, end = float(rec["start"]), float(rec["end"])
         new_start, new_end = start, end
-        if lead > LEAD_MAX:
+        if idx == 0 and lead > LEAD_MAX:
             new_start = start + lead - PAD
-        if trail > TAIL_MAX:
+        if idx == len(manifest["ayahs"]) - 1 and trail > TAIL_MAX:
             new_end = end - trail + PAD
         if abs(new_start - start) < 0.005 and abs(new_end - end) < 0.005:
             continue
@@ -102,6 +109,7 @@ def main():
         if args.dry_run:
             continue
         cut(src, path, new_start, new_end, args.bitrate)
+        trimmed += (new_start - start) + (end - new_end)
         rec["start"], rec["end"] = round(new_start, 3), round(new_end, 3)
         rec["duration"] = round(duration_of(path), 3)
     if args.dry_run:
@@ -111,10 +119,11 @@ def main():
         total = round(sum(float(r["duration"]) for r in manifest["ayahs"]), 3)
         span = round(float(manifest["ayahs"][-1]["end"]) - float(manifest["ayahs"][0]["start"]), 3)
         manifest["total_duration"] = total
-        manifest["silence_trim"] = {"files": changed, "total_duration": total}
+        manifest["silence_trim"] = {"files": changed, "trimmed_seconds": round(trimmed, 3),
+                                   "total_duration": total}
         json.dump(manifest, open(man_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-        print("surah %d: trimmed %d file(s), total %.3fs, span %.3fs"
-              % (args.surah, changed, total, span))
+        print("surah %d: trimmed %d file(s), removed %.3fs, total %.3fs, span %.3fs,"
+              " total+removed %.3fs" % (args.surah, changed, trimmed, total, span, total + trimmed))
     else:
         print("surah %d: no file has more than %.1fs head or %.1fs tail silence"
               % (args.surah, LEAD_MAX, TAIL_MAX))
