@@ -1,0 +1,6 @@
+boundary,time,align_status,structural,window,tail_text,head_text,tail_skel_exp,tail_skel_asr,head_skel_exp,head_skel_asr,tail_sim,head_sim,sil_tail,sil_head,tail_ok,head_ok,leak_tail,leak_head,result,note
+0,4.62,PASS,False,4.0/4.0,بسم الله الرحمن الرحيم,تبت يدي ابي لهب وتبقي,رحمنرحم,بسملهرحمنرحم,تبتد,تبتدبلهبتبق,1.0,1.0,0.07,0.76,True,True,False,False,OK,text matches
+1,9.46,PASS,True,/,,,لهبتب,,مغن,,0,0,0.35,0.37,False,False,False,False,PASS,structural: cut between ayah 0 and 1 words
+2,14.29,PASS,True,/,,,مكسب,,سصلنر,,0,0,0.28,0.27,False,False,False,False,PASS,structural: cut between ayah 1 and 2 words
+3,18.215,PASS,True,/,,,ذتلهب,,مرتهحمله,,0,0,0.3,0.23,False,False,False,False,PASS,structural: cut between ayah 2 and 3 words
+4,22.42,PASS,True,/,,,حملهحطب,,فجده,,0,0,0.17,0.76,False,False,False,False,PASS,structural: cut between ayah 3 and 4 words
