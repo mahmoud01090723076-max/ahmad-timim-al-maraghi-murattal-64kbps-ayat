@@ -567,25 +567,29 @@
  "total_duration": 1452.243,
  "source_duration": 1452.24,
  "gap_audit": {
+  "rounds": 3,
   "filled": [
    {
     "from": 240.8,
     "to": 257.01,
-    "speech": 12.43,
-    "words": 16
+    "speech_s": 12.4,
+    "words_recovered": 16
    },
    {
     "from": 720.34,
     "to": 724.26,
-    "speech": 3.03,
-    "words": 1
+    "speech_s": 3.0,
+    "words_recovered": 1
    }
   ],
   "remaining": [
    {
     "from": 611.64,
     "to": 614.24,
-    "speech": 0.84
+    "energy_speech_s": 0.8,
+    "verdict": "false_gap",
+    "reason": "window transcription returns only words that are already in words.json: the tail of 22:30 (فاجتنبوا الرجس من الأوثان واجتنبوا قول الزور) to 612.10 and the start of 22:31 (حنفاء لله غير مشركين به) from 614.36; the frames between 611.8 and 613.2 measure -40 to -52 dB (real silence) and the 0.8 s counted as speech is the onset of حنفاء, which whisper timestamps late",
+    "energy_profile": "611.8 -40.0 | 612.0 -39.6 | 612.4 -44.8 | 612.8 -50.7 | 613.2 -40.1 | 613.6 -27.0 | 614.0 -12.9"
    }
   ]
  },
