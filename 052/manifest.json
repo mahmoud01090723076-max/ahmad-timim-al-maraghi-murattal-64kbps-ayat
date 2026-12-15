@@ -382,5 +382,16 @@
   "seconds": 0.59,
   "kind": "extend",
   "text": ""
- }
+ },
+ "roundtrip_advisory": [
+  {
+   "boundary": 0,
+   "time": 4.66,
+   "verdict": "advisory_verified",
+   "silence_run_s": 1.21,
+   "level_db": -34.3,
+   "threshold_db": -28.4,
+   "reason": "round_trip text check failed on the disjoint letters (head text «ق»); the cut itself sits in 1.21 s of measured silence"
+  }
+ ]
 }
