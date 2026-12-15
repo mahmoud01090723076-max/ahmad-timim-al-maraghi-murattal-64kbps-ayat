@@ -41,6 +41,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import align_surah as A
 import checks
+import mufassal
 
 WINDOW = 4.0
 FALLBACK = 8.0
@@ -96,6 +97,22 @@ def skeleton(word):
             continue
         out.append(ch)
     return "".join(out)
+
+
+def join_disjoint_letters(tokens):
+    """Collapse spoken letter names (ألف لا ميم) into the joined form (الم).
+
+    The reciter says the disjoint letters out; uthmani.json writes them joined, so
+    without this the two sides of boundary 0 never look alike on surahs 10-15, 19,
+    20, 26-32, 36, 38, 40-46, 50 and 68. mufassal.map_words does the collapsing.
+    """
+    if not tokens:
+        return tokens
+    fake = [[float(i), float(i + 1), t] for i, t in enumerate(tokens)]
+    try:
+        return [w[2] for w in mufassal.map_words(fake)]
+    except Exception:
+        return tokens
 
 
 def present(tokens, word):
@@ -246,6 +263,8 @@ def check(surah, audio_dir, text_path, out_dir, model_name, compute, device, res
             prev_words, next_words = norm[b - 1], norm[b]
         if not prev_words or not next_words:
             continue
+        prev_words = join_disjoint_letters(prev_words)
+        next_words = join_disjoint_letters(next_words)
         need_tail = prev_words[-2:]
         need_head = next_words[:2]
         sil_tail, sil_head = checks.acoustic_gap(db, t, thr)
@@ -266,6 +285,8 @@ def check(surah, audio_dir, text_path, out_dir, model_name, compute, device, res
         else:
             tail, wt = side(transcribe, master, t, forward=False, limit=(t if b == 0 else None))
             head, wh = side(transcribe, master, t, forward=True)
+            tail = join_disjoint_letters(tail)
+            head = join_disjoint_letters(head)
             tail_hits = [present(tail, w) for w in need_tail]
             head_hits = [present(head, w) for w in need_head]
             tail_ok = all(h[0] for h in tail_hits)
