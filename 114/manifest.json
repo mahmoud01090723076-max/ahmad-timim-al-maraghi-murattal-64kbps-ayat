@@ -12,9 +12,9 @@
   {
    "ayah": 0,
    "file": "114_000.mp3",
-   "start": 0.0,
+   "start": 0.93,
    "end": 3.94,
-   "duration": 3.94,
+   "duration": 3.01,
    "content": "basmala"
   },
   {
@@ -60,7 +60,7 @@
    "duration": 8.435
   }
  ],
- "total_duration": 35.362,
+ "total_duration": 34.432,
  "source_duration": 35.36,
  "s0": 0.0,
  "basmala_file": "114_000.mp3",
@@ -71,5 +71,10 @@
   "kind": "extend",
   "text": "صدق الله العظيم (merged into the last ayah of An-Nas, per the project rule)",
   "note": "previous build cut the phrase; extended to the last speech frame + 0.06 s"
+ },
+ "silence_trim": {
+  "files": 1,
+  "trimmed_seconds": 0.93,
+  "total_duration": 34.432
  }
 }
