@@ -401,6 +401,72 @@ def main():
         del model
         gc.collect()
 
+
+    # A moved cut can land where the audio is still loud (the madd's own decay): 078/26
+    # was moved to a -9.8 dB frame, 091/2 to 0.6 s inside the next word. Snap every moved
+    # boundary to the deepest point of the energy curve within +-SNAP_WINDOW, and mark
+    # SNAP_NONE when nothing there is at least SNAP_GAIN dB quieter so the round-trip can
+    # refuse it instead of shipping a cut that sits inside speech.
+    SNAP_WINDOW, SNAP_GAIN = 0.35, 6.0
+    snapped = 0
+    snap_targets = []
+    for r in rows:
+        if not str(r.get("boundary", "")).isdigit():
+            continue
+        if str(r.get("moved", "")) != "madd_end":
+            continue
+        snap_targets.append((int(r["boundary"]), round(float(r["time"]), 3)))
+    for k, t0 in sorted(snap_targets):
+        left, right = k - 1 + offset, k + offset
+        if not (0 <= left < len(ay) and 0 <= right < len(ay)):
+            continue
+        if abs(float(ay[left]["end"]) - t0) > 0.005:
+            continue
+        xs = pcm(src, max(0.0, t0 - SNAP_WINDOW), 2 * SNAP_WINDOW)
+        dbs = checks.frame_db(xs)
+        if not len(dbs):
+            continue
+        fr = checks.FRAME_MS / 1000.0
+        kc = min(len(dbs) - 1, int(SNAP_WINDOW / fr))
+        cur = float(dbs[kc])
+        # keep off the window edges: the decoder returns a partial frame there and its
+        # -99 dB silence is not a real quiet point in the recitation
+        lo_i, hi_i = 2, len(dbs) - 3
+        if hi_i <= lo_i:
+            continue
+        cand = [i for i in range(lo_i, hi_i + 1) if dbs[i] > -70.0]
+        if not cand:
+            continue
+        j = min(cand, key=lambda i: dbs[i])
+        best = round(max(0.0, t0 - SNAP_WINDOW) + j * fr, 3)
+        gain = cur - float(dbs[j])
+        row = None
+        for r in rows:
+            if str(r.get("boundary")) == str(k):
+                row = r
+                break
+        if gain < SNAP_GAIN or abs(best - t0) < 0.005 or not (ay[left]["start"] + 0.02) < best < (ay[right]["end"] - 0.02):
+            if row is not None:
+                row["status"] = "SNAP_NONE"
+                row["note"] = (str(row.get("note", "")) + " | SNAP_NONE: nothing %.0f dB quieter within %.2f s, cut sits at %.1f dB"
+                               % (SNAP_GAIN, SNAP_WINDOW, cur)).strip(" |")
+            continue
+        if not args.dry_run:
+            d1 = cut_file(src, os.path.join(args.out, ay[left]["file"]),
+                          ay[left]["start"], best, args.bitrate)
+            d2 = cut_file(src, os.path.join(args.out, ay[right]["file"]),
+                          best, ay[right]["end"], args.bitrate)
+            ay[left].update(end=best, duration=round(d1, 3))
+            ay[right].update(start=best, duration=round(d2, 3))
+        if row is not None:
+            row.update(time=best, status="SNAP",
+                       note="SNAP: moved %+.3f s from %.3f to the deepest point (%.1f dB -> %.1f dB)"
+                            % (best - t0, t0, cur, float(dbs[j])))
+        moved += 1
+        snapped += 1
+    if snapped:
+        print("surah %d: snapped %d moved boundary(ies) to the deepest point" % (args.surah, snapped), flush=True)
+
     if args.dry_run:
         print("surah %d: %d boundary(ies) would move" % (args.surah, moved))
         return

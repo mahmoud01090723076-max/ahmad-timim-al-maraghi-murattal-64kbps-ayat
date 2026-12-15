@@ -32,7 +32,8 @@ def check(surah_dir):
     if not (os.path.exists(rep) and os.path.exists(man)):
         return s, None, [("missing report.csv/manifest.json",)]
     rows = []
-    for r in csv.DictReader(open(rep, newline="", encoding="utf-8")):
+    raw_rows = list(csv.DictReader(open(rep, newline="", encoding="utf-8")))
+    for r in raw_rows:
         try:
             rows.append((int(r["boundary"]), float(r["time"])))
         except (KeyError, TypeError, ValueError):
@@ -52,6 +53,10 @@ def check(surah_dir):
              and abs(t - last_end) > 0.006 and t > 0.001]
     if extra:
         problems.append(("report.csv times missing from manifest", extra[:6]))
+    # a cut that madd_pass moved but could not verify in silence must never ship
+    for r in raw_rows:
+        if str(r.get("status", "")).upper() == "SNAP_NONE":
+            problems.append(("boundary %s SNAP_NONE" % r.get("boundary"), r.get("note", "")))
     checked = 0
     for a in ay:
         f = a["file"]
