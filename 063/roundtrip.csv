@@ -1,0 +1,12 @@
+boundary,time,align_status,structural,window,tail_text,head_text,tail_skel_exp,tail_skel_asr,head_skel_exp,head_skel_asr,tail_sim,head_sim,sil_tail,sil_head,tail_ok,head_ok,leak_tail,leak_head,result,note
+0,4.4,PASS,False,4.0/4.0,بسم الله الرحمن الرحيم,اذا جاء كلم,رحمنرحم,بسملهرحمنرحم,ذجك,ذجكلم,1.0,1.0,0.07,0.05,True,True,False,False,OK,text matches
+1,25.89,PASS,True,/,,,منفقنلكذبن,,تخذمنهم,,0,0,0.72,0.71,False,False,False,False,PASS,structural: cut between ayah 0 and 1 words
+2,41.995,PASS,True,/,,,كنعملن,,ذلكبنهم,,0,0,0.58,0.65,False,False,False,False,PASS,structural: cut between ayah 1 and 2 words
+3,53.34,PASS,True,/,,,لفقهن,,ذرتهم,,0,0,0.6,0.59,False,False,False,False,PASS,structural: cut between ayah 2 and 3 words
+4,85.935,PASS,True,/,,,نفكن,,ذقل,,0,0,0.66,0.58,False,False,False,False,PASS,structural: cut between ayah 3 and 4 words
+5,101.365,PASS,True,/,,,هممستكبرن,,سعلهم,,0,0,0.71,0.66,False,False,False,False,PASS,structural: cut between ayah 4 and 5 words
+6,120.635,PASS,True,/,,,قمفسقن,,همذن,,0,0,0.69,0.69,False,False,False,False,PASS,structural: cut between ayah 5 and 6 words
+7,146.025,PASS,True,/,,,لفقهن,,قلنلن,,0,0,0.67,0.67,False,False,False,False,PASS,structural: cut between ayah 6 and 7 words
+8,168.325,PASS,True,/,,,لعلمن,,هذن,,0,0,0.7,0.7,False,False,False,False,PASS,structural: cut between ayah 7 and 8 words
+9,189.82,PASS,True,/,,,همخسرن,,نفقمن,,0,0,0.64,0.63,False,False,False,False,PASS,structural: cut between ayah 8 and 9 words
+10,214.89,PASS,True,/,,,منصلحن,,لنخر,,0,0,0.9,0.74,False,False,False,False,PASS,structural: cut between ayah 9 and 10 words
