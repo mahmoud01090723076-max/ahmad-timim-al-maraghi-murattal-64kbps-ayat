@@ -1,6 +1,6 @@
 boundary,time,status,level,tail,head,moved,note
 0,5.08,PASS,,0.1,-0.1,,"silence -12dB | mawsu_l: no silence before basmala, cut at word edge"
-1,5.17,PASS,-45.3,0.52,3.84,,
+1,9.02,PASS_ACOUSTIC,-45.3,0.52,3.84,madd_end,the file before the cut was a fragment; cut moved to the end of the madd
 2,12.56,PASS,-44.1,0.15,0.15,,
 3,17.0,PASS,-43.0,0.15,0.15,,
 4,21.16,PASS,-42.3,0.15,0.15,,

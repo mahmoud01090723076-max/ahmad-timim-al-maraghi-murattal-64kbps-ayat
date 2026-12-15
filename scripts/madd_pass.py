@@ -109,6 +109,8 @@ def main():
     ap.add_argument("--device", default="cpu")
     ap.add_argument("--bitrate", default="64k")
     ap.add_argument("--radius", type=float, default=RADIUS)
+    ap.add_argument("--fragment-max", type=float, default=1.0,
+                    help="a file before the cut shorter than this is a fragment and the cut moves")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--needs-only", action="store_true",
                     help="only boundaries that look tight: MAWSUL, from_word_end < 0.15, "
@@ -241,7 +243,7 @@ def main():
                 # a quiet frame inside the word is not proof the cut is right: when the
                 # file before it is a fragment, the madd runs on and the cut moves to
                 # the end of the word (036_001 was 0.09 s of «يس»)
-                if float(ay[left].get("duration", 99)) < 1.0:
+                if float(ay[left].get("duration", 99)) < args.fragment_max:
                     # walk forward while the next words still belong to the left ayah:
                     # whisper writes «يس» as two tokens (يا + سيم), and the cut belongs
                     # after the last of them, not after the first
@@ -278,7 +280,7 @@ def main():
                 left_t, right_t = text_of(left), text_of(right)
                 left_last = left_t[-1] if left_t else ""
                 right_first = right_t[0] if right_t else ""
-                tiny_left = float(ay[left].get("duration", 99)) < 1.0
+                tiny_left = float(ay[left].get("duration", 99)) < args.fragment_max
                 belongs_right = any(similar(tk, right_first) for tk in toks)
                 belongs_left = any(similar(tk, left_last) for tk in toks)
                 if tiny_left:
