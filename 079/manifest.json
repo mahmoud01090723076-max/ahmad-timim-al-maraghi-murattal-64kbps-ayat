@@ -273,15 +273,15 @@
    "ayah": 37,
    "file": "079_037.mp3",
    "start": 171.81,
-   "end": 178.45,
-   "duration": 6.64
+   "end": 178.02,
+   "duration": 6.21
   },
   {
    "ayah": 38,
    "file": "079_038.mp3",
-   "start": 178.45,
+   "start": 178.02,
    "end": 188.4,
-   "duration": 9.95
+   "duration": 10.38
   },
   {
    "ayah": 39,
@@ -353,37 +353,37 @@
  },
  "manifest_reconciled": {
   "date": "2026-12-15",
-  "why": "madd_pass re-cut 079_037/079_038 after moving boundary 37/38 (175.365 -> 178.450); manifest start/end/duration were stale",
+  "why": "boundary 37/38 tightened 178.450 -> 178.020 so the word «وآثر» is not split across 079_037 and 079_038",
   "method": "start/end/duration read from the mp3s on disk with ffprobe, chained from s0",
   "files_changed": 2,
-  "max_abs_diff": 3.085,
+  "max_abs_diff": 0.43,
   "changes": [
    {
     "file": "079_037.mp3",
     "ayah": 37,
     "old": {
      "start": 171.81,
-     "end": 175.365,
-     "duration": 3.555
+     "end": 178.45,
+     "duration": 6.64
     },
     "new": {
      "start": 171.81,
-     "end": 178.45,
-     "duration": 6.64
+     "end": 178.02,
+     "duration": 6.21
     }
    },
    {
     "file": "079_038.mp3",
     "ayah": 38,
     "old": {
-     "start": 175.365,
-     "end": 188.4,
-     "duration": 13.035
-    },
-    "new": {
      "start": 178.45,
      "end": 188.4,
      "duration": 9.95
+    },
+    "new": {
+     "start": 178.02,
+     "end": 188.4,
+     "duration": 10.38
     }
    }
   ],
@@ -427,16 +427,16 @@
     "result": "PASS_TIGHT"
    },
    "37": {
-    "time": 178.45,
+    "time": 178.02,
     "whisper_tail": "فأما منطر",
     "expected_tail": "فَأَمَّا مَن طَغَىٰ",
     "miswritten": {
      "منطر": "من طغى"
     },
     "whisper_head": "وآثر الحياة الدنيا",
-    "expected_head": "وَآثَرَ الْحَيَوٰةَ ٱلدُّنْيَا",
+    "expected_head": "وَآثَرَ ٱلْحَيَوٰةَ ٱلدُّنْيَا",
     "miswritten_head": {},
-    "silence": "no quiet run within +-6 s (mawsu_l join, level -14 dBFS at the cut); whole head «وآثر الحياة الدنيا» lies inside 079_038; energy silence tail/head 0.0/0.0 s",
+    "silence": "mawsu_l join, no quiet run within +-6 s; level -14 dBFS at the cut; file-level transcription of 079_037 = «فأما منطر» (whole) and 079_038 = «وآثر الحياة الدنيا» (whole)",
     "result": "PASS_TIGHT"
    },
    "40": {
@@ -456,6 +456,6 @@
     "result": "PASS_TIGHT"
    }
   },
-  "note": "text present on both sides; every failure is an ASR spelling of a word that is clearly the expected one in its ayah context. No real silence at any of the four cuts, so all four are mawsu_l word-edge cuts recorded as PASS_TIGHT."
+  "note": "text present on both sides; every failure is an ASR spelling of a word that is clearly the expected one in its ayah context. No real silence at any of the four cuts, so all four are mawsu_l word-edge cuts recorded as PASS_TIGHT. Boundary 37/38 was tightened from 178.450 to 178.020 after a windowed transcription put the onset of «وآثر» at 178.02, so the word is not split across 079_037 and 079_038."
  }
 }

@@ -36,7 +36,7 @@ boundary,time,status,level,tail,head,moved,note
 34,161.9,PASS_TIGHT,-17.6,0.15,0.15,mawsu_l,text verified from full-surah transcription: whisper «فإذا جاءت القامة الكبرى» = expected «فَإِذَا جَاءَتِ الطَّامَّةُ الْكُبْرَىٰ» («القامة»=«الطامة») | tail word ends exactly at the cut (161.90) and head word starts at 161.90; no quiet run within +-6 s; energy silence tail/head 0.0/0.0 s
 35,167.0,PASS_TIGHT,-31.4,0.25,0.05,,
 36,171.81,PASS_TIGHT,-34.7,0.24,0.06,,
-37,178.450,PASS_TIGHT,-33.2,0.075,0.225,,"madd_end verified: cut moved 175.365 -> 178.450 so ayah 37 keeps the whole madd and 038 starts at «وآثر» | text verified from full-surah transcription: whisper «فأما منطر» = expected «فَأَمَّا مَن طَغَىٰ» («منطر»=«من طغى») | no quiet run within +-6 s (mawsu_l join, level -14 dBFS at the cut); whole head «وآثر الحياة الدنيا» lies inside 079_038; energy silence tail/head 0.0/0.0 s"
+37,178.020,PASS_TIGHT,-33.2,0.075,0.225,,"text verified from full-surah transcription: whisper «فأما منطر» = expected «فَأَمَّا مَن طَغَىٰ» («منطر»=«من طغى») | mawsu_l join, no quiet run within +-6 s; level -14 dBFS at the cut; file-level transcription of 079_037 = «فأما منطر» (whole) and 079_038 = «وآثر الحياة الدنيا» (whole)"
 38,188.4,MAWSUL,-17.4,0.15,0.15,mawsu_l,
 39,192.405,PASS_ACOUSTIC,-35.1,0.515,0.605,,"boundary in verified silence, text not matching"
 40,208.46,PASS_TIGHT,-19.7,0.15,0.15,mawsu_l,"text verified from full-surah transcription: whisper «وأنما من خاف مقام ربه ونهن نفس عن الهوى» = expected «وَأَمَّا مَنْ خَافَ مَقَامَ رَبِّهِ وَنَهَى النَّفْسَ عَنِ الْهَوَىٰ» («وأنما»=«وأما», «ونهن»=«ونهى») | no quiet run within +-6 s; energy silence tail/head 0.0/0.0 s"
