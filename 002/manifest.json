@@ -1406,9 +1406,9 @@
   {
    "ayah": 199,
    "file": "002_199.mp3",
-   "start": 5569.325,
+   "start": 5574.65,
    "end": 5596.095,
-   "duration": 26.77
+   "duration": 21.445
   },
   {
    "ayah": 200,
@@ -2020,7 +2020,7 @@
    "duration": 60.115
   }
  ],
- "total_duration": 8719.629,
+ "total_duration": 8714.304,
  "source_duration": 8719.62,
  "gap_audit": {
   "filled": [
@@ -2072,5 +2072,15 @@
   "files": 1,
   "trimmed_seconds": 1.02,
   "total_duration": 8719.629
- }
+ },
+ "noise_removed": [
+  {
+   "file": "002_199.mp3",
+   "master_from": 5569.325,
+   "master_to": 5574.65,
+   "removed_s": 5.325,
+   "kind": "technical tone",
+   "detail": "sustained 512/538 Hz tone, no speech; verified by cross-correlation (no match anywhere in the surah) and by spectrum (94.6% of energy 500-2000 Hz, nothing above 4 kHz, steady envelope)"
+  }
+ ]
 }
