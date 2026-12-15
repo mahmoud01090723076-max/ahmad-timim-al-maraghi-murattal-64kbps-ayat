@@ -50,7 +50,7 @@ SILENCE_OK = 0.15
 LEAK_SIM = 0.85
 BASMALA = ["بسم", "الله", "الرحمن", "الرحيم"]
 STATUSES = ("PASS", "PASS_TIGHT", "PASS_ACOUSTIC", "MAWSUL", "PASS_MAWSUL_HEAD",
-            "TAIL_CUT", "REVIEW")
+            "TAIL_CUT", "REVIEW", "unverified_inside_gap")
 MARGIN = 0.15
 FIELDS = ["boundary", "time", "align_status", "structural", "window", "tail_text", "head_text",
           "tail_skel_exp", "tail_skel_asr", "head_skel_exp", "head_skel_asr",
@@ -115,6 +115,30 @@ def join_disjoint_letters(tokens):
         return [w[2] for w in mufassal.map_words(fake)]
     except Exception:
         return tokens
+
+
+_WORDS_CACHE = {}
+
+
+def asr_gap_at(out_dir, t, min_gap=2.5):
+    """The ASR gap a cut point sits inside, or None.
+
+    The structural test only asks whether the cut lies between the last word of one
+    ayah and the first word of the next, and both of those can straddle a stretch the
+    transcription never heard. A cut inside such a gap is unverified, not PASS.
+    """
+    path = os.path.join(out_dir, "words.json")
+    if not os.path.exists(path):
+        return None
+    if path not in _WORDS_CACHE:
+        _WORDS_CACHE[path] = sorted(json.load(open(path, encoding="utf-8"))["words"],
+                                    key=lambda x: float(x[0]))
+    w = _WORDS_CACHE[path]
+    for i in range(len(w) - 1):
+        a, b = float(w[i][1]), float(w[i + 1][0])
+        if b - a >= min_gap and a - 0.05 <= t <= b + 0.05:
+            return (round(b - a, 2), round(a, 2), round(b, 2))
+    return None
 
 
 def present(tokens, word):
@@ -282,9 +306,39 @@ def check(surah, audio_dir, text_path, out_dir, model_name, compute, device, res
         tail_ok = head_ok = False
         text_ok = False
         if structural:
-            # the cut sits between the two ayahs' own words: structure decides
-            result = "PASS" if min(sil_tail, sil_head) >= SILENCE_OK else "MAWSUL"
-            note = "structural: cut between ayah %d and %d words" % (b - 1, b)
+            # the cut sits between the two ayahs' own words: structure decides,
+            # unless it sits inside a stretch the transcription never heard
+            gap = asr_gap_at(out_dir, t)
+            if gap is not None:
+                # the structural test only passed because the words around the cut are
+                # missing from the transcript: check the audio's text on both sides
+                tail, wt = side(transcribe, master, t, forward=False)
+                head, wh = side(transcribe, master, t, forward=True)
+                tail = join_disjoint_letters(tail)
+                head = join_disjoint_letters(head)
+                tail_hits = [present(tail, w) for w in need_tail]
+                head_hits = [present(head, w) for w in need_head]
+                tail_ok = all(h[0] for h in tail_hits)
+                head_ok = all(h[0] for h in head_hits)
+                leak_tail = leaked(tail, next_words[0])
+                leak_head = leaked(head, prev_words[-1])
+                text_ok = tail_ok and head_ok and not leak_tail and not leak_head
+                if text_ok:
+                    result = "PASS"
+                    note = ("inside a %.2fs ASR gap (%.2f-%.2f); text check matched both sides"
+                            % gap)
+                elif min(sil_tail, sil_head) >= SILENCE_OK:
+                    result = "PASS_ACOUSTIC"
+                    note = ("inside a %.2fs ASR gap (%.2f-%.2f); text not matching but the cut"
+                            " sits in verified silence" % gap)
+                else:
+                    result = "unverified_inside_gap"
+                    note = ("inside a %.2fs ASR gap (%.2f-%.2f) and the text check failed:"
+                            " tail_ok=%s head_ok=%s leak_tail=%s leak_head=%s"
+                            % (gap + (tail_ok, head_ok, leak_tail, leak_head)))
+            else:
+                result = "PASS" if min(sil_tail, sil_head) >= SILENCE_OK else "MAWSUL"
+                note = "structural: cut between ayah %d and %d words" % (b - 1, b)
         else:
             tail, wt = side(transcribe, master, t, forward=False, limit=(t if b == 0 else None))
             head, wh = side(transcribe, master, t, forward=True)
@@ -327,42 +381,94 @@ def check(surah, audio_dir, text_path, out_dir, model_name, compute, device, res
         verdict.append({"boundary": b, "result": result})
 
     # Boundary 0 is never judged by the ASR: the surahs that open with disjoint
-    # letters have no words there («الف لام را تلك» is not «الر تلك»), and the cut
-    # from the basmala to the letters is a mawsu_l with no silence to fall back on.
-    # Judge it on the audio instead: the basmala file must carry the whole basmala,
-    # no long silence may sit on the cut, and the next boundary must pass normally.
+    # letters have no words there («الف لام را تلك» is not «الر تلك»). Judge it on
+    # the audio: the basmala file must carry the whole basmala, the cut must be in
+    # silence on both sides with the long pause on one side only, and the next
+    # boundary must pass normally. When the letters run straight on from the basmala
+    # (no silence at all) the proof is instead that speech touches the cut on both
+    # sides and the first ayah file is a real file, not a fragment.
     if out_rows and out_rows[0]["boundary"] == 0 and out_rows[0]["result"] == "REVIEW":
         row0 = out_rows[0]
-        bpath = os.path.join(out_dir, "%03d_000.mp3" % surah)
+        st = float(row0["sil_tail"] or 0)
+        sh = float(row0["sil_head"] or 0)
+        nxt = out_rows[1]["result"] if len(out_rows) > 1 else "missing"
+        next_ok = nxt in ("OK", "PASS", "MAWSUL", "PASS_ACOUSTIC")
         bsim, bok = "", False
+        bpath = os.path.join(out_dir, "%03d_000.mp3" % surah)
         if os.path.exists(bpath):
             btoks = checks.normalize(transcribe(bpath))
             hits = [present(btoks, w) for w in BASMALA]
             bsim = round(min([h[1] for h in hits] or [0.0]), 3)
             bok = all(h[0] for h in hits)
-        sil_max = round(max(float(row0["sil_tail"] or 0), float(row0["sil_head"] or 0)), 3)
-        nxt = out_rows[1]["result"] if len(out_rows) > 1 else "missing"
         row0["basmala_sim"] = bsim
-        row0["sil_max"] = sil_max
+        row0["sil_max"] = round(max(st, sh), 3)
         row0["next_result"] = nxt
-        if bok and sil_max < 0.6 and nxt in ("OK", "PASS", "MAWSUL", "PASS_ACOUSTIC"):
+        base = bok and bsim >= 0.9 and next_ok
+        if base and st > 0.001 and sh > 0.001 and min(st, sh) < 0.60:
             row0["result"] = "PASS_MAWSUL_HEAD"
-            row0["note"] = ("boundary 0 judged on audio: basmala file round-trip %.2f,"
-                            " longest silence on the cut %.2fs, next boundary %s"
-                            % (bsim, sil_max, nxt))
+            row0["note"] = ("boundary 0 judged on audio: basmala %.2f, silence left %.2fs right"
+                            " %.2fs, next boundary %s" % (bsim, st, sh, nxt))
+        elif base and st <= 0.001 and sh <= 0.001:
+            f0 = os.path.join(out_dir, "%03d_000.mp3" % surah)
+            f1 = os.path.join(out_dir, "%03d_001.mp3" % surah)
+            tail_speech = head_speech = False
+            dur1 = 0.0
+            if os.path.exists(f0) and os.path.exists(f1):
+                def duration_of(path):
+                    try:
+                        import subprocess as _sp
+                        out = _sp.run(["ffprobe", "-v", "error", "-show_entries",
+                                       "format=duration", "-of", "csv=p=0", path],
+                                      capture_output=True, text=True).stdout.strip()
+                        return float(out or 0)
+                    except Exception:
+                        return 0.0
+
+                def speech_in(path, a, b):
+                    x = checks.decode_pcm(path)
+                    db = checks.frame_db(x)
+                    thr = checks.silence_threshold(db)
+                    i0 = int(a * 1000 / checks.FRAME_MS)
+                    i1 = min(len(db), int(b * 1000 / checks.FRAME_MS))
+                    if i1 <= i0:
+                        return False
+                    return float((db[i0:i1] > thr).sum()) * checks.FRAME_MS / 1000.0 >= 0.10
+
+                d0 = duration_of(f0)
+                dur1 = duration_of(f1)
+                tail_speech = speech_in(f0, max(0.0, d0 - 0.30), d0) if d0 else False
+                head_speech = speech_in(f1, 0.0, 0.30)
+            if tail_speech and head_speech and dur1 >= 3.0:
+                row0["result"] = "PASS_MAWSUL_HEAD_JOINED"
+                row0["note"] = ("boundary 0 joined: basmala %.2f, speech at the end of 000 and"
+                                " the start of 001, ayah 1 file %.2fs" % (bsim, dur1))
+            else:
+                row0["note"] = ("boundary 0 joined but unproven: speech at end of 000=%s,"
+                                " speech at start of 001=%s, ayah 1 file %.2fs"
+                                % (tail_speech, head_speech, dur1))
         else:
-            row0["note"] = ("boundary 0 stays REVIEW: basmala file %s (%.2f), silence on the"
-                            " cut %.2fs, next boundary %s"
-                            % ("ok" if bok else "failed", bsim or 0.0, sil_max, nxt))
+            failed = []
+            if not (bok and bsim >= 0.9):
+                failed.append("basmala<0.9")
+            if not next_ok:
+                failed.append("next boundary %s" % nxt)
+            if st > 0.001 and sh > 0.001 and min(st, sh) >= 0.60:
+                failed.append("pause split across the two files")
+            if st <= 0.001 or sh <= 0.001:
+                failed.append("no silence at the cut but not a clean join")
+            row0["note"] = ("boundary 0 stays REVIEW: basmala %.2f, silence left %.2fs right"
+                            " %.2fs, next boundary %s, failed: %s"
+                            % (bsim or 0.0, st, sh, nxt, ", ".join(failed) or "none"))
 
     with open(os.path.join(out_dir, "roundtrip.csv"), "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=FIELDS)
         w.writeheader()
         for r in out_rows:
             w.writerow({k: r.get(k, "") for k in FIELDS})
-    bad = [r["boundary"] for r in out_rows if r["result"] == "REVIEW"]
+    bad = [r["boundary"] for r in out_rows if r["result"] in ("REVIEW", "unverified_inside_gap")]
     checked = [r for r in out_rows if r["result"] in ("OK", "PASS", "MAWSUL", "PASS_ACOUSTIC",
-                                                      "PASS_MAWSUL_HEAD", "REVIEW")]
+                                                      "PASS_MAWSUL_HEAD", "REVIEW",
+                                                      "unverified_inside_gap")]
     summary = {"surah": surah, "boundaries": len(checked), "ok": len(checked) - len(bad),
                "review": bad, "passed": not bad and bool(checked),
                "window": WINDOW, "fallback": FALLBACK}
