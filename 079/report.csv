@@ -36,7 +36,7 @@ boundary,time,status,level,tail,head,moved,note
 34,161.9,MAWSUL,-17.6,0.15,0.15,mawsu_l,
 35,167.0,PASS_TIGHT,-31.4,0.25,0.05,,
 36,171.81,PASS_TIGHT,-34.7,0.24,0.06,,
-37,175.365,PASS_TIGHT,-33.2,0.075,0.225,,
+37,178.450,PASS_ACOUSTIC,-33.2,0.075,0.225,,madd_end verified: cut moved 175.365 -> 178.450 so ayah 37 keeps the whole madd and 038 starts at «وآثر»
 38,188.4,MAWSUL,-17.4,0.15,0.15,mawsu_l,
 39,192.405,PASS,-35.1,0.515,0.605,,
 40,208.46,MAWSUL,-19.7,0.15,0.15,mawsu_l,
