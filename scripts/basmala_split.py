@@ -307,8 +307,16 @@ def main():
     # the gap after «الرحيم» is measured on the master, not bounded by the next
     # ASR word: whisper sometimes puts the next word's start before this word's end,
     # which left an empty window and pushed the cut into the madd
+    # the gap after «الرحيم» is bounded by where ayah 1 actually starts: a 2 s window
+    # ran past a short first ayah and put the basmala/ayah-1 cut in the next gap
+    # (surah 93: ayah 1 is one word, so the window reached the ayah 1/2 gap at 5.02)
+    limit = rahim_end + 2.0
+    if j + 1 < len(words):
+        limit = min(limit, max(rahim_end + 0.30, words[j + 1][0] + 0.15))
     b1, b1_status, b1_note = None, "PASS", "silence -12dB"
-    for span in (2.0, 3.0):
+    for span in (limit - rahim_end, 3.0):
+        if span <= 0:
+            continue
         b1 = silence_cut(db, thr, rahim_end, rahim_end + span, "start")
         if b1 is not None:
             break
@@ -317,6 +325,9 @@ def main():
         b1_status = "REVIEW"
         b1_note = "no real silence within 3s after the basmala, needs a human"
 
+    if b1 >= dur1 - 0.05:
+        sys.exit("surah %d: the basmala/ayah-1 cut %.3f would leave ayah 1 empty "
+                 "(its boundary is %.3f), needs a human" % (args.surah, b1, dur1))
     print("surah %d: basmala words %d..%d  s0=%.3f (%s)  b1=%.3f (%s)  ayah1 end=%.3f"
           % (args.surah, i, j, s0, s0_note, b1, b1_note, dur1), flush=True)
 
