@@ -1,0 +1,129 @@
+#!/usr/bin/env python3
+"""
+Re-place the boundaries of an already built surah, without transcribing it again.
+
+align_surah.py writes words.json (the ASR words with their spans) next to the cut
+files. With that file this script re-runs the alignment and the boundary rule and
+re-cuts only the files whose edges move, so a surah built before a boundary fix
+does not have to be rebuilt from the audio.
+
+The rule is the one in align_surah.place_boundary: a cut may only sit between the
+last word of the ayah before and the first word of the ayah after, the widest
+silence inside that stretch wins, and with no silence the boundary is MAWSUL.
+
+    python3 scripts/boundary_fix.py --surah 88 --audio J --text uthmani.json --out out/088
+    python3 scripts/boundary_fix.py --surah 88 ... --dry-run
+
+Run it after align_surah.py, before basmala_split.py and round_trip_check.py.
+"""
+
+import argparse
+import csv
+import json
+import os
+import subprocess
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+import align_surah as A
+import checks
+
+
+def cut_file(src, out_path, start, end, bitrate):
+    subprocess.run(["ffmpeg", "-v", "quiet", "-y", "-ss", f"{start:.3f}",
+                    "-t", f"{end - start:.3f}", "-i", src, "-ac", "1", "-ar", "44100",
+                    "-c:a", "libmp3lame", "-b:a", bitrate, out_path], check=True)
+    return float(subprocess.run(["ffprobe", "-v", "quiet", "-show_entries", "format=duration",
+                                 "-of", "csv=p=0", out_path],
+                                capture_output=True, text=True).stdout.strip() or 0)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--surah", type=int, required=True)
+    ap.add_argument("--audio", required=True)
+    ap.add_argument("--text", default="/data/quran/uthmani.json")
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--bitrate", default="64k")
+    ap.add_argument("--dry-run", action="store_true")
+    args = ap.parse_args()
+
+    src = os.path.join(args.audio, "%03d.mp3" % args.surah)
+    man_path = os.path.join(args.out, "manifest.json")
+    words_path = os.path.join(args.out, "words.json")
+    rep_path = os.path.join(args.out, "report.csv")
+    for p in (src, man_path, words_path):
+        if not os.path.exists(p):
+            sys.exit("missing: %s (words.json comes from align_surah.py)" % p)
+
+    manifest = json.load(open(man_path, encoding="utf-8"))
+    ay = manifest["ayahs"]
+    if int(ay[0].get("ayah", 1)) == 0:
+        sys.exit("surah %d: basmala file already split out; run this before basmala_split" % args.surah)
+    words = json.load(open(words_path, encoding="utf-8"))["words"]
+    ayahs, _ = A.load_text(args.text, args.surah)
+
+    verse_tokens, verse_owner = [], []
+    for vi, text in enumerate(ayahs):
+        toks = checks.normalize(text)
+        verse_tokens += toks
+        verse_owner += [vi] * len(toks)
+    bounds, first, last = A.build_boundaries(words, verse_tokens, verse_owner)
+
+    x = checks.decode_pcm(src)
+    db = checks.frame_db(x)
+    thr = checks.silence_threshold(db)
+
+    rows = []
+    if os.path.exists(rep_path):
+        rows = list(csv.DictReader(open(rep_path, newline="", encoding="utf-8")))
+    by_boundary = {str(r.get("boundary")): r for r in rows}
+
+    moved = 0
+    for k in range(1, len(ay)):
+        if (k - 1) in last and k in first:
+            lo = words[last[k - 1]][1]
+            hi = words[first[k]][0]
+        else:
+            lo = hi = bounds[k]
+        t, status, detail = A.place_boundary(db, thr, lo, hi)
+        old = ay[k]["start"]
+        if abs(t - old) < 0.005:
+            continue
+        print("  boundary %d %.3f -> %.3f (%s)" % (k, old, t, status), flush=True)
+        moved += 1
+        if args.dry_run:
+            continue
+        d0 = cut_file(src, os.path.join(args.out, ay[k - 1]["file"]),
+                      ay[k - 1]["start"], t, args.bitrate)
+        d1 = cut_file(src, os.path.join(args.out, ay[k]["file"]), t, ay[k]["end"], args.bitrate)
+        ay[k - 1].update(end=round(t, 3), duration=round(d0, 3))
+        ay[k].update(start=round(t, 3), duration=round(d1, 3))
+        row = by_boundary.get(str(k))
+        if row is not None:
+            row.update(time=t, status=status, level=detail.get("level", ""),
+                       tail=detail.get("tail", ""), head=detail.get("head", ""),
+                       moved="boundary_fix", note=detail.get("note", ""))
+
+    if args.dry_run:
+        print("surah %d: %d boundary(ies) would move" % (args.surah, moved))
+        return
+    if not moved:
+        print("surah %d: every boundary already sits between its two words" % args.surah)
+        return
+
+    manifest["total_duration"] = round(sum(a["duration"] for a in ay), 3)
+    manifest["source_duration"] = round(ay[-1]["end"] - ay[0]["start"], 3)
+    json.dump(manifest, open(man_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    if rows:
+        with open(rep_path, "w", newline="", encoding="utf-8") as fh:
+            w = csv.DictWriter(fh, fieldnames=list(rows[0].keys()))
+            w.writeheader()
+            w.writerows(rows)
+    print("surah %d: %d boundary(ies) moved, total %.3fs = last end - start %.3fs"
+          % (args.surah, moved, manifest["total_duration"], manifest["source_duration"]))
+
+
+if __name__ == "__main__":
+    main()
