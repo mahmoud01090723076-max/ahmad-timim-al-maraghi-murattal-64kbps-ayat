@@ -148,6 +148,12 @@ def main():
     manifest = json.load(open(man_path, encoding="utf-8"))
     ay = manifest["ayahs"]
     rows = list(csv.DictReader(open(rep_path, newline="", encoding="utf-8")))
+    # Pinned boundaries are hand-chosen in pinned_boundaries.json; this pass must not
+    # move them, or the pin would not survive a re-run.
+    pins = set()
+    pin_path = os.path.join(args.out, "pinned_boundaries.json")
+    if os.path.exists(pin_path):
+        pins = {int(k) for k in json.load(open(pin_path, encoding="utf-8"))}
     offset = 1 if int(ay[0].get("ayah", 1)) == 0 else 0
     texts, _ = A.load_text(args.text, args.surah)
     texts = [checks.normalize(t) for t in texts]
@@ -171,6 +177,8 @@ def main():
     def wanted(r):
         if not str(r.get("boundary", "")).isdigit():
             return False
+        if int(r["boundary"]) in pins:
+            return False
         if args.boundaries:
             return str(r["boundary"]) in [b.strip() for b in args.boundaries.split(",")]
         if not args.needs_only:
@@ -186,9 +194,9 @@ def main():
         return False
 
     todo = [r for r in rows if wanted(r) and str(r["boundary"]) not in done]
-    print("surah %d: %d boundaries, %d selected, %d already decided, %d to check"
+    print("surah %d: %d boundaries, %d selected, %d already decided, %d to check, %d pinned"
           % (args.surah, len([r for r in rows if str(r.get("boundary", "")).isdigit()]),
-             len([r for r in rows if wanted(r)]), len(done), len(todo)), flush=True)
+             len([r for r in rows if wanted(r)]), len(done), len(todo), len(pins)), flush=True)
 
     model = None
     log = []

@@ -98,6 +98,26 @@ def main():
     for i in range(1, len(edges)):
         edges[i] = max(edges[i], edges[i - 1] + 0.05)
 
+    # Pinned boundaries: a hand-chosen cut in <out>/pinned_boundaries.json wins over
+    # the automatic placement, and every re-run reproduces it exactly.
+    pin_path = os.path.join(args.out, "pinned_boundaries.json")
+    pins = {}
+    if os.path.exists(pin_path):
+        pins = json.load(open(pin_path, encoding="utf-8"))
+    for key in sorted(pins, key=int):
+        k = int(key)
+        if not (1 <= k < len(edges) - 1):
+            sys.exit("surah %d: pinned boundary %d is out of range" % (args.surah, k))
+        t = round(float(pins[key]["time"]), 3)
+        if not (edges[k - 1] + 0.05 <= t <= edges[k + 1] - 0.05):
+            sys.exit("surah %d: pinned boundary %d at %.3f breaks the edge order (%.3f..%.3f)"
+                     % (args.surah, k, t, edges[k - 1], edges[k + 1]))
+        edges[k] = t
+        statuses[k] = "PINNED"
+    if pins:
+        print("surah %d: %d pinned boundary(ies) from pinned_boundaries.json"
+              % (args.surah, len(pins)), flush=True)
+
     for i in range(len(ay)):
         if edges[i + 1] - edges[i] <= 0.02:
             sys.exit("surah %d: ayah %d would be %.3fs long (edges %.3f-%.3f), refusing"
@@ -109,6 +129,11 @@ def main():
         old = ay[k]["start"]
         status = statuses.get(k, "PASS")
         if abs(t - old) < 0.005:
+            if str(k) in pins:
+                row = by_boundary.get(str(k))
+                if row is not None:
+                    row.update(time=t, status="PINNED", moved="boundary_fix",
+                               note=pins[str(k)].get("reason", "pinned"))
             continue
         print("  boundary %d %.3f -> %.3f (%s)" % (k, old, t, status), flush=True)
         moved += 1
@@ -123,7 +148,8 @@ def main():
         if row is not None:
             row.update(time=t, status=status, moved="boundary_fix")
             if "note" in row:
-                row["note"] = "edges rebuilt from words.json"
+                row["note"] = (pins[str(k)].get("reason", "pinned")
+                               if str(k) in pins else "edges rebuilt from words.json")
 
     if args.dry_run:
         print("surah %d: %d boundary(ies) would move" % (args.surah, moved))
