@@ -941,5 +941,11 @@
   "seconds": 0.56,
   "kind": "extend",
   "text": ""
+ },
+ "boundary_audit": {
+  "zero_length_tokens": 43,
+  "cleaned_words": 2053,
+  "max_boundary_shift_s": 0.0,
+  "note": "audited: no zero-length or duplicate token sits in any boundary gap, so no boundary moves"
  }
 }

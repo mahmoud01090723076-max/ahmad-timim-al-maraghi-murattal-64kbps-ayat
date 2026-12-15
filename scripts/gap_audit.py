@@ -122,6 +122,24 @@ def clean_words(words, tol=0.03):
     return kept
 
 
+def gap_window(src, a, b, basmala_end=0.0):
+    """Re-transcribe a gap's window, falling back past the basmala.
+
+    On the surahs that open with disjoint letters a window that starts at 0 comes
+    back empty: whisper loses the stretched madd («الر», «حم»). The same window
+    started after the basmala returns the ayah: surah 14 gave 0 words from [0, 45]
+    and 16 words from 5 s.
+    """
+    w0 = max(0.0, a - WINDOW_CONTEXT)
+    new = transcribe_window(src, w0, (b + WINDOW_CONTEXT) - w0)
+    if not new and w0 == 0.0 and basmala_end > 0.5 and basmala_end + 0.2 < b + WINDOW_CONTEXT:
+        s2 = basmala_end + 0.2
+        print("     window from 0 came back empty, retrying from %.2fs (after the basmala)"
+              % s2, flush=True)
+        new = transcribe_window(src, s2, (b + WINDOW_CONTEXT) - s2)
+    return new
+
+
 def merge_keep_old(old_words, new_words, tol=0.03):
     """Add the recovered words to the old list without ever dropping an old word.
 
@@ -176,6 +194,11 @@ def main():
     words = clean_words(raw_words)
     man_path = os.path.join(args.out, "manifest.json")
     manifest = json.load(open(man_path, encoding="utf-8")) if os.path.exists(man_path) else None
+    basmala_end = 0.0
+    if manifest:
+        for _x in manifest.get("ayahs", []):
+            if _x.get("ayah") == 0:
+                basmala_end = float(_x["end"])
     words.sort(key=lambda w: w[0])
     n_before = len(words)
 
@@ -211,8 +234,7 @@ def main():
         # the rest were reported as REVIEW without ever being tried.
         added_this_round = 0
         for i, a, b, sp in gaps:
-            w0 = max(0.0, a - WINDOW_CONTEXT)
-            new = transcribe_window(src, w0, (b + WINDOW_CONTEXT) - w0)
+            new = gap_window(src, a, b, basmala_end)
             fresh = list(new)
             print("  gap %.2f-%.2f (%.1fs speech): %d word(s) in the window: %s"
                   % (a, b, sp, len(fresh), " ".join(x[2].strip() for x in fresh)[:70]), flush=True)
@@ -243,8 +265,7 @@ def main():
         if end_rec - last_end > args.max_gap and (round(last_end, 2), round(end_rec, 2)) not in done:
             sp = speech_seconds(src, last_end, end_rec)
             if sp >= MIN_SPEECH_S:
-                w0 = max(0.0, last_end - WINDOW_CONTEXT)
-                new = transcribe_window(src, w0, end_rec + WINDOW_CONTEXT - w0)
+                new = gap_window(src, last_end, end_rec, basmala_end)
                 fresh = list(new)
                 print("  tail gap %.2f-%.2f (%.1fs speech): %d word(s) in the window: %s"
                       % (last_end, end_rec, sp, len(fresh),

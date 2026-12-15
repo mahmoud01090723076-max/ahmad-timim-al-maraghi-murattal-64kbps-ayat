@@ -1,0 +1,21 @@
+boundary,time,align_status,structural,window,tail_text,head_text,tail_skel_exp,tail_skel_asr,head_skel_exp,head_skel_asr,tail_sim,head_sim,sil_tail,sil_head,tail_ok,head_ok,leak_tail,leak_head,result,note
+0,3.62,PASS,False,3.62/4.0,بسم الله الرحمن الرحيم,يا ايها المزم,رحمنرحم,بسملهرحمنرحم,همزمل,همزم,1.0,1.0,0.17,0.82,True,True,False,False,OK,text matches
+1,10.98,MAWSUL,True,/,,,همزمل,,قمل,,0,0,0.0,0.0,False,False,False,False,MAWSUL,structural: cut between ayah 0 and 1 words
+2,15.26,PASS,True,/,,,لقل,,نصفه,,0,0,0.36,0.35,False,False,False,False,PASS,structural: cut between ayah 1 and 2 words
+3,20.3,PASS,True,/,,,منهقل,,زد,,0,0,0.18,0.17,False,False,False,False,PASS,structural: cut between ayah 2 and 3 words
+4,25.95,PASS,True,/,,,قرنترتل,,نسنلق,,0,0,0.39,0.38,False,False,False,False,PASS,structural: cut between ayah 3 and 4 words
+5,32.545,PASS,True,/,,,قلثقل,,ننشه,,0,0,0.46,0.46,False,False,False,False,PASS,structural: cut between ayah 4 and 5 words
+6,41.505,PASS,True,/,,,قمقل,,نلك,,0,0,0.37,0.37,False,False,False,False,PASS,structural: cut between ayah 5 and 6 words
+7,48.605,PASS,True,/,,,سبحطل,,ذكرسم,,0,0,0.24,0.24,False,False,False,False,PASS,structural: cut between ayah 6 and 7 words
+8,54.2,MAWSUL,True,/,,,هتبتل,,ربمشرق,,0,0,0.0,0.0,False,False,False,False,MAWSUL,structural: cut between ayah 7 and 8 words
+9,64.06,PASS,True,/,,,فتخذهكل,,صبرعل,,0,0,0.1,0.73,False,False,False,False,MAWSUL,structural: cut between ayah 8 and 9 words
+10,71.88,MAWSUL,True,/,,,هجرجمل,,ذرنلمكذبن,,0,0,0.0,0.0,False,False,False,False,MAWSUL,structural: cut between ayah 9 and 10 words
+11,80.875,PASS,True,/,,,مهلهمقل,,نلدن,,0,0,0.52,0.52,False,False,False,False,PASS,structural: cut between ayah 10 and 11 words
+12,94.72,MAWSUL,True,/,,,نكلجحم,,طعمذ,,0,0,0.0,0.0,False,False,False,False,MAWSUL,structural: cut between ayah 11 and 12 words
+13,102.25,PASS,True,/,,,عذبم,,مترجف,,0,0,0.48,0.47,False,False,False,False,PASS,structural: cut between ayah 12 and 13 words
+14,111.92,PASS,True,/,,,كثبمهل,,نرسلن,,0,0,0.39,0.38,False,False,False,False,PASS,structural: cut between ayah 13 and 14 words
+15,122.98,MAWSUL,True,/,,,فرعنرسل,,فعصفرعن,,0,0,0.0,0.0,False,False,False,False,MAWSUL,structural: cut between ayah 14 and 15 words
+16,134.085,PASS,True,/,,,خذبل,,فكفتقن,,0,0,0.46,0.46,False,False,False,False,PASS,structural: cut between ayah 15 and 16 words
+17,143.675,PASS,True,/,,,لدنشب,,سممنفطر,,0,0,0.19,0.19,False,False,False,False,PASS,structural: cut between ayah 16 and 17 words
+18,154.29,PASS,True,/,,,عدهمفعل,,نهذه,,0,0,0.46,0.45,False,False,False,False,PASS,structural: cut between ayah 17 and 18 words
+19,166.755,PASS,True,/,,,ربهسبل,,نربك,,0,0,0.75,0.75,False,False,False,False,PASS,structural: cut between ayah 18 and 19 words
