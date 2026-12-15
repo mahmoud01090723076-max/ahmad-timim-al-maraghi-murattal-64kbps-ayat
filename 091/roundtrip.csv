@@ -1,0 +1,17 @@
+boundary,time,align_status,structural,window,tail_text,head_text,tail_skel_exp,tail_skel_asr,head_skel_exp,head_skel_asr,tail_sim,head_sim,sil_tail,sil_head,tail_ok,head_ok,leak_tail,leak_head,result,note
+0,4.34,PASS,False,4.0/4.0,بسم الله الرحمن الرحيم,والشمس وضحاها والقمر,رحمنرحم,بسملهرحمنرحم,لشمسضحه,لشمسضحهلقمر,1.0,1.0,0.48,0.22,True,True,False,False,OK,text matches
+1,6.99,PASS,True,/,,,لشمسضحه,,لقمرذ,,0,0,0.17,0.36,False,False,False,False,PASS,structural: cut between ayah 0 and 1 words
+2,10.285,PASS_TIGHT,True,/,,,ذتله,,لنهرذ,,0,0,0.07,0.21,False,False,False,False,MAWSUL,structural: cut between ayah 1 and 2 words
+3,14.05,PASS,True,/,,,ذجله,,لذ,,0,0,0.11,0.42,False,False,False,False,MAWSUL,structural: cut between ayah 2 and 3 words
+4,17.58,PASS_TIGHT,True,/,,,ذغشه,,لسمم,,0,0,0.06,0.05,False,False,False,False,MAWSUL,structural: cut between ayah 3 and 4 words
+5,22.2,MAWSUL,True,/,,,مبنه,,لرضم,,0,0,0.0,0.0,False,False,False,False,MAWSUL,structural: cut between ayah 4 and 5 words
+6,24.93,MAWSUL,True,/,,,مطحه,,نفسم,,0,0,0.0,0.0,False,False,False,False,MAWSUL,structural: cut between ayah 5 and 6 words
+7,29.3,MAWSUL,True,/,,,مسه,,فلهمهفجره,,0,0,0.0,0.0,False,False,False,False,MAWSUL,structural: cut between ayah 6 and 7 words
+8,33.92,MAWSUL,True,/,,,فجرهتقه,,قدفلح,,0,0,0.0,0.0,False,False,False,False,MAWSUL,structural: cut between ayah 7 and 8 words
+9,38.55,PASS,True,/,,,منزكه,,قدخب,,0,0,0.21,0.25,False,False,False,False,PASS,structural: cut between ayah 8 and 9 words
+10,41.82,MAWSUL,True,/,,,مندسه,,كذبتثمد,,0,0,0.0,0.0,False,False,False,False,MAWSUL,structural: cut between ayah 9 and 10 words
+11,45.99,PASS_TIGHT,True,/,,,ثمدبطغه,,ذنبعث,,0,0,0.06,0.05,False,False,False,False,MAWSUL,structural: cut between ayah 10 and 11 words
+12,49.72,MAWSUL,True,/,,,نبعثشقه,,فقللهم,,0,0,0.0,0.0,False,False,False,False,MAWSUL,structural: cut between ayah 11 and 12 words
+13,56.57,PASS,True,/,,,لهسقه,,فكذبهفعقره,,0,0,0.37,0.36,False,False,False,False,PASS,structural: cut between ayah 12 and 13 words
+14,66.02,MAWSUL,True,/,,,بذنبهمفسه,,لخف,,0,0,0.0,0.0,False,False,False,False,MAWSUL,structural: cut between ayah 13 and 14 words
+16,69.51,TAIL_CUT,,,,,,,,,,,,,,,,,TAIL_CUT,end of surah

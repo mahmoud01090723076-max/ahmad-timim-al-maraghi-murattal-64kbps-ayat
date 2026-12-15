@@ -1,0 +1,17 @@
+boundary,time,status,level,tail,head,moved,note
+0,4.34,PASS,,0.1,-0.1,,"silence -12dB | mawsu_l: no silence before basmala, cut at word edge"
+1,6.99,PASS,-32.3,0.8,0.16,,
+2,10.285,PASS_TIGHT,-34.3,0.755,0.065,,
+3,14.05,PASS,-31.7,0.82,0.1,,
+4,17.58,PASS_TIGHT,-34.1,0.93,1.49,,
+5,22.2,MAWSUL,-8.6,0.15,0.15,mawsu_l,
+6,24.93,MAWSUL,-18.1,0.74,0.74,mawsu_l,
+7,29.3,MAWSUL,-13.4,0.15,0.15,mawsu_l,
+8,33.92,MAWSUL,-12.2,0.15,0.15,mawsu_l,
+9,38.55,PASS,-34.5,0.8,0.2,,
+10,41.82,MAWSUL,-12.6,0.15,0.15,mawsu_l,
+11,45.99,PASS_TIGHT,-31.3,1.86,0.14,,
+12,49.72,MAWSUL,-13.9,0.15,0.15,mawsu_l,
+13,56.57,PASS,-36.5,0.9,1.56,,
+14,66.02,MAWSUL,-10.7,0.15,0.15,mawsu_l,
+16,69.51,TAIL_CUT,-28.7,0.06,,69.200 -> 69.510,extended 0.310s of tail
