@@ -1,0 +1,11 @@
+boundary,time,align_status,structural,window,tail_text,head_text,tail_skel_exp,tail_skel_asr,head_skel_exp,head_skel_asr,tail_sim,head_sim,sil_tail,sil_head,tail_ok,head_ok,leak_tail,leak_head,result,note
+0,3.42,PASS,False,3.42/4.0,بسم الله الرحمن الرحيم,وين لكله مزه اللمزه,رحمنرحم,بسملهرحمنرحم,للكل,نلكلهمزهلمزه,1.0,1.0,0.0,0.0,True,False,False,False,REVIEW,text not matching and no verified silence
+1,7.745,PASS,True,/,,,همزهلمزه,,ذجمع,,0,0,0.22,0.22,False,False,False,False,PASS,structural: cut between ayah 0 and 1 words
+2,11.515,PASS,True,/,,,ملعده,,حسبن,,0,0,0.25,0.25,False,False,False,False,PASS,structural: cut between ayah 1 and 2 words
+3,15.6,PASS,True,/,,,ملهخلده,,كللنبذن,,0,0,0.2,0.19,False,False,False,False,PASS,structural: cut between ayah 2 and 3 words
+4,20.745,PASS,True,/,,,فحطمه,,مدرك,,0,0,0.31,0.31,False,False,False,False,PASS,structural: cut between ayah 3 and 4 words
+5,24.03,PASS,True,/,,,محطمه,,نرله,,0,0,0.39,0.38,False,False,False,False,PASS,structural: cut between ayah 4 and 5 words
+6,27.28,PASS,True,/,,,لهمقده,,تتطلع,,0,0,0.38,0.29,False,False,False,False,PASS,structural: cut between ayah 5 and 6 words
+7,31.035,PASS_TIGHT,True,/,,,علفده,,نهعلهم,,0,0,0.06,0.66,False,False,False,False,MAWSUL,structural: cut between ayah 6 and 7 words
+8,35.38,MAWSUL,True,/,,,علهممصده,,فعمد,,0,0,0.0,0.0,False,False,False,False,MAWSUL,structural: cut between ayah 7 and 8 words
+10,38.72,TAIL_CUT,,,,,,,,,,,,,,,,,TAIL_CUT,end of surah
