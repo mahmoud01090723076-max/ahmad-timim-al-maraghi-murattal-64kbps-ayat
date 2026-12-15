@@ -1,0 +1,55 @@
+boundary,time,align_status,structural,window,tail_text,head_text,tail_skel_exp,tail_skel_asr,head_skel_exp,head_skel_asr,tail_sim,head_sim,sil_tail,sil_head,tail_ok,head_ok,leak_tail,leak_head,result,note
+0,4.93,PASS,False,4.0/8.0,بسم الله الرحمن الرحيم,حم عينسي,رحمنرحم,بسملهرحمنرحم,حم,حمعنس,1.0,1.0,0.14,0.85,True,True,False,False,OK,text matches
+1,10.065,PASS,False,8.0/8.0,اتاه الرحمن الرحيم حم,عين سينقا,حم,تهرحمنرحمحم,عسق,عنسنق,1.0,0.333,0.99,0.15,True,False,False,False,PASS_ACOUSTIC,"boundary in verified silence, text not matching"
+2,20.15,PASS,False,8.0/4.0,سيم طاف,كذلك يوحي اليك والي الذي,عسق,سمطف,كذلكح,كذلكحكلذ,0.333,1.0,0.64,0.52,False,True,False,False,PASS_ACOUSTIC,"boundary in verified silence, text not matching"
+3,29.91,PASS,True,/,,,عزحكم,,لهم,,0,0,0.44,0.43,False,False,False,False,PASS,structural: cut between ayah 2 and 3 words
+4,37.95,PASS,True,/,,,علعظم,,تكدسمت,,0,0,0.48,0.47,False,False,False,False,PASS,structural: cut between ayah 3 and 4 words
+5,61.16,PASS,True,/,,,غفررحم,,لذنتخذ,,0,0,0.55,0.54,False,False,False,False,PASS,structural: cut between ayah 4 and 5 words
+6,75.635,PASS,True,/,,,علهمبكل,,كذلكحن,,0,0,0.14,1.21,False,False,False,False,MAWSUL,structural: cut between ayah 5 and 6 words
+7,100.21,PASS_TIGHT,True,/,,,فسعر,,لش,,0,0,0.03,1.23,False,False,False,False,MAWSUL,structural: cut between ayah 6 and 7 words
+8,124.7,MAWSUL,True,/,,,لنصر,,متخذ,,0,0,0.0,0.0,False,False,False,False,MAWSUL,structural: cut between ayah 7 and 8 words
+9,144.55,PASS_TIGHT,True,/,,,شقدر,,مختلفتم,,0,0,0.03,0.21,False,False,False,False,MAWSUL,structural: cut between ayah 8 and 9 words
+10,161.345,PASS,True,/,,,لهنب,,فطرسمت,,0,0,0.47,0.47,False,False,False,False,PASS,structural: cut between ayah 9 and 10 words
+11,185.49,PASS,True,/,,,سمعبصر,,لهمقلد,,0,0,0.4,0.39,False,False,False,False,PASS,structural: cut between ayah 10 and 11 words
+12,202.415,PASS,True,/,,,شعلم,,شرعلكم,,0,0,0.57,0.57,False,False,False,False,PASS,structural: cut between ayah 11 and 12 words
+13,237.74,PASS,True,/,,,مننب,,متفرق,,0,0,0.67,0.59,False,False,False,False,PASS,structural: cut between ayah 12 and 13 words
+14,268.285,PASS,True,/,,,منهمرب,,فلذلكفدع,,0,0,0.16,1.0,False,False,False,False,PASS,structural: cut between ayah 13 and 14 words
+15,308.43,PASS,True,/,,,لهمصر,,لذنحجن,,0,0,0.64,0.63,False,False,False,False,PASS,structural: cut between ayah 14 and 15 words
+16,328.72,PASS,True,/,,,عذبشد,,لهذ,,0,0,0.25,0.97,False,False,False,False,PASS,structural: cut between ayah 15 and 16 words
+17,341.78,PASS,True,/,,,سعهقرب,,ستعجلبه,,0,0,0.29,0.28,False,False,False,False,PASS,structural: cut between ayah 16 and 17 words
+18,364.345,PASS,True,/,,,ضلبعد,,لهلطف,,0,0,0.6,0.57,False,False,False,False,PASS,structural: cut between ayah 17 and 18 words
+19,376.92,PASS,True,/,,,قعز,,منكن,,0,0,0.51,0.5,False,False,False,False,PASS,structural: cut between ayah 18 and 19 words
+20,396.145,PASS,True,/,,,مننصب,,ملهم,,0,0,0.62,0.57,False,False,False,False,PASS,structural: cut between ayah 19 and 20 words
+21,417.465,PASS,True,/,,,عذبم,,ترظلمن,,0,0,0.46,0.4,False,False,False,False,PASS,structural: cut between ayah 20 and 21 words
+22,444.845,PASS,True,/,,,فضلكبر,,ذلكذ,,0,0,0.69,0.69,False,False,False,False,PASS,structural: cut between ayah 21 and 22 words
+23,475.385,PASS,True,/,,,غفرشكر,,مقلن,,0,0,0.68,0.27,False,False,False,False,PASS,structural: cut between ayah 22 and 23 words
+24,496.965,PASS,True,/,,,بذتصدر,,هذ,,0,0,0.47,0.47,False,False,False,False,PASS,structural: cut between ayah 23 and 24 words
+25,507.74,PASS,True,/,,,متفعلن,,ستجبذن,,0,0,0.35,0.34,False,False,False,False,PASS,structural: cut between ayah 24 and 25 words
+26,523.28,PASS,True,/,,,عذبشد,,لبسط,,0,0,0.48,0.47,False,False,False,False,PASS,structural: cut between ayah 25 and 26 words
+27,541.18,PASS,True,/,,,خبربصر,,هذ,,0,0,0.38,0.37,False,False,False,False,PASS,structural: cut between ayah 26 and 27 words
+28,552.76,PASS,True,/,,,لحمد,,منته,,0,0,0.56,0.55,False,False,False,False,PASS,structural: cut between ayah 27 and 28 words
+29,571.23,PASS,True,/,,,شقدر,,مصبكم,,0,0,0.47,0.46,False,False,False,False,PASS,structural: cut between ayah 28 and 29 words
+30,583.11,PASS,True,/,,,عنكثر,,منتم,,0,0,0.48,0.47,False,False,False,False,PASS,structural: cut between ayah 29 and 30 words
+31,597.44,PASS,True,/,,,لنصر,,منته,,0,0,0.49,0.48,False,False,False,False,PASS,structural: cut between ayah 30 and 31 words
+32,603.525,PASS,True,/,,,بحركلعلم,,نش,,0,0,0.37,0.37,False,False,False,False,PASS,structural: cut between ayah 31 and 32 words
+33,617.325,PASS,True,/,,,صبرشكر,,بقهن,,0,0,0.37,0.37,False,False,False,False,PASS,structural: cut between ayah 32 and 33 words
+34,623.765,PASS,True,/,,,عنكثر,,علمذن,,0,0,0.12,0.83,False,False,False,False,MAWSUL,structural: cut between ayah 33 and 34 words
+35,633.12,PASS_TIGHT,True,/,,,منمحص,,فمتم,,0,0,0.03,0.83,False,False,False,False,MAWSUL,structural: cut between ayah 34 and 35 words
+36,651.64,PASS_TIGHT,True,/,,,ربهمتكلن,,لذنجتنبن,,0,0,0.06,1.15,False,False,False,False,MAWSUL,structural: cut between ayah 35 and 36 words
+37,663.68,PASS,True,/,,,همغفرن,,لذنستجب,,0,0,0.09,0.83,False,False,False,False,MAWSUL,structural: cut between ayah 36 and 37 words
+38,677.415,PASS,True,/,,,رزقنهمنفقن,,لذنذ,,0,0,0.44,0.44,False,False,False,False,PASS,structural: cut between ayah 37 and 38 words
+39,684.345,PASS,True,/,,,همنتصرن,,جزسه,,0,0,0.56,0.56,False,False,False,False,PASS,structural: cut between ayah 38 and 39 words
+40,702.095,PASS,True,/,,,حبظلمن,,لمننتصر,,0,0,0.6,0.6,False,False,False,False,PASS,structural: cut between ayah 39 and 40 words
+41,712.955,PASS,True,/,,,منسبل,,نمسبل,,0,0,0.51,0.46,False,False,False,False,PASS,structural: cut between ayah 40 and 41 words
+42,729.53,PASS,True,/,,,عذبم,,لمنصبر,,0,0,0.78,0.24,False,False,False,False,PASS,structural: cut between ayah 41 and 42 words
+43,736.45,PASS,True,/,,,عزممر,,منضل,,0,0,0.57,0.23,False,False,False,False,PASS,structural: cut between ayah 42 and 43 words
+44,755.255,PASS,True,/,,,منسبل,,ترهمعرضن,,0,0,0.61,0.38,False,False,False,False,PASS,structural: cut between ayah 43 and 44 words
+45,784.265,PASS,True,/,,,عذبمقم,,مكن,,0,0,0.55,0.57,False,False,False,False,PASS,structural: cut between ayah 44 and 45 words
+46,800.755,PASS,True,/,,,منسبل,,ستجبلربكم,,0,0,0.61,0.61,False,False,False,False,PASS,structural: cut between ayah 45 and 46 words
+47,822.07,PASS,True,/,,,مننكر,,فنعرض,,0,0,0.15,1.27,False,False,False,False,PASS,structural: cut between ayah 46 and 47 words
+48,853.19,PASS_TIGHT,True,/,,,نسنكفر,,لهملك,,0,0,0.08,1.02,False,False,False,False,MAWSUL,structural: cut between ayah 47 and 48 words
+49,872.57,PASS,True,/,,,شذكر,,زجهم,,0,0,0.51,0.5,False,False,False,False,PASS,structural: cut between ayah 48 and 49 words
+50,889.61,PASS,True,/,,,علمقدر,,مكن,,0,0,0.57,0.56,False,False,False,False,PASS,structural: cut between ayah 49 and 50 words
+51,912.135,PASS,True,/,,,علحكم,,كذلكحن,,0,0,0.41,0.5,False,False,False,False,PASS,structural: cut between ayah 50 and 51 words
+52,941.825,PASS,True,/,,,صرطمستقم,,صرطله,,0,0,0.44,0.44,False,False,False,False,PASS,structural: cut between ayah 51 and 52 words
+54,953.36,TAIL_CUT,,,,,,,,,,,,,,,,,TAIL_CUT,end of surah
