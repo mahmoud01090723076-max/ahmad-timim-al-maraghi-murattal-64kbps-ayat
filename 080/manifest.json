@@ -396,8 +396,9 @@
     "boundary": 41,
     "time": 192.5,
     "tail": "قترة",
-    "head": "أُولَئِكَ (whisper looped on the prompt in this window)",
-    "verdict": "tail ok, head inconclusive - re-check"
+    "head": "أُولَئِكَ هُمُ الْكَفَرَةُ (1.2 s window: أُولَئِكَ; 3 s window: أُولَئِكَ هُمُ الْكَفَرَةُ)",
+    "verdict": "ok",
+    "silence": "master 192.2-193.1 s: -28..-36 dB until 192.65 s, speech from 192.68 s; cut 192.5 in real silence"
    }
   ],
   "remaining": "35 of the 40 structural-only boundaries not yet text-checked"
