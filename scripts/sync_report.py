@@ -29,6 +29,45 @@ SPECIAL = ("PASS_MAWSUL_HEAD", "PASS_MAWSUL_HEAD_JOINED", "PASS_MAWSUL_END")
 CLEAN = ("OK", "PASS", "MAWSUL", "PASS_TIGHT")
 
 
+def manual_verdicts(out_dir):
+    """Boundaries whose verdict is a documented manual check, from manifest.json.
+
+    roundtrip.csv is the engine's opinion; the manifest holds the truth when a cut was
+    verified by a targeted check and written down. a6cedbb rewrote 078's report.csv
+    from the engine and wiped exactly that evidence.
+    """
+    path = os.path.join(out_dir, "manifest.json")
+    if not os.path.exists(path):
+        return {}
+    try:
+        man = json.load(open(path, encoding="utf-8"))
+    except Exception:
+        return {}
+    out = {}
+
+    def take(obj, key_hint=None):
+        if isinstance(obj, list):
+            for item in obj:
+                take(item)
+        elif isinstance(obj, dict):
+            b = obj.get("boundary", obj.get("ayah", obj.get("b", key_hint)))
+            st = obj.get("status") or obj.get("result") or obj.get("verdict")
+            reason = obj.get("reason") or obj.get("note") or obj.get("evidence")
+            if b is not None and st:
+                try:
+                    out[str(int(b))] = (str(st), str(reason or "verified manually"))
+                except (TypeError, ValueError):
+                    pass
+            else:
+                for k, v in obj.items():
+                    take(v, k)
+
+    for k, v in man.items():
+        if any(w in k.lower() for w in ("verification", "verified", "manual_fix", "manual")):
+            take(v, k)
+    return out
+
+
 def sync(out_dir, dry_run=False):
     rp = os.path.join(out_dir, "report.csv")
     tp = os.path.join(out_dir, "roundtrip.csv")
@@ -42,11 +81,23 @@ def sync(out_dir, dry_run=False):
     trip = {}
     for r in csv.DictReader(open(tp, encoding="utf-8")):
         trip[str(r.get("boundary"))] = r
+    manual = manual_verdicts(out_dir)
     changed = []
     for r in rows:
         b = str(r.get("boundary"))
         t = trip.get(b)
         if t is None:
+            continue
+        note0 = (r.get("note") or "")
+        if any(w in note0.lower() for w in ("verified", "manual", "initial_prompt",
+                                            "transcribed =", "after review")):
+            continue          # a documented check outranks the engine
+        if b in manual:
+            st, reason = manual[b]
+            if (r.get("status") or "").strip() != st or not (r.get("note") or "").strip():
+                changed.append((b, (r.get("status") or "").strip(), st, reason))
+                r["status"] = st
+                r["note"] = reason
             continue
         res = (t.get("result") or "").strip()
         old = (r.get("status") or "").strip()
