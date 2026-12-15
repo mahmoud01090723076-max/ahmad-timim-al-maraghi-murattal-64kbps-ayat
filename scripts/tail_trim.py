@@ -120,9 +120,16 @@ def main():
     ay = manifest["ayahs"]
     last = ay[-1]
 
-    # energy of the tail, taken from the master itself
+    # The window is measured on the master, not on the last file: the alignment can
+    # stop at its last matched word and leave real recitation behind it (surah 22:
+    # bounds[-1] 1449.645 while speech runs to 1452.39), so the tail has to look
+    # past the end of the last file to see it.
+    total = float(subprocess.run(["ffprobe", "-v", "quiet", "-show_entries", "format=duration",
+                                  "-of", "csv=p=0", src],
+                                 capture_output=True, text=True).stdout.strip() or 0)
     w0 = max(0.0, last["end"] - WINDOW_S)
-    x = pcm(src, w0, last["end"] - w0 + 1.0)
+    w1 = min(total, max(manifest.get("end_of_recitation", last["end"]), last["end"]) + 3.0)
+    x = pcm(src, w0, w1 - w0)
     if len(x) < 1600:
         sys.exit("surah %d: tail too short to measure" % args.surah)
     db = checks.frame_db(x)
@@ -132,10 +139,9 @@ def main():
         k -= 1
     speech_end = w0 + k * checks.FRAME_MS / 1000.0
 
-    # does the reciter add the phrase after the surah?
     wav = "/tmp/_tt_%03d.wav" % args.surah
     subprocess.run(["ffmpeg", "-v", "quiet", "-y", "-ss", f"{w0:.3f}",
-                    "-t", f"{last['end'] - w0:.3f}", "-i", src, "-ac", "1", "-ar", "16000", wav],
+                    "-t", f"{w1 - w0:.3f}", "-i", src, "-ac", "1", "-ar", "16000", wav],
                    check=True)
     words, _ = A.transcribe(wav, args.model, args.compute, args.device)
     words = speech_words(words, w0)
@@ -155,6 +161,11 @@ def main():
             new_end = round(words[i - 1][1] + EDGE_PAD, 3)
     else:
         new_end = round(speech_end + EDGE_PAD, 3)
+
+    left_out = round(speech_end - last["end"], 3)
+    if left_out > 1.0:
+        print("  WARNING: the alignment stopped %.1fs before the last speech on the master "
+              "(file ends %.3f, speech ends %.3f)" % (left_out, last["end"], speech_end), flush=True)
 
     if abs(new_end - last["end"]) < 0.02:
         print("surah %d: last file already ends at the last word (speech ends %.3f, file %.3f), "
@@ -187,9 +198,11 @@ def main():
         row = {"boundary": str(len(ay)), "time": round(new_end, 3), "status": "TAIL_CUT",
                "level": round(float(db[k]), 1), "tail": round(new_end - speech_end, 3), "head": "",
                "moved": "%.3f -> %.3f" % (old_end, new_end),
-               "note": "%s %.3fs of tail%s" % ("extended" if new_end > old_end else "cut",
-                                               abs(new_end - old_end),
-                                               (": " + removed) if removed else "")}
+               "note": "%s %.3fs of tail%s%s" % ("extended" if new_end > old_end else "cut",
+                                                 abs(new_end - old_end),
+                                                 (": " + removed) if removed else "",
+                                                 (" | alignment left %.1fs of speech out"
+                                                  % left_out) if left_out > 1.0 else "")}
         with open(rep_path, "w", newline="", encoding="utf-8") as fh:
             w = csv.DictWriter(fh, fieldnames=fields)
             w.writeheader()
