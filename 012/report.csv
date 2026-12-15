@@ -1,5 +1,5 @@
 boundary,time,status,level,tail,head,moved,note
-0,5.12,PASS,,0.1,0.86,,silence -12dB | silence -12dB
+0,5.12,REVIEW,,0.1,0.86,,"boundary 0 stays REVIEW: basmala file ok (1.00), silence on the cut 0.83s, next boundary PASS"
 1,16.54,PASS,-47.0,0.57,0.61,,
 2,27.25,PASS,-46.2,0.62,0.56,,
 3,45.78,PASS,-47.0,0.83,0.89,,

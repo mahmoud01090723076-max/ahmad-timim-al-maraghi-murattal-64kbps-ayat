@@ -4,4 +4,4 @@ boundary,time,status,note
 2,26.81,PASS_ACOUSTIC,boundary in verified silence (round-trip text did not match: whisper spelling)
 3,33.21,PASS_ACOUSTIC,boundary in verified silence (round-trip text did not match: whisper spelling)
 4,38.69,PASS_ACOUSTIC,boundary in verified silence (round-trip text did not match: whisper spelling)
-5,43.93,PASS_TIGHT,mawsu_l: reciter joins ayah 6 and 7; both files transcribe as their own ayah
+5,43.93,REVIEW,text not matching and no verified silence

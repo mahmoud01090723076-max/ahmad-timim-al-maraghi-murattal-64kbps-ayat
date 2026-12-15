@@ -1,5 +1,5 @@
 boundary,time,status,level,tail,head,moved,note
-0,3.66,PASS,,0.1,0.56,,silence -12dB | silence -12dB
+0,3.66,PASS_MAWSUL_HEAD,,0.1,0.56,,"boundary 0 judged on audio: basmala 1.00, silence left 0.11s right 0.56s, next boundary PASS"
 1,13.575,PASS,-42.7,0.525,0.535,,
 2,26.625,PASS,-41.9,0.535,1.805,,
 3,37.3,PASS,-37.7,0.81,1.85,,

@@ -1,5 +1,5 @@
 boundary,time,status,level,tail,head,moved,note
-0,9.86,PASS,,0.1,0.82,,"silence -12dB | silence -12dB | boundary 0 verified after review: 078_000.mp3 transcribed = basmala complete (بسم الله الرحمن الرحيم, 0.0-3.4s of 3.7s); 078_001.mp3 first 3s with initial_prompt = عَمَّ يَتَسَاءَلُونَ complete; master energy around cut 9.86s falls from -20 dB (speech end 9.63s) to -30/-42 dB after, so the cut sits in real silence"
+0,9.86,REVIEW,,0.1,0.82,,text not matching and no verified silence
 1,15.975,PASS,-34.8,0.645,0.395,,
 2,19.5,PASS,-36.0,0.45,0.39,,
 3,23.77,PASS,-38.2,0.56,0.42,,
