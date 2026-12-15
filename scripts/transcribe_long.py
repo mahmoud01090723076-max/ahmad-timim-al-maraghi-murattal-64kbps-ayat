@@ -279,6 +279,10 @@ def main():
                 "--text", args.text, "--out", args.out, "--model", args.model,
                 "--compute", args.compute, "--device", args.device,
                 "--bitrate", args.bitrate]
+    if args.no_watermark:
+        # align_surah would otherwise search for the spoken watermark template and fail
+        # on a source that carries none (this mushaf's master is clean)
+        sys.argv.append("--no-watermark")
     A.main()
 
 
