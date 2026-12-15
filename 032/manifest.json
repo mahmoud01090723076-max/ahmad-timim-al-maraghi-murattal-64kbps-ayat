@@ -251,8 +251,6 @@
    "time": 5.1,
    "verdict": "advisory_verified",
    "silence_run_s": 0.89,
-   "level_db": -34.6,
-   "threshold_db": -32.5,
    "reason": "round_trip text check failed on the disjoint letters (head text «الم»); the cut itself sits in 0.89 s of measured silence"
   }
  ]
