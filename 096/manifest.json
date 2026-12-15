@@ -21,15 +21,15 @@
    "ayah": 1,
    "file": "096_001.mp3",
    "start": 3.44,
-   "end": 5.98,
-   "duration": 2.54
+   "end": 7.525,
+   "duration": 4.085
   },
   {
    "ayah": 2,
    "file": "096_002.mp3",
-   "start": 5.98,
+   "start": 7.525,
    "end": 11.435,
-   "duration": 5.455
+   "duration": 3.91
   },
   {
    "ayah": 3,
@@ -152,7 +152,7 @@
   }
  ],
  "total_duration": 84.21,
- "source_duration": 84.94,
+ "source_duration": 84.21,
  "s0": 0.73,
  "basmala_file": "096_000.mp3",
  "tail_cut": {
