@@ -1,0 +1,88 @@
+{
+ "surah": 95,
+ "ayah_count": 8,
+ "bitrate": "64k",
+ "channels": 1,
+ "sample_rate": 44100,
+ "source": "/downloads/maraghi/J/095.mp3",
+ "end_of_recitation": 38.84,
+ "watermark_found": false,
+ "watermark_score": 0.128,
+ "ayahs": [
+  {
+   "ayah": 0,
+   "file": "095_000.mp3",
+   "start": 0.0,
+   "end": 3.24,
+   "duration": 3.24,
+   "content": "basmala"
+  },
+  {
+   "ayah": 1,
+   "file": "095_001.mp3",
+   "start": 3.24,
+   "end": 5.82,
+   "duration": 2.58
+  },
+  {
+   "ayah": 2,
+   "file": "095_002.mp3",
+   "start": 5.82,
+   "end": 8.12,
+   "duration": 2.3
+  },
+  {
+   "ayah": 3,
+   "file": "095_003.mp3",
+   "start": 8.12,
+   "end": 10.9,
+   "duration": 2.78
+  },
+  {
+   "ayah": 4,
+   "file": "095_004.mp3",
+   "start": 10.9,
+   "end": 17.42,
+   "duration": 6.52
+  },
+  {
+   "ayah": 5,
+   "file": "095_005.mp3",
+   "start": 17.42,
+   "end": 22.1,
+   "duration": 4.68
+  },
+  {
+   "ayah": 6,
+   "file": "095_006.mp3",
+   "start": 22.1,
+   "end": 30.78,
+   "duration": 8.68
+  },
+  {
+   "ayah": 7,
+   "file": "095_007.mp3",
+   "start": 30.78,
+   "end": 34.54,
+   "duration": 3.76
+  },
+  {
+   "ayah": 8,
+   "file": "095_008.mp3",
+   "start": 34.54,
+   "end": 38.84,
+   "duration": 4.3
+  }
+ ],
+ "total_duration": 38.84,
+ "source_duration": 38.84,
+ "s0": 0.0,
+ "basmala_file": "095_000.mp3",
+ "tail_cut": {
+  "from": 38.4,
+  "to": 38.84,
+  "seconds": 0.44,
+  "kind": "extend",
+  "text": ""
+ }
+}
