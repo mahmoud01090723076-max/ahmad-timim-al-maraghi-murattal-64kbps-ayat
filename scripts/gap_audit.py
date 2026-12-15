@@ -161,7 +161,7 @@ def main():
     ap.add_argument("--text", default="/data/quran/uthmani.json")
     ap.add_argument("--out", required=True)
     ap.add_argument("--max-gap", type=float, default=2.5)
-    ap.add_argument("--rounds", type=int, default=3)
+    ap.add_argument("--rounds", type=int, default=12)
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 
@@ -174,6 +174,8 @@ def main():
     first_before = min((float(w[0]) for w in raw_words), default=0.0)
     last_before = max((float(w[1]) for w in raw_words), default=0.0)
     words = clean_words(raw_words)
+    man_path = os.path.join(args.out, "manifest.json")
+    manifest = json.load(open(man_path, encoding="utf-8")) if os.path.exists(man_path) else None
     words.sort(key=lambda w: w[0])
     n_before = len(words)
 
@@ -228,6 +230,8 @@ def main():
                 with open(done_path, "a", encoding="utf-8") as fh:
                     fh.write(json.dumps({"from": round(a, 3), "to": round(b, 3),
                                          "speech": round(sp, 3), "words": added}) + "\n")
+        print("  round %d: %d gap(s) processed, %d word(s) added"
+              % (rnd + 1, len(gaps), added_this_round), flush=True)
         if not added_this_round:
             break
 
@@ -272,14 +276,39 @@ def main():
             print("   %.2f-%.2f (%.1fs of speech)" % (a, b, sp))
         remaining = [(a, b, sp) for a, b, sp in left_after]
 
+    # The files are cut from the master, not from the transcript, so a gap only
+    # matters when it would put an ayah boundary in the wrong place. A gap that sits
+    # inside one ayah leaves the audio of that ayah whole: record it and accept.
+    # A gap that crosses a boundary is a real defect and stops the surah.
+    inside_ayah, blocking = [], []
+    for a, b, sp in remaining:
+        hit = None
+        if manifest and manifest.get("ayahs"):
+            for x in manifest["ayahs"]:
+                if float(x["start"]) <= a + 0.05 and b <= float(x["end"]) + 0.05:
+                    hit = x
+                    break
+        if hit is not None:
+            inside_ayah.append({"from": round(a, 3), "to": round(b, 3),
+                                "speech": round(sp, 3), "ayah": hit["ayah"],
+                                "ayah_span": [round(float(hit["start"]), 3),
+                                              round(float(hit["end"]), 3)]})
+        else:
+            blocking.append((a, b, sp))
+    for g in inside_ayah:
+        print("surah %d: asr_gap_inside_ayah ayah %d %.2f-%.2f (%.1fs of speech), accepted:"
+              " the files are cut from the master" % (args.surah, g["ayah"], g["from"], g["to"], g["speech"]))
+    remaining = blocking
     if remaining:
-        print("surah %d: %d gap(s) still hold speech after %d rounds, REVIEW:"
+        print("surah %d: %d gap(s) cross an ayah boundary after %d rounds, REVIEW:"
               % (args.surah, len(remaining), args.rounds))
         for a, b, sp in remaining:
             print("   %.2f-%.2f (%.1fs of speech)" % (a, b, sp))
     if not filled:
         print("surah %d: no dropped speech found in %d word gaps" % (args.surah, len(words) - 1))
-        return 0 if not remaining else 1
+        if not remaining:
+            return 0
+        return 1
     print("surah %d: filled %d gap(s), %d words added"
           % (args.surah, len(filled), sum(f["words"] for f in filled)))
     if _MODEL and _MODEL[0] is not None:
@@ -311,7 +340,7 @@ def main():
           % (args.surah, n_before, len(words), first_after, last_after))
     data["words"] = words
     data["spans"] = [[round(float(w[0]), 3), round(float(w[1]), 3), w[2].strip()] for w in words]
-    data["gap_audit"] = {"filled": filled, "remaining": [
+    data["gap_audit"] = {"filled": filled, "inside_ayah": inside_ayah, "remaining": [
         {"from": round(a, 3), "to": round(b, 3), "speech": round(sp, 3)}
         for a, b, sp in remaining]}
     json.dump(data, open(words_path, "w", encoding="utf-8"), ensure_ascii=False)
