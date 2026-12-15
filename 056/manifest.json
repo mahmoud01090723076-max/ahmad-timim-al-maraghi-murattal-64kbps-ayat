@@ -168,15 +168,15 @@
    "ayah": 22,
    "file": "056_022.mp3",
    "start": 113.115,
-   "end": 115.48,
-   "duration": 2.365
+   "end": 118.54,
+   "duration": 5.425
   },
   {
    "ayah": 23,
    "file": "056_023.mp3",
-   "start": 115.48,
+   "start": 118.54,
    "end": 122.665,
-   "duration": 7.185
+   "duration": 4.125
   },
   {
    "ayah": 24,
@@ -700,5 +700,15 @@
   "seconds": 0.17,
   "kind": "extend",
   "text": ""
- }
+ },
+ "manual_fix": [
+  {
+   "ayahs": [
+    22,
+    23
+   ],
+   "cut": 118.54,
+   "why": "ayah 22 is recited twice in the master (وحور عين at 113.5-115.9 and 116.3-118.5); boundary moved after both renditions so ayah 22 ends with its last word complete and ayah 23 starts with كأمثال"
+  }
+ ]
 }
