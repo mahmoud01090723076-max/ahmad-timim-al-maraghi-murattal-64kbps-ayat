@@ -43,7 +43,12 @@
    "file": "088_004.mp3",
    "start": 12.525,
    "end": 15.35,
-   "duration": 2.825
+   "duration": 2.825,
+   "joined_boundary": true,
+   "joined_silence_s": [
+    0.0,
+    0.0
+   ]
   },
   {
    "ayah": 5,
@@ -155,7 +160,12 @@
    "file": "088_020.mp3",
    "start": 75.14,
    "end": 78.86,
-   "duration": 3.72
+   "duration": 3.72,
+   "joined_boundary": true,
+   "joined_silence_s": [
+    0.07,
+    0.66
+   ]
   },
   {
    "ayah": 21,

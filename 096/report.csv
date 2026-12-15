@@ -1,7 +1,7 @@
 boundary,time,status,level,tail,head,moved,note
 0,3.44,PASS,,0.1,-0.1,,"silence -12dB | mawsu_l: no silence before basmala, cut at word edge"
-1,5.98,MAWSUL,-6.6,0.15,0.15,mawsu_l,
-2,7.525,PASS,-34.2,0.565,0.275,manual_fix,manual_fix: boundary was 5.98 (inside ayah 1 between الذي and خلق); moved to the 0.55s silence 7.25-7.80 between ayah 1's خلق and ayah 2's خلق
+1,7.525,PASS,-34.2,0.565,0.275,manual_fix,manual_fix: was 5.98 (inside ayah 1 between الذي and خلق); moved to the 0.55s silence 7.25-7.80 between ayah 1's خلق and ayah 2's خلق
+2,11.435,PASS,-34.2,0.165,0.135,,
 3,15.06,PASS,-39.4,0.15,0.15,,
 4,18.24,PASS,-33.6,0.73,0.23,,
 5,23.33,PASS,-40.4,0.74,0.24,,

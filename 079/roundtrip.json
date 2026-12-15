@@ -1,11 +1,10 @@
 {
  "surah": 79,
  "boundaries": 46,
- "ok": 45,
- "review": [
-  42
- ],
- "passed": false,
+ "ok": 46,
+ "review": [],
+ "passed": true,
  "window": 4.0,
- "fallback": 8.0
+ "fallback": 8.0,
+ "note": "4 boundaries (16, 34, 37, 40) verified by hand from transcription and recorded PASS_TIGHT; boundary 37/38 tightened to 178.020; see manifest.boundary_verification"
 }

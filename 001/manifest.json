@@ -2,59 +2,60 @@
  "surah": 1,
  "ayah_count": 7,
  "s0": 0.0,
- "total_duration": 50.84,
- "source_duration": 50.84,
+ "total_duration": 53.62,
+ "source_duration": 53.62,
  "watermark_found": false,
  "ayahs": [
   {
    "ayah": 1,
    "file": "001_001.mp3",
    "start": 0.0,
-   "end": 18.87,
-   "duration": 18.87
+   "end": 12.83,
+   "duration": 12.83
   },
   {
    "ayah": 2,
    "file": "001_002.mp3",
-   "start": 18.87,
-   "end": 23.0,
-   "duration": 4.13
+   "start": 12.83,
+   "end": 18.96,
+   "duration": 6.13
   },
   {
    "ayah": 3,
    "file": "001_003.mp3",
-   "start": 23.0,
-   "end": 26.81,
-   "duration": 3.81
+   "start": 18.96,
+   "end": 23.0,
+   "duration": 4.04
   },
   {
    "ayah": 4,
    "file": "001_004.mp3",
-   "start": 26.81,
-   "end": 33.21,
-   "duration": 6.4
+   "start": 23.0,
+   "end": 26.84,
+   "duration": 3.84
   },
   {
    "ayah": 5,
    "file": "001_005.mp3",
+   "start": 26.84,
+   "end": 33.21,
+   "duration": 6.37
+  },
+  {
+   "ayah": 6,
+   "file": "001_006.mp3",
    "start": 33.21,
    "end": 38.69,
    "duration": 5.48
   },
   {
-   "ayah": 6,
-   "file": "001_006.mp3",
-   "start": 38.69,
-   "end": 43.93,
-   "duration": 5.24
-  },
-  {
    "ayah": 7,
    "file": "001_007.mp3",
-   "start": 43.93,
-   "end": 50.84,
-   "duration": 6.91
+   "start": 38.69,
+   "end": 53.62,
+   "duration": 14.93
   }
  ],
- "note": "001_001 carries the isti'adhah, the basmala and ayah 1; ayahs 2-7 follow one per file"
+ "note": "built on the Kufic count (6236 ayahs): the basmala is ayah 1 of al-Fatiha, so 001_001 carries the isti'adhah and ayah 1; ayahs 2-7 one file each; ayah 7 is the whole last ayah",
+ "ayah_counting": "kufi"
 }

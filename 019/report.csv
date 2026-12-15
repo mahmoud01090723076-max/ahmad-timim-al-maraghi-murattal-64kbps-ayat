@@ -1,6 +1,6 @@
 boundary,time,status,level,tail,head,moved,note
 0,4.43,PASS_MAWSUL_HEAD,,0.11,-0.11,,"boundary 0 judged on audio: basmala 1.00, silence left 0.03s right 0.94s, next boundary PASS"
-1,4.89,PASS,-46.5,0.72,13.16,,
+1,14.88,PASS_ACOUSTIC,-46.5,0.72,13.16,madd_end,the file before the cut was a fragment; cut moved to the end of the madd
 2,22.415,PASS,-35.4,0.345,0.335,,
 3,28.44,PASS,-35.1,0.55,0.33,,
 4,41.705,PASS,-38.9,0.715,0.245,,

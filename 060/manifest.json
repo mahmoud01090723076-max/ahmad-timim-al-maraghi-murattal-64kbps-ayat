@@ -22,7 +22,12 @@
    "file": "060_001.mp3",
    "start": 3.82,
    "end": 62.465,
-   "duration": 58.646
+   "duration": 58.646,
+   "joined_boundary": true,
+   "joined_silence_s": [
+    0.04,
+    0.13
+   ]
   },
   {
    "ayah": 2,
@@ -64,7 +69,12 @@
    "file": "060_007.mp3",
    "start": 195.055,
    "end": 213.5,
-   "duration": 18.445
+   "duration": 18.445,
+   "joined_boundary": true,
+   "joined_silence_s": [
+    0.05,
+    0.05
+   ]
   },
   {
    "ayah": 8,

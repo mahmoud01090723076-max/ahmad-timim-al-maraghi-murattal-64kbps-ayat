@@ -370,5 +370,12 @@
   "seconds": 0.13,
   "kind": "extend",
   "text": ""
- }
+ },
+ "audit_note": [
+  {
+   "boundary": 20,
+   "time": 219.3,
+   "note": "verified_by_text: the energy check shows no silence at the cut (-13.4 dB), but transcription of both files confirms 050_020 ends with the whole of ayah 20 (ذلك يوم الوعيد) and 050_021 starts with the whole of ayah 21 (وجاءت كل نفس معها سائق وشهيد); the 0.2 s gap is too short to register at the energy threshold, so the boundary stays at 219.30"
+  }
+ ]
 }

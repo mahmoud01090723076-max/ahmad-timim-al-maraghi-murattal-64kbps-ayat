@@ -50,6 +50,36 @@ def similar(a, b):
     return a == b or difflib.SequenceMatcher(None, a, b).ratio() >= 0.75
 
 
+def walk_end(spans, t, right_first, max_gap=1.5, max_extra=12.0):
+    """End of the last word after `t` that still belongs to the previous ayah.
+
+    whisper writes a stretched madd as several tokens («يس» -> يا + سيم, «والطور» ->
+    وقور), and the cut belongs after the last of them. Walk forward until a token
+    matches the next ayah's first word.
+    """
+    end_t = None
+    for s2, e2, tk2 in sorted(spans):
+        if e2 <= t + 0.02:
+            continue
+        if right_first and any(similar(x, right_first) for x in tk2):
+            break
+        if end_t is not None and s2 - end_t > max_gap:
+            break
+        if e2 - t > max_extra:
+            break
+        end_t = e2
+    return end_t
+
+
+def _prev_next(spans, t):
+    """(end of the last word before t, start of the first word after t) in the window."""
+    ends = [e for s, e, tk in spans if e <= t + 0.02]
+    starts = [s for s, e, tk in spans if s >= t - 0.02]
+    if not ends or not starts:
+        return None
+    return max(ends), min(starts)
+
+
 def pcm(path, t0, dur):
     raw = subprocess.run(["ffmpeg", "-v", "quiet", "-ss", f"{t0:.3f}", "-t", f"{dur:.3f}",
                           "-i", path, "-ac", "1", "-ar", "16000", "-f", "f32le", "-"],
@@ -100,6 +130,8 @@ def main():
     ap.add_argument("--device", default="cpu")
     ap.add_argument("--bitrate", default="64k")
     ap.add_argument("--radius", type=float, default=RADIUS)
+    ap.add_argument("--fragment-max", type=float, default=1.0,
+                    help="a file before the cut shorter than this is a fragment and the cut moves")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--needs-only", action="store_true",
                     help="only boundaries that look tight: MAWSUL, from_word_end < 0.15, "
@@ -190,20 +222,107 @@ def main():
                    "word": "", "side": "", "decision": "left_alone"}
             idx = checks.inside_word(spans, t)
             if idx is None:
+                # The cut sits in a hole the transcription left. When that hole holds
+                # real speech, the speech is the rest of the previous ayah (a stretched
+                # madd the ASR never wrote down) and the cut belongs after it. Surah 36
+                # boundary 1 sat at 5.17 with "يس" running on to ~7.6, so 036_001 came
+                # out 0.09 s and 036_002 swallowed ayahs 1 and 2.
                 rec["decision"] = "not_inside_word"
+                if float(ay[left].get("duration", 99)) < args.fragment_max:
+                    right_first0 = (text_of(right) or [""])[0]
+                    end_t = walk_end(spans, t, right_first0)
+                    new_t = round(end_t + EDGE_PAD, 3) if end_t else None
+                    if new_t and (ay[left]["start"] + 0.02) < new_t < (ay[right]["end"] - 0.02):
+                        rec.update(decision="moved_after_gap", side="after")
+                        print("  boundary %d %.3f -> %.3f (walk to the end of the madd)"
+                              % (k, t, new_t), flush=True)
+                        if not args.dry_run:
+                            d1 = cut_file(src, os.path.join(args.out, ay[left]["file"]),
+                                          ay[left]["start"], new_t, args.bitrate)
+                            d2 = cut_file(src, os.path.join(args.out, ay[right]["file"]),
+                                          new_t, ay[right]["end"], args.bitrate)
+                            ay[left].update(end=round(new_t, 3), duration=round(d1, 3))
+                            ay[right].update(start=round(new_t, 3), duration=round(d2, 3))
+                            r.update(time=new_t, status="PASS_ACOUSTIC", moved="madd_end",
+                                     note=(r.get("note", "") + " | the file before the cut was a"
+                                           " fragment; cut moved to the end of the madd"
+                                           ).strip(" |"))
+                        moved += 1
+                        jl.write(json.dumps(rec, ensure_ascii=False) + "\n")
+                        jl.flush()
+                        log.append(rec)
+                        continue
+                pw = _prev_next(spans, t)
+                if pw is not None:
+                    prev_end, next_start = pw
+                    hole = next_start - prev_end
+                    if 1.0 <= hole <= 12.0:
+                        x2 = pcm(src, prev_end, hole + 0.02)
+                        db2 = checks.frame_db(x2)
+                        thr2 = checks.silence_threshold(db2)
+                        sp = db2 > thr2
+                        if sp.any():
+                            last = int(len(sp) - sp[::-1].argmax())
+                            new_t = round(prev_end + last * checks.FRAME_MS / 1000.0 + EDGE_PAD, 3)
+                            if (ay[left]["start"] + 0.02) < new_t < (ay[right]["end"] - 0.02):
+                                rec.update(decision="moved_after_gap", side="after")
+                                print("  boundary %d %.3f -> %.3f (after a %.2fs ASR hole)"
+                                      % (k, t, new_t, hole), flush=True)
+                                if not args.dry_run:
+                                    d1 = cut_file(src, os.path.join(args.out, ay[left]["file"]),
+                                                  ay[left]["start"], new_t, args.bitrate)
+                                    d2 = cut_file(src, os.path.join(args.out, ay[right]["file"]),
+                                                  new_t, ay[right]["end"], args.bitrate)
+                                    ay[left].update(end=round(new_t, 3), duration=round(d1, 3))
+                                    ay[right].update(start=round(new_t, 3), duration=round(d2, 3))
+                                    r.update(time=new_t, status="PASS_ACOUSTIC",
+                                             moved="madd_end",
+                                             note=(r.get("note", "") + " | asr hole of %.2fs"
+                                                   " after the cut holds the rest of the ayah;"
+                                                   " cut moved after it" % hole).strip(" |"))
+                                moved += 1
             elif level < lthr:
                 s, e, toks = spans[idx]
                 rec["word"] = " ".join(toks)
                 rec["decision"] = "silent_frame"
+                # a quiet frame inside the word is not proof the cut is right: when the
+                # file before it is a fragment, the madd runs on and the cut moves to
+                # the end of the word (036_001 was 0.09 s of «يس»)
+                if float(ay[left].get("duration", 99)) < args.fragment_max:
+                    right_first0 = (text_of(right) or [""])[0]
+                    end_t = walk_end(spans, t, right_first0)
+                    new_t = round(end_t + EDGE_PAD, 3) if end_t else None
+                    if (ay[left]["start"] + 0.02) < new_t < (ay[right]["end"] - 0.02):
+                        rec.update(decision="moved_after_gap", side="after")
+                        print("  boundary %d %.3f -> %.3f (after a fragment file)"
+                              % (k, t, new_t), flush=True)
+                        if not args.dry_run:
+                            d1 = cut_file(src, os.path.join(args.out, ay[left]["file"]),
+                                          ay[left]["start"], new_t, args.bitrate)
+                            d2 = cut_file(src, os.path.join(args.out, ay[right]["file"]),
+                                          new_t, ay[right]["end"], args.bitrate)
+                            ay[left].update(end=round(new_t, 3), duration=round(d1, 3))
+                            ay[right].update(start=round(new_t, 3), duration=round(d2, 3))
+                            r.update(time=new_t, status="PASS_ACOUSTIC", moved="madd_end",
+                                     note=(r.get("note", "") + " | the file before the cut was"
+                                           " a fragment; cut moved to the end of the madd"
+                                           ).strip(" |"))
+                        moved += 1
             else:
                 s, e, toks = spans[idx]
                 rec["word"] = " ".join(toks)
                 left_t, right_t = text_of(left), text_of(right)
                 left_last = left_t[-1] if left_t else ""
                 right_first = right_t[0] if right_t else ""
+                tiny_left = float(ay[left].get("duration", 99)) < args.fragment_max
                 belongs_right = any(similar(tk, right_first) for tk in toks)
                 belongs_left = any(similar(tk, left_last) for tk in toks)
-                if belongs_right and not belongs_left:
+                if tiny_left:
+                    # the file before the cut is a fragment (036_001 was 0.09 s for
+                    # «يس»): the stretched madd carries on past the cut, so the cut
+                    # belongs after the word it is inside
+                    new_t, side = round(e + EDGE_PAD, 3), "after"
+                elif belongs_right and not belongs_left:
                     new_t, side = round(max(0.0, s - EDGE_PAD), 3), "before"
                 elif belongs_left and not belongs_right:
                     new_t, side = round(e + EDGE_PAD, 3), "after"

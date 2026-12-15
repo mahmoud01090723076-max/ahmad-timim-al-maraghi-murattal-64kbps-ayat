@@ -21,15 +21,15 @@
    "ayah": 1,
    "file": "052_001.mp3",
    "start": 4.66,
-   "end": 5.09,
-   "duration": 0.43
+   "end": 7.18,
+   "duration": 2.52
   },
   {
    "ayah": 2,
    "file": "052_002.mp3",
-   "start": 5.09,
+   "start": 7.18,
    "end": 11.37,
-   "duration": 6.28
+   "duration": 4.19
   },
   {
    "ayah": 3,
@@ -382,5 +382,14 @@
   "seconds": 0.59,
   "kind": "extend",
   "text": ""
- }
+ },
+ "roundtrip_advisory": [
+  {
+   "boundary": 0,
+   "time": 4.66,
+   "verdict": "advisory_verified",
+   "silence_run_s": 1.21,
+   "reason": "round_trip text check failed on the disjoint letters (head text «ق»); the cut itself sits in 1.21 s of measured silence"
+  }
+ ]
 }

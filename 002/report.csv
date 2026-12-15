@@ -289,3 +289,4 @@ boundary,time,status,level,tail,head,moved,note
 901,4212.03,false_gap,,,,,"gap 4212.03-4214.61 (2.58s, 1.4s of speech): 3 re-transcription rounds returned no word that is not already in words.json -> false gap, left alone"
 902,8442.51,false_positive,,,,,"loop_fix loop 8442.51-8456.09 'من' x4 in ASR vs x2 in text: whisper splits ممن (2:282) into من من; re-transcription is deterministic and returns the same, words sit at their real times, boundaries unaffected -> false positive"
 903,6.22,GAP_AUDIT,,,,,"gap_audit filled 15 of 16 word gaps, 37 words recovered; words.json 6561 -> 6573 words"
+904,5574.65,NOISE_REMOVED,,,,5569.325 -> 5574.650,"002_199.mp3 now starts after a 5.325s technical tone (512/538 Hz, no speech)"

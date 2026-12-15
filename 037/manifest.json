@@ -21,15 +21,15 @@
    "ayah": 1,
    "file": "037_001.mp3",
    "start": 4.3,
-   "end": 4.375,
-   "duration": 0.075
+   "end": 10.06,
+   "duration": 5.76
   },
   {
    "ayah": 2,
    "file": "037_002.mp3",
-   "start": 4.375,
+   "start": 10.06,
    "end": 13.34,
-   "duration": 8.965
+   "duration": 3.28
   },
   {
    "ayah": 3,
@@ -49,15 +49,15 @@
    "ayah": 5,
    "file": "037_005.mp3",
    "start": 20.24,
-   "end": 28.075,
-   "duration": 7.835
+   "end": 28.955,
+   "duration": 8.715
   },
   {
    "ayah": 6,
    "file": "037_006.mp3",
-   "start": 28.075,
+   "start": 28.955,
    "end": 39.115,
-   "duration": 11.04
+   "duration": 10.16
   },
   {
    "ayah": 7,
@@ -189,15 +189,15 @@
    "ayah": 25,
    "file": "037_025.mp3",
    "start": 168.03,
-   "end": 171.9,
-   "duration": 3.87
+   "end": 172.22,
+   "duration": 4.19
   },
   {
    "ayah": 26,
    "file": "037_026.mp3",
-   "start": 171.9,
+   "start": 172.22,
    "end": 175.8,
-   "duration": 3.9
+   "duration": 3.58
   },
   {
    "ayah": 27,
@@ -308,15 +308,15 @@
    "ayah": 42,
    "file": "037_042.mp3",
    "start": 287.68,
-   "end": 292.915,
-   "duration": 5.235
+   "end": 293.26,
+   "duration": 5.58
   },
   {
    "ayah": 43,
    "file": "037_043.mp3",
-   "start": 292.915,
+   "start": 293.26,
    "end": 297.64,
-   "duration": 4.725
+   "duration": 4.38
   },
   {
    "ayah": 44,
@@ -616,15 +616,15 @@
    "ayah": 86,
    "file": "037_086.mp3",
    "start": 549.75,
-   "end": 555.31,
-   "duration": 5.56
+   "end": 555.565,
+   "duration": 5.815
   },
   {
    "ayah": 87,
    "file": "037_087.mp3",
-   "start": 555.31,
+   "start": 555.565,
    "end": 560.115,
-   "duration": 4.805
+   "duration": 4.55
   },
   {
    "ayah": 88,
@@ -1321,5 +1321,64 @@
   "seconds": 0.08,
   "kind": "extend",
   "text": ""
- }
+ },
+ "manual_fix": [
+  {
+   "boundary": 5,
+   "from": 28.075,
+   "to": 28.955,
+   "word": "المشارق",
+   "reason": "cut fell inside the word; moved to its end"
+  },
+  {
+   "boundary": 42,
+   "from": 292.915,
+   "to": 293.26,
+   "word": "مكرمون",
+   "reason": "cut fell inside the word; moved to its end"
+  },
+  {
+   "boundary": 25,
+   "from": 171.9,
+   "to": 172.22,
+   "reason": "cut inside a word; moved to the following silence"
+  },
+  {
+   "boundary": 86,
+   "from": 555.31,
+   "to": 555.565,
+   "reason": "cut inside a word; moved to the following silence"
+  }
+ ],
+ "audit_note": [
+  {
+   "boundary": 158,
+   "note": "cut measured in a 0.57 s silent run on the master (level -33.6 dB, threshold -28.1); the tail text is whisper's spelling of أنهم لمحضرون and the head is سبحان الله عما يصفون, so the boundary is right"
+  },
+  {
+   "boundary": 5,
+   "note": "manual fix: cut was inside المشارق, moved 28.075 -> 28.955 (verified in a 1.06 s silent run)"
+  },
+  {
+   "boundary": 25,
+   "note": "manual fix: cut was inside a word, moved 171.900 -> 172.220 (0.57 s silent run)"
+  },
+  {
+   "boundary": 42,
+   "note": "manual fix: cut was inside a word, moved 292.915 -> 293.260 (0.58 s silent run)"
+  },
+  {
+   "boundary": 86,
+   "note": "manual fix: cut was inside a word, moved 555.310 -> 555.565 (0.45 s silent run)"
+  }
+ ],
+ "roundtrip_advisory": [
+  {
+   "boundary": 158,
+   "time": 960.225,
+   "verdict": "advisory_verified",
+   "silence_run_s": 0.57,
+   "reason": "round_trip text check failed on whisper's spelling of أنهم لمحضرون; the cut sits in 0.57 s of measured silence and both sides carry the right words"
+  }
+ ]
 }
