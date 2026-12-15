@@ -64,6 +64,38 @@ def edges(path):
     return first * ms, (len(db) - last) * ms
 
 
+def basmala_anchor(out_dir, ayah_start):
+    """Start of the first transcribed word inside the basmala file, or None.
+
+    Frame energy is not a reliable anchor for the head of a surah: the «بسم» onset is
+    soft and falls under the silence threshold, so 008_000 looked like it had 1.48 s of
+    dead air when it had 0.52 s, and the trim cut into the basmala. The transcript
+    knows where the first word actually starts.
+    """
+    path = os.path.join(out_dir, "words.json")
+    if not os.path.exists(path):
+        return None
+    words = json.load(open(path, encoding="utf-8"))["words"]
+    for w in sorted(words, key=lambda x: float(x[0])):
+        if float(w[0]) >= ayah_start - 0.05:
+            return float(w[0])
+    return None
+
+
+def verify_basmala(path, want=("بسم", "الله", "الرحمن", "الرحيم")):
+    """(ok, heard text) for the first five seconds of a file."""
+    from faster_whisper import WhisperModel
+    import round_trip_check as R
+
+    model = WhisperModel("small", device="cpu", compute_type="int8")
+    tr = R.make_transcriber(model)
+    tmp = "/tmp/_silence_trim_head.wav"
+    subprocess.run(["ffmpeg", "-v", "quiet", "-y", "-t", "5.0", "-i", path, tmp], check=True)
+    toks = checks.normalize(tr(tmp))
+    hits = [R.present(toks, w) for w in want]
+    return all(h[0] for h in hits), " ".join(toks)
+
+
 def cut(src, out_path, start, end, bitrate="64k"):
     subprocess.run(["ffmpeg", "-v", "quiet", "-y", "-ss", f"{start:.3f}",
                     "-to", f"{end:.3f}", "-i", src, "-ac", "1", "-ar", "44100",
@@ -77,22 +109,38 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--bitrate", default="64k")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--no-verify", action="store_true",
+                    help="skip the basmala round-trip after cutting the first file")
     args = ap.parse_args()
 
     src = os.path.join(args.audio, "%03d.mp3" % args.surah)
     man_path = os.path.join(args.out, "manifest.json")
     manifest = json.load(open(man_path, encoding="utf-8"))
     changed = 0
-    for rec in manifest["ayahs"]:
+    trimmed = 0.0
+    # only the two ends of the surah: the dead air before the basmala and after the
+    # last word. The pause between two ayahs is the reciter's own stop and every file
+    # already carries its share of it, so the files in between are left alone.
+    keep = {0, len(manifest["ayahs"]) - 1}
+    for idx, rec in enumerate(manifest["ayahs"]):
+        if idx not in keep:
+            continue
         path = os.path.join(args.out, rec["file"])
         if not os.path.exists(path):
             continue
         lead, trail = edges(path)
         start, end = float(rec["start"]), float(rec["end"])
         new_start, new_end = start, end
-        if lead > LEAD_MAX:
-            new_start = start + lead - PAD
-        if trail > TAIL_MAX:
+        if idx == 0:
+            anchor = basmala_anchor(args.out, start)
+            if anchor is not None:
+                if anchor - start > LEAD_MAX:
+                    new_start = max(start, anchor - PAD)
+            elif lead > LEAD_MAX:
+                print("  %s: no words.json, head measured by energy only (unreliable)"
+                      % rec["file"], flush=True)
+                new_start = start + lead - PAD
+        if idx == len(manifest["ayahs"]) - 1 and trail > TAIL_MAX:
             new_end = end - trail + PAD
         if abs(new_start - start) < 0.005 and abs(new_end - end) < 0.005:
             continue
@@ -101,7 +149,18 @@ def main():
               % (rec["file"], lead, trail, start, end, new_start, new_end), flush=True)
         if args.dry_run:
             continue
+        old_copy = path + ".bak"
+        subprocess.run(["cp", path, old_copy], check=True)
         cut(src, path, new_start, new_end, args.bitrate)
+        if idx == 0 and not args.no_verify:
+            ok, heard = verify_basmala(path)
+            if not ok:
+                subprocess.run(["mv", old_copy, path], check=True)
+                print("  %s: REFUSED, the basmala is not all there after the cut (%s);"
+                      " file restored" % (rec["file"], heard[:80]), flush=True)
+                continue
+        os.remove(old_copy)
+        trimmed += (new_start - start) + (end - new_end)
         rec["start"], rec["end"] = round(new_start, 3), round(new_end, 3)
         rec["duration"] = round(duration_of(path), 3)
     if args.dry_run:
@@ -111,10 +170,11 @@ def main():
         total = round(sum(float(r["duration"]) for r in manifest["ayahs"]), 3)
         span = round(float(manifest["ayahs"][-1]["end"]) - float(manifest["ayahs"][0]["start"]), 3)
         manifest["total_duration"] = total
-        manifest["silence_trim"] = {"files": changed, "total_duration": total}
+        manifest["silence_trim"] = {"files": changed, "trimmed_seconds": round(trimmed, 3),
+                                   "total_duration": total}
         json.dump(manifest, open(man_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-        print("surah %d: trimmed %d file(s), total %.3fs, span %.3fs"
-              % (args.surah, changed, total, span))
+        print("surah %d: trimmed %d file(s), removed %.3fs, total %.3fs, span %.3fs,"
+              " total+removed %.3fs" % (args.surah, changed, trimmed, total, span, total + trimmed))
     else:
         print("surah %d: no file has more than %.1fs head or %.1fs tail silence"
               % (args.surah, LEAD_MAX, TAIL_MAX))

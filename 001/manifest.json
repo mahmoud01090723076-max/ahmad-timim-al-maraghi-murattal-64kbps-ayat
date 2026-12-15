@@ -55,12 +55,12 @@
    "ayah": 7,
    "file": "001_007.mp3",
    "start": 38.93,
-   "end": 53.0,
-   "duration": 14.07
+   "end": 53.62,
+   "duration": 14.69
   }
  ],
- "total_duration": 53.0,
- "source_duration": 53.0,
+ "total_duration": 53.62,
+ "source_duration": 53.62,
  "manual_fix": {
   "boundary": 6,
   "from": 45.37,
