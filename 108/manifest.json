@@ -1,0 +1,54 @@
+{
+ "surah": 108,
+ "ayah_count": 3,
+ "bitrate": "64k",
+ "channels": 1,
+ "sample_rate": 44100,
+ "source": "/downloads/maraghi/J/108.mp3",
+ "end_of_recitation": 15.25,
+ "watermark_found": false,
+ "watermark_score": 0.114,
+ "ayahs": [
+  {
+   "ayah": 0,
+   "file": "108_000.mp3",
+   "start": 0.0,
+   "end": 3.74,
+   "duration": 3.74,
+   "content": "basmala"
+  },
+  {
+   "ayah": 1,
+   "file": "108_001.mp3",
+   "start": 3.74,
+   "end": 8.205,
+   "duration": 4.465
+  },
+  {
+   "ayah": 2,
+   "file": "108_002.mp3",
+   "start": 8.205,
+   "end": 11.54,
+   "duration": 3.335
+  },
+  {
+   "ayah": 3,
+   "file": "108_003.mp3",
+   "start": 11.54,
+   "end": 15.25,
+   "duration": 3.71
+  }
+ ],
+ "total_duration": 15.25,
+ "source_duration": 15.25,
+ "s0": 0.0,
+ "basmala_file": "108_000.mp3",
+ "tail_cut": {
+  "from": 15.08,
+  "to": 15.25,
+  "seconds": 0.17,
+  "kind": "extend",
+  "text": ""
+ },
+ "boundary0": "PASS_ACOUSTIC: b1 measured on the master at -12 dB"
+}

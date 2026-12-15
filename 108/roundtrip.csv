@@ -1,0 +1,5 @@
+boundary,time,align_status,structural,window,tail_text,head_text,tail_skel_exp,tail_skel_asr,head_skel_exp,head_skel_asr,tail_sim,head_sim,sil_tail,sil_head,tail_ok,head_ok,leak_tail,leak_head,result,note
+0,3.74,PASS,False,3.74/4.0,بسم الله الرحمن الرحيم,ان اعضينا كالكوث,رحمنرحم,بسملهرحمنرحم,نعطنك,نعضنكلكث,1.0,1.0,0.08,0.67,True,False,False,False,REVIEW,text not matching and no verified silence
+1,8.205,PASS,True,/,,,عطنككثر,,فصللربك,,0,0,0.11,0.52,False,False,False,False,MAWSUL,structural: cut between ayah 0 and 1 words
+2,11.54,PASS,True,/,,,لربكنحر,,نشنك,,0,0,0.18,0.11,False,False,False,False,MAWSUL,structural: cut between ayah 1 and 2 words
+4,15.25,TAIL_CUT,,,,,,,,,,,,,,,,,TAIL_CUT,end of surah
