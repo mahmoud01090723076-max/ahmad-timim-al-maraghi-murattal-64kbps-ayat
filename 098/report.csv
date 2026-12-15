@@ -1,0 +1,10 @@
+boundary,time,status,level,tail,head,moved,note
+0,3.61,PASS,,0.13,0.79,,silence -12dB | silence -12dB
+1,14.465,PASS,-33.3,0.215,0.165,,
+2,20.36,MAWSUL,-19.4,0.15,0.15,mawsu_l,
+3,24.435,PASS_TIGHT,-30.5,0.225,0.075,,
+4,36.19,PASS,-44.7,0.74,0.62,,
+5,53.57,PASS,-41.4,0.76,0.42,,
+6,69.755,PASS_TIGHT,-30.0,0.245,0.055,,
+7,81.235,PASS,-38.8,0.765,1.515,,
+9,103.73,TAIL_CUT,-26.6,0.06,,103.380 -> 103.730,extended 0.350s of tail
