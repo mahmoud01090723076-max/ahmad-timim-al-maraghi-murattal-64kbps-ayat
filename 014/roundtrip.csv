@@ -1,6 +1,5 @@
 boundary,time,align_status,structural,window,tail_text,head_text,tail_skel_exp,tail_skel_asr,head_skel_exp,head_skel_asr,tail_sim,head_sim,sil_tail,sil_head,tail_ok,head_ok,leak_tail,leak_head,result,note
 0,5.245,PASS,False,4.0/4.0,من الله الرحمن الرحيم,الف لا,رحمنرحم,منلهرحمنرحم,لركتب,لفل,1.0,0.5,0.05,0.05,True,False,True,False,REVIEW,text not matching and no verified silence
-0,5.245,PASS,False,4.0/4.0,من الله الرحمن الرحيم,الف لا,رحمنرحم,منلهرحمنرحم,لركتب,لفل,1.0,0.5,0.05,0.05,True,False,True,False,REVIEW,text not matching and no verified silence
 1,29.495,PASS,True,/,,,عزحمد,,لهذ,,0,0,0.58,0.58,False,False,False,False,PASS,structural: cut between ayah 0 and 1 words
 2,45.72,PASS,True,/,,,عذبشد,,ذنستحبن,,0,0,0.4,0.39,False,False,False,False,PASS,structural: cut between ayah 1 and 2 words
 3,69.15,PASS_TIGHT,True,/,,,ضلبعد,,مرسلن,,0,0,0.07,0.9,False,False,False,False,MAWSUL,structural: cut between ayah 2 and 3 words
@@ -52,3 +51,4 @@ boundary,time,align_status,structural,window,tail_text,head_text,tail_skel_exp,t
 49,1159.945,PASS,True,/,,,فصفد,,سربلهممن,,0,0,0.52,0.52,False,False,False,False,PASS,structural: cut between ayah 48 and 49 words
 50,1171.74,PASS,True,/,,,جهمنر,,لجزله,,0,0,0.35,0.34,False,False,False,False,PASS,structural: cut between ayah 49 and 50 words
 51,1186.04,PASS,True,/,,,سرعحسب,,هذبلغ,,0,0,0.58,0.57,False,False,False,False,PASS,structural: cut between ayah 50 and 51 words
+53,1205.34,TAIL_CUT,,,,,,,,,,,,,,,,,TAIL_CUT,end of surah
