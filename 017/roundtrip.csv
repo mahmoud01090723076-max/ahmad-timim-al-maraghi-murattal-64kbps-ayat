@@ -38,7 +38,7 @@ boundary,time,align_status,structural,window,tail_text,head_text,tail_skel_exp,t
 36,679.89,PASS,True,/,,,عنهمسل,,لتمش,,0,0,0.84,0.51,False,False,False,False,PASS,structural: cut between ayah 35 and 36 words,,,
 37,693.975,PASS,True,/,,,جبلطل,,كلذلك,,0,0,0.43,0.43,False,False,False,False,PASS,structural: cut between ayah 36 and 37 words,,,
 38,702.695,PASS,True,/,,,ربكمكره,,ذلكم,,0,0,0.4,0.4,False,False,False,False,PASS,structural: cut between ayah 37 and 38 words,,,
-39,722.82,PASS,True,/,,,ملممدحر,,فصفكمربكم,,0,0,0.36,0.4,False,False,False,False,PASS,structural: cut between ayah 38 and 39 words,,,
+39,722.82,PASS,True,4.0/4.0,فلوما مدحورا,افاصفتم ربكم بالبنيه,ملممدحر,فلممدحر,فصفكمربكم,فصفتمربكمبلبنه,1.0,1.0,0.36,0.4,True,True,False,False,PASS,inside a 2.50s ASR gap (720.52-723.02); text check matched both sides,,,
 40,739.925,PASS,True,/,,,قلعظم,,لقدصرفن,,0,0,0.23,0.23,False,False,False,False,PASS,structural: cut between ayah 39 and 40 words,,,
 41,750.775,PASS,True,/,,,لنفر,,قلل,,0,0,0.59,0.25,False,False,False,False,PASS,structural: cut between ayah 40 and 41 words,,,
 42,763.145,PASS,True,/,,,عرشسبل,,سبحنهتعل,,0,0,0.32,0.32,False,False,False,False,PASS,structural: cut between ayah 41 and 42 words,,,
