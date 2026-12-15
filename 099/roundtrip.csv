@@ -6,4 +6,5 @@ boundary,time,align_status,structural,window,tail_text,head_text,tail_skel_exp,t
 4,18.96,MAWSUL,True,/,,,تحدثخبره,,بنربك,,0,0,0.0,0.0,False,False,False,False,MAWSUL,structural: cut between ayah 3 and 4 words
 5,22.22,MAWSUL,True,/,,,حله,,مذصدر,,0,0,0.0,0.0,False,False,False,False,MAWSUL,structural: cut between ayah 4 and 5 words
 6,30.38,MAWSUL,True,/,,,لرعملهم,,فمنعمل,,0,0,0.0,0.0,False,False,False,False,MAWSUL,structural: cut between ayah 5 and 6 words
+7,37.07,PASS,True,/,,,خرره,,منعمل,,0,0,0.31,0.3,False,False,False,False,PASS,structural: cut between ayah 6 and 7 words
 9,43.67,TAIL_CUT,,,,,,,,,,,,,,,,,TAIL_CUT,end of surah
