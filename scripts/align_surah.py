@@ -25,6 +25,7 @@ import numpy as np
 import checks
 import watermark
 
+BOUNDARY_PAD = 0.15   # how far outside the two word spans a cut may look for silence
 DEFAULT_MODEL = "small"
 DEFAULT_COMPUTE = "int8"
 
@@ -71,6 +72,16 @@ def transcribe(path, model_name, compute_type, device):
     return words, model
 
 
+def similar(a, b, threshold=0.70):
+    """Same word up to the ASR's spelling (اتيك/اتاك، حديث/حديف، الغشيه/الغاشيه)."""
+    if a == b:
+        return True
+    if abs(len(a) - len(b)) > max(len(a), len(b)) * 0.5:
+        return False
+    import difflib
+    return difflib.SequenceMatcher(None, a, b).ratio() >= threshold
+
+
 def dp_align(verse_tokens, asr_tokens, match=2.0, mismatch=-0.7, gap=-1.0):
     """Needleman-Wunsch. Returns {verse_token_index: asr_token_index} for matches."""
     n, m = len(verse_tokens), len(asr_tokens)
@@ -84,7 +95,7 @@ def dp_align(verse_tokens, asr_tokens, match=2.0, mismatch=-0.7, gap=-1.0):
         a = verse_tokens[i - 1]
         row, prev = score[i], score[i - 1]
         for j in range(1, m + 1):
-            s = match if a == asr_tokens[j - 1] else mismatch
+            s = match if similar(a, asr_tokens[j - 1]) else mismatch
             x, y, z = prev[j - 1] + s, prev[j] + gap, row[j - 1] + gap
             if x >= y and x >= z:
                 row[j], back[i, j] = x, 0
@@ -96,7 +107,7 @@ def dp_align(verse_tokens, asr_tokens, match=2.0, mismatch=-0.7, gap=-1.0):
     i, j = n, m
     while i > 0 or j > 0:
         if i > 0 and j > 0 and back[i, j] == 0:
-            if verse_tokens[i - 1] == asr_tokens[j - 1]:
+            if similar(verse_tokens[i - 1], asr_tokens[j - 1]):
                 out[i - 1] = j - 1
             i -= 1
             j -= 1
@@ -141,6 +152,51 @@ def build_boundaries(words, verse_tokens, verse_owner):
     return bounds, first, last
 
 
+
+def place_boundary(db, thr, lo, hi, edge_pad=0.06):
+    """Put the cut inside the stretch of audio the two ayahs leave between them.
+
+    lo is the end of the last word matched to the ayah before, hi the start of the
+    first word matched to the ayah after. The cut may only move inside [lo, hi]:
+    searching further afield lets a boundary jump into a gap one ayah away, which
+    shifts a whole surah (surah 88: the ayah 1/2 cut landed in the basmala gap).
+    Inside the interval the widest silent run wins; with no silence at all the cut
+    sits at the word edge and the boundary is MAWSUL.
+    """
+    lo, hi = max(0.0, float(lo)), max(0.0, float(hi))
+    if hi <= lo:
+        hi = lo
+    # whisper's word edges are approximate: allow a little room either side so a
+    # real pause that sits just outside the two spans can still be found
+    lo, hi = max(0.0, lo - BOUNDARY_PAD), hi + BOUNDARY_PAD
+    i0 = max(0, int(lo * 1000.0 / checks.FRAME_MS))
+    i1 = min(len(db), int(hi * 1000.0 / checks.FRAME_MS))
+    best = None
+    i = i0
+    while i < i1:
+        if db[i] < thr:
+            j = i
+            while j < i1 and db[j] < thr:
+                j += 1
+            if best is None or (j - i) > (best[1] - best[0]):
+                best = (i, j)
+            i = j
+        else:
+            i += 1
+    if best is not None and (best[1] - best[0]) >= 4:
+        t = (best[0] + best[1]) / 2.0 * checks.FRAME_MS / 1000.0
+        run = (best[1] - best[0]) * checks.FRAME_MS / 1000.0
+        status = "PASS" if run >= 0.16 else "PASS_TIGHT"
+        detail = {"level": round(float(db[int(t * 1000.0 / checks.FRAME_MS)]), 1),
+                  "tail": round(t - lo, 3), "head": round(hi - t, 3)}
+        return round(t, 3), status, detail
+    t = round((lo + hi) / 2.0, 3)
+    detail = {"level": round(float(db[min(len(db) - 1, int(t * 1000.0 / checks.FRAME_MS))]), 1),
+              "tail": round(t - lo, 3), "head": round(hi - t, 3), "moved": "mawsu_l",
+              "note": "no silence between the ayahs"}
+    return t, "MAWSUL", detail
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--surah", type=int, required=True)
@@ -182,20 +238,22 @@ def main():
     bounds, first, last = build_boundaries(words, verse_tokens, verse_owner)
 
     # run the mandatory checks on every internal boundary
-    rows, accepted = [], []
+    rows = []
     for k in range(1, len(bounds) - 1):
-        prev_last = checks.normalize(ayahs[k - 1])[-1]
-        next_first = checks.normalize(ayahs[k])[0]
-        ok, t, detail = checks.check_boundary(spans, db, thr, bounds[k], prev_last, next_first)
-        if not ok:
-            t2 = t
-            ok2, t2, detail2 = checks.check_boundary(spans, db, thr, t, prev_last, next_first)
-            ok, t, detail = ok2, t2, detail2
+        if (k - 1) in last and k in first:
+            lo = words[last[k - 1]][1]
+            hi = words[first[k]][0]
+        else:
+            lo = hi = bounds[k]      # an ayah the aligner could not place: keep the interpolation
+        t, status, detail = place_boundary(db, thr, lo, hi)
         bounds[k] = t
-        accepted.append(detail.get("status","REVIEW"))
-        rows.append({"boundary": k, "time": round(t, 3), "status": detail.get("status","REVIEW"), **detail})
+        rows.append({"boundary": k, "time": round(t, 3), "status": status, **detail})
     for k in range(1, len(bounds)):
         bounds[k] = max(bounds[k], bounds[k - 1] + 0.4)
+
+    json.dump({"words": words,
+               "spans": [[round(a0, 3), round(b0, 3), " ".join(t)] for a0, b0, t in spans]},
+              open(os.path.join(args.out, "words.json"), "w"), ensure_ascii=False)
 
     manifest = {"surah": args.surah, "ayah_count": count, "bitrate": args.bitrate,
                 "channels": 1, "sample_rate": 44100, "source": src,

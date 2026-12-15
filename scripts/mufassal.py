@@ -27,13 +27,13 @@ import checks
 LETTERS = {
     "الف": "ا", "اليف": "ا", "ألف": "ا", "لا": "ل", "لام": "ل", "ميم": "م",
     "صاد": "ص", "كاف": "ك", "ها": "ه", "يا": "ي", "عين": "ع", "سين": "س",
-    "طا": "ط", "قاف": "ق", "نون": "ن", "حا": "ح",
+    "طا": "ط", "قاف": "ق", "نون": "ن", "حا": "ح", "را": "ر", "ر": "ر",
     # said as one word
     "حاميم": "حم", "ياسين": "يس", "طاها": "طه", "طاسين": "طس", "حمعسق": "حمعسق",
 }
 
 # the joined forms that appear in uthmani.json, after checks.normalize
-JOINED = {"الم", "المص", "المر", "كهيعص", "طه", "طس", "طسم", "يس", "ص", "ق", "ن",
+JOINED = {"الم", "المص", "المر", "الر", "كهيعص", "طه", "طس", "طسم", "يس", "ص", "ق", "ن",
           "حم", "عسق", "حم عسق", "حمعسق"}
 
 MAX_RUN = 6
@@ -43,7 +43,7 @@ def letter_of(token):
     """The single letter a spoken letter name stands for, or None."""
     if token in LETTERS:
         return LETTERS[token]
-    if len(token) == 1 and token in "المصكهيوسطقنحع":
+    if len(token) == 1 and token in "المصكهيوسطقنحعر":
         return token
     return None
 
