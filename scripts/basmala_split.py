@@ -347,13 +347,18 @@ def main():
     if s0 is None:
         s0 = max(0.0, bism_start - LEAD)
         s0_note = "mawsu_l: no silence before basmala, cut at word edge"
-    b1 = silence_cut(db, thr, rahim_end, next_start, "start")
-    b1_status = "PASS"
-    b1_note = "silence -12dB"
+    # the gap after «الرحيم» is measured on the master, not bounded by the next
+    # ASR word: whisper sometimes puts the next word's start before this word's end,
+    # which left an empty window and pushed the cut into the madd
+    b1, b1_status, b1_note = None, "PASS", "silence -12dB"
+    for span in (2.0, 3.0):
+        b1 = silence_cut(db, thr, rahim_end, rahim_end + span, "start")
+        if b1 is not None:
+            break
     if b1 is None:
         b1 = round(rahim_end + EDGE_PAD, 3)
-        b1_status = "MAWSUL"
-        b1_note = "mawsu_l: no silence between basmala and ayah 1"
+        b1_status = "REVIEW"
+        b1_note = "no real silence within 3s after the basmala, needs a human"
 
     print("surah %d: basmala words %d..%d  s0=%.3f (%s)  b1=%.3f (%s)  ayah1 end=%.3f"
           % (args.surah, i, j, s0, s0_note, b1, b1_note, dur1), flush=True)

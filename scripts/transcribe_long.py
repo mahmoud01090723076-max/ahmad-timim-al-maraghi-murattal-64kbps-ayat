@@ -48,6 +48,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import align_surah as A
 import checks
+import mufassal
 import watermark
 
 CACHE_VERSION = 2
@@ -232,7 +233,7 @@ def main():
             sys.exit(75)
 
     words_by_piece = [load_cache(cache_dir, s, e, meta) for s, e, c in pcs]
-    merged = merge(words_by_piece, pcs)
+    merged = mufassal.map_words(merge(words_by_piece, pcs))
 
     def chunked_transcribe(path, model_name, compute_type, device):
         return merged, None
