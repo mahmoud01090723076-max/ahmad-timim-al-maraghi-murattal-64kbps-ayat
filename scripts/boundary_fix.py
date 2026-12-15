@@ -80,7 +80,11 @@ def main():
         rows = list(csv.DictReader(open(rep_path, newline="", encoding="utf-8")))
     by_boundary = {str(r.get("boundary")): r for r in rows}
 
-    moved = 0
+    # Rebuild every edge from words.json instead of patching the manifest: after a
+    # gap repair the old manifest can hold a 0.4 s ayah next to a 49 s one, and mixing
+    # new boundaries with those stale starts produced a negative duration for ffmpeg.
+    edges = [round(float(words[0][0]), 3)]
+    statuses = {}
     for k in range(1, len(ay)):
         if (k - 1) in last and k in first:
             lo = words[last[k - 1]][1]
@@ -88,7 +92,22 @@ def main():
         else:
             lo = hi = bounds[k]
         t, status, detail = A.place_boundary(db, thr, lo, hi)
+        edges.append(t)
+        statuses[k] = status
+    edges.append(round(float(words[-1][1]), 3))
+    for i in range(1, len(edges)):
+        edges[i] = max(edges[i], edges[i - 1] + 0.05)
+
+    for i in range(len(ay)):
+        if edges[i + 1] - edges[i] <= 0.02:
+            sys.exit("surah %d: ayah %d would be %.3fs long (edges %.3f-%.3f), refusing"
+                     % (args.surah, i + 1, edges[i + 1] - edges[i], edges[i], edges[i + 1]))
+
+    moved = 0
+    for k in range(1, len(ay)):
+        t = edges[k]
         old = ay[k]["start"]
+        status = statuses.get(k, "PASS")
         if abs(t - old) < 0.005:
             continue
         print("  boundary %d %.3f -> %.3f (%s)" % (k, old, t, status), flush=True)
@@ -96,15 +115,14 @@ def main():
         if args.dry_run:
             continue
         d0 = cut_file(src, os.path.join(args.out, ay[k - 1]["file"]),
-                      ay[k - 1]["start"], t, args.bitrate)
-        d1 = cut_file(src, os.path.join(args.out, ay[k]["file"]), t, ay[k]["end"], args.bitrate)
+                      edges[k - 1], t, args.bitrate)
+        d1 = cut_file(src, os.path.join(args.out, ay[k]["file"]), t, edges[k + 1], args.bitrate)
         ay[k - 1].update(end=round(t, 3), duration=round(d0, 3))
         ay[k].update(start=round(t, 3), duration=round(d1, 3))
         row = by_boundary.get(str(k))
         if row is not None:
-            row.update(time=t, status=status, level=detail.get("level", ""),
-                       tail=detail.get("tail", ""), head=detail.get("head", ""),
-                       moved="boundary_fix", note=detail.get("note", ""))
+            row.update(time=t, status=status, moved="boundary_fix",
+                       note="edges rebuilt from words.json")
 
     if args.dry_run:
         print("surah %d: %d boundary(ies) would move" % (args.surah, moved))
