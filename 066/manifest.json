@@ -1,0 +1,128 @@
+{
+ "surah": 66,
+ "ayah_count": 12,
+ "bitrate": "64k",
+ "channels": 1,
+ "sample_rate": 44100,
+ "source": "/downloads/maraghi/J/066.mp3",
+ "end_of_recitation": 299.62,
+ "watermark_found": false,
+ "watermark_score": 0.167,
+ "ayahs": [
+  {
+   "ayah": 0,
+   "file": "066_000.mp3",
+   "start": 6.28,
+   "end": 11.0,
+   "duration": 4.72,
+   "content": "basmala"
+  },
+  {
+   "ayah": 1,
+   "file": "066_001.mp3",
+   "start": 11.0,
+   "end": 26.395,
+   "duration": 15.395
+  },
+  {
+   "ayah": 2,
+   "file": "066_002.mp3",
+   "start": 26.395,
+   "end": 37.82,
+   "duration": 11.425
+  },
+  {
+   "ayah": 3,
+   "file": "066_003.mp3",
+   "start": 37.82,
+   "end": 68.085,
+   "duration": 30.265
+  },
+  {
+   "ayah": 4,
+   "file": "066_004.mp3",
+   "start": 68.085,
+   "end": 94.84,
+   "duration": 26.755
+  },
+  {
+   "ayah": 5,
+   "file": "066_005.mp3",
+   "start": 94.84,
+   "end": 123.55,
+   "duration": 28.71
+  },
+  {
+   "ayah": 6,
+   "file": "066_006.mp3",
+   "start": 123.55,
+   "end": 150.22,
+   "duration": 26.67
+  },
+  {
+   "ayah": 7,
+   "file": "066_007.mp3",
+   "start": 150.22,
+   "end": 163.555,
+   "duration": 13.335
+  },
+  {
+   "ayah": 8,
+   "file": "066_008.mp3",
+   "start": 163.555,
+   "end": 218.1,
+   "duration": 54.545
+  },
+  {
+   "ayah": 9,
+   "file": "066_009.mp3",
+   "start": 218.1,
+   "end": 233.525,
+   "duration": 15.425
+  },
+  {
+   "ayah": 10,
+   "file": "066_010.mp3",
+   "start": 233.525,
+   "end": 259.81,
+   "duration": 26.285
+  },
+  {
+   "ayah": 11,
+   "file": "066_011.mp3",
+   "start": 259.81,
+   "end": 282.3,
+   "duration": 22.49
+  },
+  {
+   "ayah": 12,
+   "file": "066_012.mp3",
+   "start": 282.3,
+   "end": 299.62,
+   "duration": 17.32
+  }
+ ],
+ "total_duration": 293.34,
+ "source_duration": 293.34,
+ "gap_audit": {
+  "filled": [
+   {
+    "from": 241.0,
+    "to": 259.92,
+    "speech": 13.65,
+    "words": 20,
+    "transcribed": 49
+   }
+  ],
+  "remaining": []
+ },
+ "s0": 6.28,
+ "basmala_file": "066_000.mp3",
+ "tail_cut": {
+  "from": 299.3,
+  "to": 299.62,
+  "seconds": 0.32,
+  "kind": "extend",
+  "text": ""
+ }
+}
