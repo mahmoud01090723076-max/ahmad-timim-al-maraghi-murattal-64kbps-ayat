@@ -42,15 +42,15 @@
    "ayah": 4,
    "file": "044_004.mp3",
    "start": 24.735,
-   "end": 29.68,
-   "duration": 4.945
+   "end": 30.24,
+   "duration": 5.505
   },
   {
    "ayah": 5,
    "file": "044_005.mp3",
-   "start": 29.68,
+   "start": 30.24,
    "end": 39.055,
-   "duration": 9.375
+   "duration": 8.815
   },
   {
    "ayah": 6,
@@ -453,5 +453,20 @@
   "seconds": 0.05,
   "kind": "extend",
   "text": ""
- }
+ },
+ "manual_fix": [
+  {
+   "boundary": 4,
+   "from": 29.68,
+   "to": 30.24,
+   "word": "حكيم",
+   "reason": "cut fell inside the word; moved to its end"
+  }
+ ],
+ "audit_note": [
+  {
+   "boundary": 4,
+   "note": "manual fix: cut was inside حكيم, moved 29.680 -> 30.240 (0.81 s silent run)"
+  }
+ ]
 }
