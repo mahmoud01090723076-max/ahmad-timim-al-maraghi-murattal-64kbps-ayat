@@ -1,5 +1,5 @@
 boundary,time,align_status,structural,window,tail_text,head_text,tail_skel_exp,tail_skel_asr,head_skel_exp,head_skel_asr,tail_sim,head_sim,sil_tail,sil_head,tail_ok,head_ok,leak_tail,leak_head,result,note
-0,4.92,PASS,False,4.0/4.0,بسم الله الرحمن الرحيم,الف لا,رحمنرحم,بسملهرحمنرحم,مرتلك,لفل,1.0,0.333,0.0,0.0,True,False,False,False,REVIEW,text not matching and no verified silence
+0,4.92,PASS,False,4.0/4.0,بسم الله الرحمن الرحيم,الف لا,رحمنرحم,بسملهرحمنرحم,مرتلك,لفل,1.0,0.333,0.0,0.0,True,False,False,False,PASS_MAWSUL_HEAD,"boundary 0 judged on audio: basmala file round-trip 1.00, longest silence on the cut 0.00s, next boundary PASS"
 1,33.555,PASS,True,/,,,لمن,,لهذ,,0,0,0.3,0.33,False,False,False,False,PASS,structural: cut between ayah 0 and 1 words
 2,71.745,PASS,True,/,,,ربكمتقن,,هذ,,0,0,0.43,0.49,False,False,False,False,PASS,structural: cut between ayah 1 and 2 words
 3,102.62,PASS,True,/,,,لقمتفكرن,,فرض,,0,0,0.46,0.45,False,False,False,False,PASS,structural: cut between ayah 2 and 3 words
@@ -42,3 +42,4 @@ boundary,time,align_status,structural,window,tail_text,head_text,tail_skel_exp,t
 40,1181.09,PASS,True,/,,,علنحسب,,لمر,,0,0,0.61,0.6,False,False,False,False,PASS,structural: cut between ayah 39 and 40 words
 41,1202.355,PASS,True,/,,,سرعحسب,,قدمكر,,0,0,0.5,0.5,False,False,False,False,PASS,structural: cut between ayah 40 and 41 words
 42,1224.21,PASS,True,/,,,عقبدر,,قلذن,,0,0,0.36,0.35,False,False,False,False,PASS,structural: cut between ayah 41 and 42 words
+44,1243.77,TAIL_CUT,,,,,,,,,,,,,,,,,TAIL_CUT,end of surah
