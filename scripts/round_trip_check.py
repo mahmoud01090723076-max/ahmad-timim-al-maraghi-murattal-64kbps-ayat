@@ -3,7 +3,7 @@
 METHOD test 4 (round-trip) for every boundary of one surah, run after the cut.
 
 For each boundary the master is transcribed on both sides of the cut point - never
-the cut file - in a 2.5 s window, widened to 4 s when 2.5 s does not return enough
+the cut file - in a 4 s window, widened to 8 s when 2.5 s does not return enough
 text. The two sides must not overlap: the tail may not contain the first word of the
 next ayah and the head may not contain the last word of the previous ayah.
 
@@ -36,8 +36,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import checks
 
-WINDOW = 2.5
-FALLBACK = 4.0
+WINDOW = 4.0
+FALLBACK = 8.0
 PRESENT_SIM = 0.75
 LEAK_SIM = 0.85
 BASMALA = ["بسم", "الله", "الرحمن", "الرحيم"]
