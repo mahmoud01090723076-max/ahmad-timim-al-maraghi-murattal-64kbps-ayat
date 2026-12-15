@@ -257,6 +257,7 @@ def check(surah, audio_dir, text_path, out_dir, model_name, compute, device, res
         tail, head, wt, wh = [], [], "", ""
         tail_hits = head_hits = []
         leak_tail = leak_head = False
+        tail_ok = head_ok = False
         text_ok = False
         if structural:
             # the cut sits between the two ayahs' own words: structure decides
@@ -267,7 +268,9 @@ def check(surah, audio_dir, text_path, out_dir, model_name, compute, device, res
             head, wh = side(transcribe, master, t, forward=True)
             tail_hits = [present(tail, w) for w in need_tail]
             head_hits = [present(head, w) for w in need_head]
-            text_ok = (all(h[0] for h in tail_hits) and all(h[0] for h in head_hits)
+            tail_ok = all(h[0] for h in tail_hits)
+            head_ok = all(h[0] for h in head_hits)
+            text_ok = (tail_ok and head_ok
                        and not leaked(tail, next_words[0]) and not leaked(head, prev_words[-1]))
             leak_tail = leaked(tail, next_words[0])
             leak_head = leaked(head, prev_words[-1])
