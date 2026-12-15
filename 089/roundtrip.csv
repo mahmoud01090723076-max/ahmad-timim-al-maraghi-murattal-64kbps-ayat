@@ -1,0 +1,31 @@
+boundary,time,align_status,structural,window,tail_text,head_text,tail_skel_exp,tail_skel_asr,head_skel_exp,head_skel_asr,tail_sim,head_sim,sil_tail,sil_head,tail_ok,head_ok,leak_tail,leak_head,result,note
+0,4.06,PASS,False,4.0/4.0,بسم الله الرحمن الرحيم,والفنجو واليال,رحمنرحم,بسملهرحمنرحم,لفجر,لفنجل,1.0,0.5,0.22,0.79,True,False,False,False,PASS_ACOUSTIC,"boundary in verified silence, text not matching"
+1,6.32,PASS,True,/,,,لفجر,,لعشر,,0,0,0.43,0.57,False,False,False,False,PASS,structural: cut between ayah 0 and 1 words
+2,9.325,PASS,True,/,,,لعشر,,لشفعلتر,,0,0,0.45,0.46,False,False,False,False,PASS,structural: cut between ayah 1 and 2 words
+3,12.28,PASS,True,/,,,لشفعلتر,,لذ,,0,0,0.38,0.47,False,False,False,False,PASS,structural: cut between ayah 2 and 3 words
+4,15.26,PASS,True,/,,,ذسر,,هلف,,0,0,0.34,0.55,False,False,False,False,PASS,structural: cut between ayah 3 and 4 words
+5,20.235,PASS,True,/,,,لذحجر,,لمتر,,0,0,0.58,0.26,False,False,False,False,PASS,structural: cut between ayah 4 and 5 words
+6,25.625,PASS,True,/,,,ربكبعد,,رمذت,,0,0,0.42,0.42,False,False,False,False,PASS,structural: cut between ayah 5 and 6 words
+7,28.81,PASS_TIGHT,True,/,,,ذتعمد,,تلم,,0,0,0.04,0.03,False,False,False,False,MAWSUL,structural: cut between ayah 6 and 7 words
+8,34.895,PASS,True,/,,,فبلد,,ثمدذن,,0,0,0.48,0.48,False,False,False,False,PASS,structural: cut between ayah 7 and 8 words
+9,40.345,PASS_TIGHT,True,/,,,صخربلد,,فرعنذ,,0,0,0.03,0.07,False,False,False,False,MAWSUL,structural: cut between ayah 8 and 9 words
+10,44.0,MAWSUL,True,/,,,ذتد,,ذنطغ,,0,0,0.0,0.0,False,False,False,False,MAWSUL,structural: cut between ayah 9 and 10 words
+11,48.935,PASS,True,/,,,فبلد,,فكثرفه,,0,0,0.17,0.24,False,False,False,False,PASS,structural: cut between ayah 10 and 11 words
+12,52.5,PASS_TIGHT,True,/,,,فهفسد,,فصبعلهم,,0,0,0.03,0.02,False,False,False,False,MAWSUL,structural: cut between ayah 11 and 12 words
+13,58.025,PASS_TIGHT,True,/,,,سطعذب,,نربك,,0,0,0.03,0.03,False,False,False,False,MAWSUL,structural: cut between ayah 12 and 13 words
+14,62.4,MAWSUL,True,/,,,ربكلبلمرصد,,فمنسن,,0,0,0.0,0.0,False,False,False,False,MAWSUL,structural: cut between ayah 13 and 14 words
+15,76.71,PASS,True,/,,,ربكرمن,,مذ,,0,0,0.47,0.65,False,False,False,False,PASS,structural: cut between ayah 14 and 15 words
+16,86.975,PASS,True,/,,,ربهن,,كلبل,,0,0,0.26,0.67,False,False,False,False,PASS,structural: cut between ayah 15 and 16 words
+17,92.435,PASS,True,/,,,تكرمنتم,,لتحضن,,0,0,0.17,0.74,False,False,False,False,PASS,structural: cut between ayah 16 and 17 words
+18,101.855,PASS,True,/,,,طعممسكن,,تكلنترث,,0,0,0.32,0.32,False,False,False,False,PASS,structural: cut between ayah 17 and 18 words
+19,107.8,PASS,True,/,,,كللم,,تحبنمل,,0,0,0.35,0.34,False,False,False,False,PASS,structural: cut between ayah 18 and 19 words
+20,114.0,PASS,True,/,,,حبجم,,كلذ,,0,0,0.29,0.28,False,False,False,False,PASS,structural: cut between ayah 19 and 20 words
+21,121.79,PASS,True,/,,,دكدك,,جربك,,0,0,0.14,0.13,False,False,False,False,MAWSUL,structural: cut between ayah 20 and 21 words
+22,129.755,PASS,True,/,,,صفصف,,جمذ,,0,0,0.39,0.39,False,False,False,False,PASS,structural: cut between ayah 21 and 22 words
+23,146.02,PASS,True,/,,,لهذكر,,قللتن,,0,0,0.28,0.27,False,False,False,False,PASS,structural: cut between ayah 22 and 23 words
+24,151.44,PASS,True,/,,,قدمتلحت,,فمذل,,0,0,0.42,0.41,False,False,False,False,PASS,structural: cut between ayah 23 and 24 words
+25,156.905,PASS,True,/,,,عذبهحد,,لثق,,0,0,0.5,0.46,False,False,False,False,PASS,structural: cut between ayah 24 and 25 words
+26,161.455,PASS,True,/,,,ثقهحد,,تهنفس,,0,0,0.48,0.48,False,False,False,False,PASS,structural: cut between ayah 25 and 26 words
+27,174.1,MAWSUL,True,/,,,نفسمطمنه,,رجعل,,0,0,0.0,0.0,False,False,False,False,MAWSUL,structural: cut between ayah 26 and 27 words
+28,180.58,PASS,True,/,,,رضهمرضه,,فدخلف,,0,0,0.1,0.71,False,False,False,False,MAWSUL,structural: cut between ayah 27 and 28 words
+29,184.29,PASS,True,/,,,فعبد,,دخلجنت,,0,0,0.44,0.14,False,False,False,False,MAWSUL,structural: cut between ayah 28 and 29 words
