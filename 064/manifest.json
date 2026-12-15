@@ -36,7 +36,12 @@
    "file": "064_003.mp3",
    "start": 33.365,
    "end": 45.68,
-   "duration": 12.315
+   "duration": 12.315,
+   "joined_boundary": true,
+   "joined_silence_s": [
+    0.05,
+    0.94
+   ]
   },
   {
    "ayah": 4,
@@ -71,7 +76,12 @@
    "file": "064_008.mp3",
    "start": 114.885,
    "end": 128.52,
-   "duration": 13.635
+   "duration": 13.635,
+   "joined_boundary": true,
+   "joined_silence_s": [
+    0.05,
+    1.07
+   ]
   },
   {
    "ayah": 9,

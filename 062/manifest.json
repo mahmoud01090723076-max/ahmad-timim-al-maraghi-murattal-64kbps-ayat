@@ -22,7 +22,12 @@
    "file": "062_001.mp3",
    "start": 4.3,
    "end": 14.74,
-   "duration": 10.44
+   "duration": 10.44,
+   "joined_boundary": true,
+   "joined_silence_s": [
+    0.0,
+    0.0
+   ]
   },
   {
    "ayah": 2,

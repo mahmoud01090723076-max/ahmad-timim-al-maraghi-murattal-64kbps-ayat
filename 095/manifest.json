@@ -43,7 +43,12 @@
    "file": "095_004.mp3",
    "start": 10.9,
    "end": 17.42,
-   "duration": 6.52
+   "duration": 6.52,
+   "joined_boundary": true,
+   "joined_silence_s": [
+    0.0,
+    0.0
+   ]
   },
   {
    "ayah": 5,

@@ -71,7 +71,12 @@
    "file": "089_008.mp3",
    "start": 28.81,
    "end": 34.895,
-   "duration": 6.085
+   "duration": 6.085,
+   "joined_boundary": true,
+   "joined_silence_s": [
+    0.04,
+    0.03
+   ]
   },
   {
    "ayah": 9,
@@ -92,7 +97,12 @@
    "file": "089_011.mp3",
    "start": 44.0,
    "end": 48.935,
-   "duration": 4.935
+   "duration": 4.935,
+   "joined_boundary": true,
+   "joined_silence_s": [
+    0.0,
+    0.0
+   ]
   },
   {
    "ayah": 12,
@@ -120,7 +130,12 @@
    "file": "089_015.mp3",
    "start": 62.4,
    "end": 76.71,
-   "duration": 14.31
+   "duration": 14.31,
+   "joined_boundary": true,
+   "joined_silence_s": [
+    0.0,
+    0.0
+   ]
   },
   {
    "ayah": 16,
@@ -211,7 +226,12 @@
    "file": "089_028.mp3",
    "start": 174.1,
    "end": 180.58,
-   "duration": 6.48
+   "duration": 6.48,
+   "joined_boundary": true,
+   "joined_silence_s": [
+    0.0,
+    0.0
+   ]
   },
   {
    "ayah": 29,
