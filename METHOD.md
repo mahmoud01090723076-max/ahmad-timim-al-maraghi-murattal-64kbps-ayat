@@ -98,7 +98,7 @@ condition_on_previous_text=False
 | `scripts/watermark.py` | كشف الإعلان (احتياطي) |
 | `scripts/transcribe_long.py` | تفريغ مجزّأ للسور الطويلة اللي بتتجاوز سقف الأمر |
 | `scripts/basmala_split.py` | فصل ملف البسملة وإزالة الاستعاذة |
-| `memory_shim/sitecustomize.py` | ضبط استهلاك الذاكرة للبيئة المحدودة |
+| `scripts/memory_shim/sitecustomize.py` | شيم ذاكرة: فك الترميز في بافر واحد بدل BytesIO متنامٍ (1.47GB بدل OOM). يتفعّل بـ`PYTHONPATH=scripts/memory_shim` |
 
 **ممنوع أي وكيل يكتب نسخة خاصة من أي سكربت.** أي تعديل يروح للمستودع أولًا.
 

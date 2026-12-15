@@ -35,7 +35,7 @@ NNN/NNN_002.mp3   …
 | `scripts/watermark.py` | كشف الإعلان (احتياطي، لا يقص إلا لو لقى أثر) |
 | `scripts/transcribe_long.py` | تفريغ مجزّأ للسور الطويلة |
 | `scripts/basmala_split.py` | فصل البسملة وإزالة الاستعاذة |
-| `memory_shim/sitecustomize.py` | ضبط استهلاك الذاكرة |
+| `scripts/memory_shim/sitecustomize.py` | شيم ذاكرة لتفريغ السور الطويلة على 2GB (شغّله بـ`PYTHONPATH=scripts/memory_shim`) |
 | `uthmani.json` | نص quran-uthmani لكل السور — المرجع النصي الوحيد |
 | `METHOD.md` | المصدر، قواعد المدد، الفحوصات، التوزيع، معايير القبول |
 
