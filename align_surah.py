@@ -23,9 +23,26 @@ import sys
 import numpy as np
 
 import checks
+import watermark
 
 DEFAULT_MODEL = "small"
 DEFAULT_COMPUTE = "int8"
+
+
+def recitation_end(path, template, fallback_window=30.0):
+    """End of the recitation: before the spoken watermark, or the last speech."""
+    wm_start, score = watermark.find_watermark(path, template)
+    if wm_start is not None:
+        return wm_start, True, round(score, 3)
+    x = checks.decode_pcm(path)
+    db = checks.frame_db(x)
+    thr = checks.silence_threshold(db)
+    tail = db[-int(fallback_window * 100):]
+    idx = len(tail) - 1
+    while idx > 0 and tail[idx] < thr:
+        idx -= 1
+    end = (len(db) - len(tail) + idx + 1) * checks.FRAME_MS / 1000.0
+    return end, False, round(float(score), 3)
 
 
 def load_text(path, surah):
@@ -148,7 +165,14 @@ def main():
         verse_tokens += toks
         verse_owner += [vi] * len(toks)
 
-    words, model = transcribe(src, args.model, args.compute, args.device)
+    template = watermark.build_template(os.path.join(args.audio, "078.mp3"))
+    end_of_recitation, wm_found, wm_score = recitation_end(src, template)
+
+    # transcribe only the recitation, never the watermark
+    rec_wav = "/tmp/_surah_%03d.wav" % args.surah
+    subprocess.run(["ffmpeg", "-v", "quiet", "-y", "-t", f"{end_of_recitation:.3f}",
+                    "-i", src, "-ac", "1", "-ar", "16000", rec_wav], check=True)
+    words, model = transcribe(rec_wav, args.model, args.compute, args.device)
     spans = checks.word_spans(words)
 
     x = checks.decode_pcm(src)
@@ -168,13 +192,16 @@ def main():
             ok2, t2, detail2 = checks.check_boundary(spans, db, thr, t, prev_last, next_first)
             ok, t, detail = ok2, t2, detail2
         bounds[k] = t
-        accepted.append("PASS" if ok else "REVIEW")
-        rows.append({"boundary": k, "time": round(t, 3), "status": "PASS" if ok else "REVIEW", **detail})
+        accepted.append(detail.get("status","REVIEW"))
+        rows.append({"boundary": k, "time": round(t, 3), "status": detail.get("status","REVIEW"), **detail})
     for k in range(1, len(bounds)):
         bounds[k] = max(bounds[k], bounds[k - 1] + 0.4)
 
     manifest = {"surah": args.surah, "ayah_count": count, "bitrate": args.bitrate,
-                "channels": 1, "sample_rate": 44100, "source": src, "ayahs": []}
+                "channels": 1, "sample_rate": 44100, "source": src,
+                "end_of_recitation": round(end_of_recitation, 3),
+                "watermark_found": wm_found, "watermark_score": wm_score,
+                "ayahs": []}
     durations = []
     for i in range(count):
         a, b = bounds[i], bounds[i + 1]
@@ -198,7 +225,8 @@ def main():
         for r in rows:
             w.writerow({k: r.get(k, "") for k in w.fieldnames})
 
-    bad = [r["boundary"] for r in rows if r["status"] != "PASS"]
+    bad = [r["boundary"] for r in rows if r["status"] == "REVIEW"]
+    print(f"watermark={wm_found} score={wm_score} end_of_recitation={end_of_recitation:.2f}s")
     print(f"surah {args.surah}: {count} ayahs, {len(durations)} files, "
           f"total {manifest['total_duration']}s vs source {manifest['source_duration']}s, "
           f"REVIEW boundaries: {bad if bad else 'none'}")
