@@ -12,9 +12,9 @@
   {
    "ayah": 0,
    "file": "008_000.mp3",
-   "start": 6.32,
+   "start": 6.78,
    "end": 12.96,
-   "duration": 6.64,
+   "duration": 6.18,
    "content": "basmala"
   },
   {
@@ -543,7 +543,7 @@
    "duration": 34.405
   }
  ],
- "total_duration": 2115.221,
+ "total_duration": 2114.761,
  "source_duration": 2115.22,
  "gap_audit": {
   "filled": [
@@ -676,7 +676,7 @@
    }
   ]
  },
- "s0": 6.32,
+ "s0": 6.78,
  "basmala_file": "008_000.mp3",
  "tail_cut": {
   "from": 2121.05,
@@ -684,5 +684,11 @@
   "seconds": 0.49,
   "kind": "extend",
   "text": ""
+ },
+ "silence_trim": {
+  "files": 1,
+  "trimmed_seconds": 0.46,
+  "note": "anchored on the basmala word start from the transcription, not on frame energy",
+  "total_duration": 2114.761
  }
 }

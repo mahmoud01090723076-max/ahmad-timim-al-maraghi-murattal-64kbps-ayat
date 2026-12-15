@@ -12,9 +12,9 @@
   {
    "ayah": 0,
    "file": "104_000.mp3",
-   "start": 0.72,
+   "start": 0.77,
    "end": 3.42,
-   "duration": 2.7,
+   "duration": 2.65,
    "content": "basmala"
   },
   {
@@ -81,9 +81,9 @@
    "duration": 3.34
   }
  ],
- "total_duration": 38.0,
- "source_duration": 38.0,
- "s0": 0.72,
+ "total_duration": 37.95,
+ "source_duration": 38.72,
+ "s0": 0.77,
  "basmala_file": "104_000.mp3",
  "tail_cut": {
   "from": 38.64,
@@ -93,16 +93,9 @@
   "text": ""
  },
  "boundary0": "PASS_ACOUSTIC: b1 measured on the master at -12 dB",
- "silence_trim": [
-  {
-   "files": 1,
-   "detail": [
-    {
-     "file": "104_000.mp3",
-     "delta_ms": -720.0,
-     "why": "lead 0.78s"
-    }
-   ]
-  }
- ]
+ "silence_trim": {
+  "files": 1,
+  "trimmed_seconds": 0.77,
+  "total_duration": 37.95
+ }
 }

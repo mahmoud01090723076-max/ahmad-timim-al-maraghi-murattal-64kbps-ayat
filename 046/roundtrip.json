@@ -1,0 +1,9 @@
+{
+ "surah": 46,
+ "boundaries": 35,
+ "ok": 35,
+ "review": [],
+ "passed": true,
+ "window": 4.0,
+ "fallback": 8.0
+}

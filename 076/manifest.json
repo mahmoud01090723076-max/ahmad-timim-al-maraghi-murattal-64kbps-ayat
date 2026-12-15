@@ -1,0 +1,249 @@
+{
+ "surah": 76,
+ "ayah_count": 31,
+ "bitrate": "64k",
+ "channels": 1,
+ "sample_rate": 44100,
+ "source": "/tmp/src/076.mp3",
+ "end_of_recitation": 313.7,
+ "watermark_found": false,
+ "watermark_score": 0.125,
+ "ayahs": [
+  {
+   "ayah": 0,
+   "file": "076_000.mp3",
+   "start": 0.1,
+   "end": 3.66,
+   "duration": 3.56,
+   "content": "basmala"
+  },
+  {
+   "ayah": 1,
+   "file": "076_001.mp3",
+   "start": 3.66,
+   "end": 13.575,
+   "duration": 9.915
+  },
+  {
+   "ayah": 2,
+   "file": "076_002.mp3",
+   "start": 13.575,
+   "end": 26.625,
+   "duration": 13.05
+  },
+  {
+   "ayah": 3,
+   "file": "076_003.mp3",
+   "start": 26.625,
+   "end": 37.3,
+   "duration": 10.675
+  },
+  {
+   "ayah": 4,
+   "file": "076_004.mp3",
+   "start": 37.3,
+   "end": 46.365,
+   "duration": 9.066
+  },
+  {
+   "ayah": 5,
+   "file": "076_005.mp3",
+   "start": 46.365,
+   "end": 56.02,
+   "duration": 9.655
+  },
+  {
+   "ayah": 6,
+   "file": "076_006.mp3",
+   "start": 56.02,
+   "end": 63.93,
+   "duration": 7.91
+  },
+  {
+   "ayah": 7,
+   "file": "076_007.mp3",
+   "start": 63.93,
+   "end": 73.195,
+   "duration": 9.265
+  },
+  {
+   "ayah": 8,
+   "file": "076_008.mp3",
+   "start": 73.195,
+   "end": 83.77,
+   "duration": 10.575
+  },
+  {
+   "ayah": 9,
+   "file": "076_009.mp3",
+   "start": 83.77,
+   "end": 96.24,
+   "duration": 12.47
+  },
+  {
+   "ayah": 10,
+   "file": "076_010.mp3",
+   "start": 96.24,
+   "end": 104.2,
+   "duration": 7.96
+  },
+  {
+   "ayah": 11,
+   "file": "076_011.mp3",
+   "start": 104.2,
+   "end": 113.7,
+   "duration": 9.5
+  },
+  {
+   "ayah": 12,
+   "file": "076_012.mp3",
+   "start": 113.7,
+   "end": 120.95,
+   "duration": 7.25
+  },
+  {
+   "ayah": 13,
+   "file": "076_013.mp3",
+   "start": 120.95,
+   "end": 132.765,
+   "duration": 11.815
+  },
+  {
+   "ayah": 14,
+   "file": "076_014.mp3",
+   "start": 132.765,
+   "end": 140.92,
+   "duration": 8.155
+  },
+  {
+   "ayah": 15,
+   "file": "076_015.mp3",
+   "start": 140.92,
+   "end": 153.74,
+   "duration": 12.82
+  },
+  {
+   "ayah": 16,
+   "file": "076_016.mp3",
+   "start": 153.74,
+   "end": 161.48,
+   "duration": 7.74
+  },
+  {
+   "ayah": 17,
+   "file": "076_017.mp3",
+   "start": 161.48,
+   "end": 169.125,
+   "duration": 7.645
+  },
+  {
+   "ayah": 18,
+   "file": "076_018.mp3",
+   "start": 169.125,
+   "end": 174.665,
+   "duration": 5.54
+  },
+  {
+   "ayah": 19,
+   "file": "076_019.mp3",
+   "start": 174.665,
+   "end": 188.64,
+   "duration": 13.975
+  },
+  {
+   "ayah": 20,
+   "file": "076_020.mp3",
+   "start": 188.64,
+   "end": 196.825,
+   "duration": 8.185
+  },
+  {
+   "ayah": 21,
+   "file": "076_021.mp3",
+   "start": 196.825,
+   "end": 215.44,
+   "duration": 18.615
+  },
+  {
+   "ayah": 22,
+   "file": "076_022.mp3",
+   "start": 215.44,
+   "end": 226.765,
+   "duration": 11.325
+  },
+  {
+   "ayah": 23,
+   "file": "076_023.mp3",
+   "start": 226.765,
+   "end": 234.2,
+   "duration": 7.435
+  },
+  {
+   "ayah": 24,
+   "file": "076_024.mp3",
+   "start": 234.2,
+   "end": 241.45,
+   "duration": 7.25
+  },
+  {
+   "ayah": 25,
+   "file": "076_025.mp3",
+   "start": 241.45,
+   "end": 247.34,
+   "duration": 5.89
+  },
+  {
+   "ayah": 26,
+   "file": "076_026.mp3",
+   "start": 247.34,
+   "end": 254.42,
+   "duration": 7.08
+  },
+  {
+   "ayah": 27,
+   "file": "076_027.mp3",
+   "start": 254.42,
+   "end": 266.85,
+   "duration": 12.43
+  },
+  {
+   "ayah": 28,
+   "file": "076_028.mp3",
+   "start": 266.85,
+   "end": 277.895,
+   "duration": 11.045
+  },
+  {
+   "ayah": 29,
+   "file": "076_029.mp3",
+   "start": 277.895,
+   "end": 288.41,
+   "duration": 10.515
+  },
+  {
+   "ayah": 30,
+   "file": "076_030.mp3",
+   "start": 288.41,
+   "end": 302.225,
+   "duration": 13.815
+  },
+  {
+   "ayah": 31,
+   "file": "076_031.mp3",
+   "start": 302.225,
+   "end": 313.7,
+   "duration": 11.475
+  }
+ ],
+ "total_duration": 313.601,
+ "source_duration": 313.6,
+ "s0": 0.1,
+ "basmala_file": "076_000.mp3",
+ "tail_cut": {
+  "from": 313.62,
+  "to": 313.7,
+  "seconds": 0.08,
+  "kind": "extend",
+  "text": ""
+ }
+}

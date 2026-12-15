@@ -159,7 +159,7 @@
   }
  ],
  "total_duration": 106.15,
- "source_duration": 106.15,
+ "source_duration": 106.83,
  "s0": 0.78,
  "basmala_file": "090_000.mp3",
  "tail_cut": {
@@ -169,16 +169,9 @@
   "kind": "extend",
   "text": ""
  },
- "silence_trim": [
-  {
-   "files": 1,
-   "detail": [
-    {
-     "file": "090_000.mp3",
-     "delta_ms": -680.0,
-     "why": "lead 0.74s"
-    }
-   ]
-  }
- ]
+ "silence_trim": {
+  "files": 1,
+  "trimmed_seconds": 0.68,
+  "total_duration": 106.15
+ }
 }
