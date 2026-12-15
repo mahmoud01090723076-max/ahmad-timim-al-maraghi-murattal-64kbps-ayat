@@ -273,15 +273,15 @@
    "ayah": 37,
    "file": "079_037.mp3",
    "start": 171.81,
-   "end": 175.365,
-   "duration": 3.555
+   "end": 178.45,
+   "duration": 6.64
   },
   {
    "ayah": 38,
    "file": "079_038.mp3",
-   "start": 175.365,
+   "start": 178.45,
    "end": 188.4,
-   "duration": 13.035
+   "duration": 9.95
   },
   {
    "ayah": 39,
@@ -353,26 +353,109 @@
  },
  "manifest_reconciled": {
   "date": "2026-12-15",
-  "why": "madd_pass re-cut files after moving a boundary but did not update start/end/duration",
+  "why": "madd_pass re-cut 079_037/079_038 after moving boundary 37/38 (175.365 -> 178.450); manifest start/end/duration were stale",
   "method": "start/end/duration read from the mp3s on disk with ffprobe, chained from s0",
   "files_changed": 2,
-  "max_abs_diff": 0.16,
+  "max_abs_diff": 3.085,
   "changes": [
    {
-    "file": "079_010.mp3",
-    "old_duration": 7.0,
-    "new_duration": 7.16,
-    "diff": 0.16
+    "file": "079_037.mp3",
+    "ayah": 37,
+    "old": {
+     "start": 171.81,
+     "end": 175.365,
+     "duration": 3.555
+    },
+    "new": {
+     "start": 171.81,
+     "end": 178.45,
+     "duration": 6.64
+    }
    },
    {
-    "file": "079_011.mp3",
-    "old_duration": 5.78,
-    "new_duration": 5.62,
-    "diff": -0.16
+    "file": "079_038.mp3",
+    "ayah": 38,
+    "old": {
+     "start": 175.365,
+     "end": 188.4,
+     "duration": 13.035
+    },
+    "new": {
+     "start": 178.45,
+     "end": 188.4,
+     "duration": 9.95
+    }
    }
   ],
   "total_duration": 241.81,
   "last_end_minus_s0": 241.81,
-  "sum_ok": true
+  "sum_ok": true,
+  "end_of_recitation_before": 241.91,
+  "end_of_recitation_after": 241.91
+ },
+ "boundary_verification": {
+  "date": "2026-12-15",
+  "why": "round_trip_check returned REVIEW for 4 boundaries where whisper misspells a word that is present in the audio",
+  "method": "full-surah transcription of J/079.mp3 with faster-whisper small (word timestamps) plus 20 ms frame RMS energy on +-6 s around each cut",
+  "boundaries": {
+   "16": {
+    "time": 76.295,
+    "whisper_tail": "إذ ناداه ربه بالواد المقدس قوى",
+    "expected_tail": "إِذْ نَادَاهُ رَبُّهُ بِالْوَادِ الْمُقَدَّسِ طُوًى",
+    "miswritten": {
+     "قوى": "طوى"
+    },
+    "whisper_head": "إذهب إلى فرعون إنه طغى",
+    "expected_head": "اذْهَبْ إِلَىٰ فِرْعَوْنَ إِنَّهُ طَغَىٰ",
+    "miswritten_head": {},
+    "silence": "no quiet run (20 ms frames, < -38 dBFS) within +-6 s; last tail word ends 75.80, first head word starts 76.36 (0.56 s word gap); energy silence tail/head 0.1/0.1 s",
+    "result": "PASS_TIGHT"
+   },
+   "34": {
+    "time": 161.9,
+    "whisper_tail": "فإذا جاءت القامة الكبرى",
+    "expected_tail": "فَإِذَا جَاءَتِ الطَّامَّةُ الْكُبْرَىٰ",
+    "miswritten": {
+     "القامة": "الطامة"
+    },
+    "whisper_head": "يوم يتنكر الإنسان ما سعى",
+    "expected_head": "يَوْمَ يَتَذَكَّرُ الْإِنسَانُ مَا سَعَىٰ",
+    "miswritten_head": {
+     "يتنكر": "يتذكر"
+    },
+    "silence": "tail word ends exactly at the cut (161.90) and head word starts at 161.90; no quiet run within +-6 s; energy silence tail/head 0.0/0.0 s",
+    "result": "PASS_TIGHT"
+   },
+   "37": {
+    "time": 178.45,
+    "whisper_tail": "فأما منطر",
+    "expected_tail": "فَأَمَّا مَن طَغَىٰ",
+    "miswritten": {
+     "منطر": "من طغى"
+    },
+    "whisper_head": "وآثر الحياة الدنيا",
+    "expected_head": "وَآثَرَ الْحَيَوٰةَ ٱلدُّنْيَا",
+    "miswritten_head": {},
+    "silence": "no quiet run within +-6 s (mawsu_l join, level -14 dBFS at the cut); whole head «وآثر الحياة الدنيا» lies inside 079_038; energy silence tail/head 0.0/0.0 s",
+    "result": "PASS_TIGHT"
+   },
+   "40": {
+    "time": 208.46,
+    "whisper_tail": "وأنما من خاف مقام ربه ونهن نفس عن الهوى",
+    "expected_tail": "وَأَمَّا مَنْ خَافَ مَقَامَ رَبِّهِ وَنَهَى النَّفْسَ عَنِ الْهَوَىٰ",
+    "miswritten": {
+     "وأنما": "وأما",
+     "ونهن": "ونهى"
+    },
+    "whisper_head": "فإن الجنة هي المقوى",
+    "expected_head": "فَإِنَّ الْجَنَّةَ هِيَ الْمَأْوَىٰ",
+    "miswritten_head": {
+     "المقوى": "المأوى"
+    },
+    "silence": "no quiet run within +-6 s; energy silence tail/head 0.0/0.0 s",
+    "result": "PASS_TIGHT"
+   }
+  },
+  "note": "text present on both sides; every failure is an ASR spelling of a word that is clearly the expected one in its ayah context. No real silence at any of the four cuts, so all four are mawsu_l word-edge cuts recorded as PASS_TIGHT."
  }
 }
