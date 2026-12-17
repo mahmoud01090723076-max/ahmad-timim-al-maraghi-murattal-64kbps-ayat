@@ -1,5 +1,5 @@
 boundary,time,status,level,tail,head,moved,note
-0,4.3,PASS,,0.1,-0.1,,"silence -12dB | mawsu_l: no silence before basmala, cut at word edge | asr_gap_inside_ayah: 3.86-7.62 inside ayah 1 (energy 2.71s); prompt-guided retranscription puts wa-alsaffat at ~4.3, inside 037_001.mp3 which starts at 4.30 - audio complete, no boundary inside the gap"
+0,4.3,PASS,,0.1,-0.1,,"silence -12dB | mawsu_l: no silence before basmala, cut at word edge | asr_gap_inside_ayah: 3.86-7.62 inside ayah 1 (energy 2.71s); prompt-guided retranscription puts wa-alsaffat at ~4.3, inside 037001.mp3 which starts at 4.30 - audio complete, no boundary inside the gap"
 1,10.06,PASS_ACOUSTIC,-45.1,0.665,5.815,madd_end,the file before the cut was a fragment; cut moved to the end of the madd
 2,13.34,MAWSUL,-25.7,0.15,0.15,mawsu_l,
 3,16.62,PASS,-33.8,0.15,0.15,,

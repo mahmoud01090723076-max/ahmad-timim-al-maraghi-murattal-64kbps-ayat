@@ -1,5 +1,5 @@
 boundary,time,status,level,tail,head,moved,note
-0,4.71,PASS,,0.17,1.69,,silence -12dB | silence -12dB | boundary 0 verified after review: 079_000.mp3 transcribed = basmala complete; 079_001.mp3 starts on ayah 1 (أَيَّانَ يَوْمَ... no leak); b1=4.710 placed by basmala_split in silence at -12 dB
+0,4.71,PASS,,0.17,1.69,,silence -12dB | silence -12dB | boundary 0 verified after review: 079000.mp3 transcribed = basmala complete; 079001.mp3 starts on ayah 1 (أَيَّانَ يَوْمَ... no leak); b1=4.710 placed by basmala_split in silence at -12 dB
 1,9.345,PASS,-33.7,0.655,1.105,,
 2,13.315,PASS,-38.3,0.685,0.555,,
 3,16.57,PASS,-31.4,0.52,0.6,,

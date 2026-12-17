@@ -11,7 +11,7 @@
  "ayahs": [
   {
    "ayah": 0,
-   "file": "061_000.mp3",
+   "file": "061000.mp3",
    "start": 0.67,
    "end": 4.44,
    "duration": 3.77,
@@ -19,98 +19,98 @@
   },
   {
    "ayah": 1,
-   "file": "061_001.mp3",
+   "file": "061001.mp3",
    "start": 4.44,
    "end": 14.515,
    "duration": 10.075
   },
   {
    "ayah": 2,
-   "file": "061_002.mp3",
+   "file": "061002.mp3",
    "start": 14.515,
    "end": 22.105,
    "duration": 7.59
   },
   {
    "ayah": 3,
-   "file": "061_003.mp3",
+   "file": "061003.mp3",
    "start": 22.105,
    "end": 30.535,
    "duration": 8.43
   },
   {
    "ayah": 4,
-   "file": "061_004.mp3",
+   "file": "061004.mp3",
    "start": 30.535,
    "end": 45.935,
    "duration": 15.4
   },
   {
    "ayah": 5,
-   "file": "061_005.mp3",
+   "file": "061005.mp3",
    "start": 45.935,
    "end": 70.31,
    "duration": 24.375
   },
   {
    "ayah": 6,
-   "file": "061_006.mp3",
+   "file": "061006.mp3",
    "start": 70.31,
    "end": 106.94,
    "duration": 36.63
   },
   {
    "ayah": 7,
-   "file": "061_007.mp3",
+   "file": "061007.mp3",
    "start": 106.94,
    "end": 122.905,
    "duration": 15.965
   },
   {
    "ayah": 8,
-   "file": "061_008.mp3",
+   "file": "061008.mp3",
    "start": 122.905,
    "end": 135.11,
    "duration": 12.205
   },
   {
    "ayah": 9,
-   "file": "061_009.mp3",
+   "file": "061009.mp3",
    "start": 135.11,
    "end": 148.405,
    "duration": 13.295
   },
   {
    "ayah": 10,
-   "file": "061_010.mp3",
+   "file": "061010.mp3",
    "start": 148.405,
    "end": 161.96,
    "duration": 13.555
   },
   {
    "ayah": 11,
-   "file": "061_011.mp3",
+   "file": "061011.mp3",
    "start": 161.96,
    "end": 182.485,
    "duration": 20.525
   },
   {
    "ayah": 12,
-   "file": "061_012.mp3",
+   "file": "061012.mp3",
    "start": 182.485,
    "end": 203.49,
    "duration": 21.005
   },
   {
    "ayah": 13,
-   "file": "061_013.mp3",
+   "file": "061013.mp3",
    "start": 203.49,
    "end": 216.38,
    "duration": 12.89
   },
   {
    "ayah": 14,
-   "file": "061_014.mp3",
+   "file": "061014.mp3",
    "start": 216.38,
    "end": 260.05,
    "duration": 43.67
@@ -119,7 +119,7 @@
  "total_duration": 259.38,
  "source_duration": 259.38,
  "s0": 0.67,
- "basmala_file": "061_000.mp3",
+ "basmala_file": "061000.mp3",
  "tail_cut": {
   "from": 259.98,
   "to": 260.05,
@@ -132,7 +132,7 @@
    "files": 1,
    "detail": [
     {
-     "file": "061_000.mp3",
+     "file": "061000.mp3",
      "delta_ms": -670.0,
      "why": "lead 0.73s"
     }

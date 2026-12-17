@@ -11,7 +11,7 @@
  "ayahs": [
   {
    "ayah": 0,
-   "file": "096_000.mp3",
+   "file": "096000.mp3",
    "start": 0.73,
    "end": 3.44,
    "duration": 2.71,
@@ -19,49 +19,49 @@
   },
   {
    "ayah": 1,
-   "file": "096_001.mp3",
+   "file": "096001.mp3",
    "start": 3.44,
    "end": 7.525,
    "duration": 4.085
   },
   {
    "ayah": 2,
-   "file": "096_002.mp3",
+   "file": "096002.mp3",
    "start": 7.525,
    "end": 11.435,
    "duration": 3.91
   },
   {
    "ayah": 3,
-   "file": "096_003.mp3",
+   "file": "096003.mp3",
    "start": 11.435,
    "end": 15.06,
    "duration": 3.625
   },
   {
    "ayah": 4,
-   "file": "096_004.mp3",
+   "file": "096004.mp3",
    "start": 15.06,
    "end": 18.24,
    "duration": 3.18
   },
   {
    "ayah": 5,
-   "file": "096_005.mp3",
+   "file": "096005.mp3",
    "start": 18.24,
    "end": 23.33,
    "duration": 5.09
   },
   {
    "ayah": 6,
-   "file": "096_006.mp3",
+   "file": "096006.mp3",
    "start": 23.33,
    "end": 28.5,
    "duration": 5.17
   },
   {
    "ayah": 7,
-   "file": "096_007.mp3",
+   "file": "096007.mp3",
    "start": 28.5,
    "end": 31.035,
    "duration": 2.535,
@@ -73,28 +73,28 @@
   },
   {
    "ayah": 8,
-   "file": "096_008.mp3",
+   "file": "096008.mp3",
    "start": 31.035,
    "end": 34.76,
    "duration": 3.725
   },
   {
    "ayah": 9,
-   "file": "096_009.mp3",
+   "file": "096009.mp3",
    "start": 34.76,
    "end": 41.34,
    "duration": 6.58
   },
   {
    "ayah": 10,
-   "file": "096_010.mp3",
+   "file": "096010.mp3",
    "start": 41.34,
    "end": 44.035,
    "duration": 2.695
   },
   {
    "ayah": 11,
-   "file": "096_011.mp3",
+   "file": "096011.mp3",
    "start": 44.035,
    "end": 48.26,
    "duration": 4.225,
@@ -106,14 +106,14 @@
   },
   {
    "ayah": 12,
-   "file": "096_012.mp3",
+   "file": "096012.mp3",
    "start": 48.26,
    "end": 50.65,
    "duration": 2.39
   },
   {
    "ayah": 13,
-   "file": "096_013.mp3",
+   "file": "096013.mp3",
    "start": 50.65,
    "end": 55.425,
    "duration": 4.775,
@@ -125,21 +125,21 @@
   },
   {
    "ayah": 14,
-   "file": "096_014.mp3",
+   "file": "096014.mp3",
    "start": 55.425,
    "end": 61.175,
    "duration": 5.75
   },
   {
    "ayah": 15,
-   "file": "096_015.mp3",
+   "file": "096015.mp3",
    "start": 61.175,
    "end": 69.405,
    "duration": 8.23
   },
   {
    "ayah": 16,
-   "file": "096_016.mp3",
+   "file": "096016.mp3",
    "start": 69.405,
    "end": 74.06,
    "duration": 4.655,
@@ -151,21 +151,21 @@
   },
   {
    "ayah": 17,
-   "file": "096_017.mp3",
+   "file": "096017.mp3",
    "start": 74.06,
    "end": 76.41,
    "duration": 2.35
   },
   {
    "ayah": 18,
-   "file": "096_018.mp3",
+   "file": "096018.mp3",
    "start": 76.41,
    "end": 79.28,
    "duration": 2.87
   },
   {
    "ayah": 19,
-   "file": "096_019.mp3",
+   "file": "096019.mp3",
    "start": 79.28,
    "end": 84.94,
    "duration": 5.66
@@ -174,7 +174,7 @@
  "total_duration": 84.21,
  "source_duration": 84.21,
  "s0": 0.73,
- "basmala_file": "096_000.mp3",
+ "basmala_file": "096000.mp3",
  "tail_cut": {
   "from": 84.64,
   "to": 84.94,
